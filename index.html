@@ -509,7 +509,7 @@ figure.photo figcaption b{font-weight:700}
 
 /* gauges */
 .g5{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-@media (min-width:640px){.g5{grid-template-columns:repeat(5,1fr)}}
+@media (min-width:640px){.g5{grid-template-columns:repeat(6,1fr)}}
 .gcell{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:9px 11px}
 .gcell .gl{display:flex;justify-content:space-between;align-items:baseline;font-size:11px;color:var(--ink2);gap:4px}
 .gcell .gl b{font-family:var(--mono);font-size:13px;color:var(--ink)}
@@ -520,6 +520,7 @@ figure.photo figcaption b{font-weight:700}
 .gb.f i{background:linear-gradient(90deg,#7A8C4A,#B4C46A)}
 .gb.w i{background:linear-gradient(90deg,#4A7C8C,#7FB6C4)}
 .gb.b i{background:linear-gradient(90deg,#B4485E,#E88CA0)}
+.gb.s i{background:linear-gradient(90deg,#6C5AB0,#A99AE0)}
 
 /* map */
 .mapwrap{position:relative;max-width:660px;margin:6px auto 0;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#7FA86A;box-shadow:var(--shadow);touch-action:none;user-select:none;-webkit-user-select:none}
@@ -582,6 +583,39 @@ figure.photo figcaption b{font-weight:700}
 @keyframes sheetup{from{transform:translateY(28px);opacity:.4}to{transform:none;opacity:1}}
 .sheethead{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .sheetx{border:0;background:var(--panel2);color:var(--ink2);border-radius:99px;width:30px;height:30px;font-size:15px;cursor:pointer}
+
+/* course picker */
+.coursebox{padding:12px 13px;margin:0 0 12px}
+.coursehead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.coursenow{font-size:12px;font-weight:700;color:var(--tan2);font-family:var(--mono);letter-spacing:-.01em}
+.courselbl{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--ink2);margin:10px 0 5px;text-transform:uppercase}
+.placegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.placebtn{display:flex;flex-direction:column;gap:1px;padding:8px 9px;border-radius:13px;border:1.5px solid var(--line);background:var(--panel2);cursor:pointer;text-align:left;min-width:0;transition:border-color .15s, background .15s}
+.placebtn .pi{font-size:15px;line-height:1.2}
+.placebtn b{font-size:12px;letter-spacing:-.01em;line-height:1.3}
+.placebtn small{display:block;font-size:9.5px;color:var(--ink2);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.placebtn.on{border-color:var(--tan);background:var(--tanSoft)}
+.placebtn.on b{color:var(--tan2)}
+.seasongrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.seasonbtn{padding:7px 3px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel2);cursor:pointer;font-size:12px;font-weight:700;color:var(--ink2);display:flex;align-items:center;justify-content:center;gap:3px;white-space:nowrap;min-width:0}
+.seasonbtn.on{border-color:var(--tan);background:var(--tanSoft);color:var(--tan2)}
+.coursefoot{font-size:11px;color:var(--ink2);line-height:1.5;margin-top:8px}
+
+/* encounter sheet */
+.encname{display:flex;align-items:center;gap:10px;margin:12px 0 7px}
+.encbadge{width:42px;height:42px;border-radius:14px;background:var(--tanSoft);display:grid;place-items:center;font-size:22px;flex:0 0 auto}
+.encname b{display:block;font-size:15px;line-height:1.3}
+.encname small{display:block;font-size:11.5px;color:var(--ink2);line-height:1.4}
+.ribbonchip{margin-left:auto;font-size:11px;font-weight:700;background:#F7E9A8;color:#6B5300;border:1px solid #E0C95A;border-radius:99px;padding:3px 9px;white-space:nowrap;flex:0 0 auto}
+@media (prefers-color-scheme: dark){.ribbonchip{background:#4A3E12;color:#F2DB7A;border-color:#6B5A22}}
+.enccond{font-size:11.5px;color:var(--ink2);background:var(--panel2);border:1px dashed var(--line);border-radius:10px;padding:7px 10px;line-height:1.45}
+.enccond b{color:var(--tan2)}
+.dchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.dchip{font-family:var(--mono);font-size:11px;font-weight:700;border-radius:99px;padding:3px 9px;border:1px solid transparent;white-space:nowrap}
+.dchip.up{background:var(--goodSoft);color:var(--good)}
+.dchip.down{background:var(--badSoft);color:var(--bad)}
+.pointlist .pt.meet{border-style:dashed}
+.pointlist .pt.meet.done{border-style:solid}
 
 /* ---------- footer ---------- */
 .foot{margin-top:26px;padding-top:14px;border-top:1px solid var(--line)}
@@ -754,7 +788,8 @@ figure.photo figcaption b{font-weight:700}
         <span style="font-size:18px">🐾</span>
         <div><b>체험 모드에서 할 수 있는 것</b>
           <p>· 2D 산책 맵에서 조이스틱·탭으로 직접 걸어 다니기 (발도장·리드줄이 따라옵니다)<br>
-             · 산책로 6곳의 펫티켓 상황에 부딪혀 판단하기<br>
+             · 산책 코스 3곳(공원·숲길·강변) × 계절 4가지(봄·여름·가을·겨울) 고르기<br>
+             · 산책로 6곳의 펫티켓 상황에 부딪혀 판단하기 + 다른 강아지 4마리와의 만남 이벤트<br>
              · 사료·물 갈아주기, 쓰다듬기·칭찬·노즈워크로 유대감 쌓기</p></div>
       </div>
     </section>
@@ -762,7 +797,7 @@ figure.photo figcaption b{font-weight:700}
     <!-- ============ 3. experience ============ -->
     <section class="screen" data-screen="3">
       <span class="kicker">PART 2 — 실전 체험 · 산책 · 밥 · 물 · 교감</span>
-      <h2>사흘의 생활, 그리고 여섯 번의 돌발 상황</h2>
+      <h2>사흘의 생활, 여섯 번의 돌발 상황과 네 번의 만남</h2>
       <p class="lede" id="expLede">직접 걸어 다니며 펫티켓을 익히고, 밥·물·교감으로 유대감을 쌓으세요. 잘 챙기면 행복도와 유대감이 함께 올라갑니다.</p>
 
       <div class="g5" id="gaugeRow"></div>
@@ -774,11 +809,23 @@ figure.photo figcaption b{font-weight:700}
       </div>
 
       <div class="tabpane on" data-pane="walk">
+        <div class="card coursebox" id="courseCard">
+          <div class="coursehead">
+            <span class="kicker">오늘의 산책 코스</span>
+            <span class="coursenow" id="courseNow">공원 산책로 · 겨울 눈길</span>
+          </div>
+          <div class="courselbl">장소</div>
+          <div class="placegrid" id="placeRow"></div>
+          <div class="courselbl">계절</div>
+          <div class="seasongrid" id="seasonRow"></div>
+          <p class="coursefoot" id="courseNote">장소와 계절을 바꾸면 바닥·나무·날씨 이펙트가 달라집니다. 코스를 바꿔도 산책 기록은 그대로 이어집니다.</p>
+        </div>
         <div class="mapwrap" id="mapWrap">
           <canvas id="walkCanvas" width="720" height="520"></canvas>
           <div class="maphud">
             <span class="pill">산책 <b id="mapDist">0m</b></span>
             <span class="pill">펫티켓 <b id="mapDone">0/6</b></span>
+            <span class="pill">만남 <b id="mapMeet">0/4</b></span>
             <span class="pill" id="mapMood">보통</span>
           </div>
           <div class="joystick" id="joy" aria-label="이동 조이스틱"><i id="joyKnob"></i></div>
@@ -788,7 +835,7 @@ figure.photo figcaption b{font-weight:700}
           </div>
           <div class="maptoast" id="mapToast"></div>
         </div>
-        <p class="hint" style="margin-top:9px">왼쪽 조이스틱을 끌거나, 지도를 <b>탭</b>하면 그 자리로 걸어갑니다. 상황 지점에 닿으면 자동으로 판단 창이 열립니다.</p>
+        <p class="hint" style="margin-top:9px">왼쪽 조이스틱을 끌거나, 지도를 <b>탭</b>하면 그 자리로 걸어갑니다. 상황 지점에 닿으면 판단 창이 열리고, 산책로를 걷는 다른 강아지에게 가까이 가면 <b>만남 이벤트</b>가 열립니다.</p>
         <div class="pointlist" id="pointList"></div>
         <div class="card mission missioncard" id="missionCard" hidden></div>
         <div class="actions" id="actions3"></div>
@@ -857,7 +904,7 @@ figure.photo figcaption b{font-weight:700}
       <span class="nb">말티즈</span>
       <span class="nb-soon">준비 중</span>
     </div>
-    <p class="fnote">도베르만 편 · 입양 가이드 + 실전 산책·돌봄 체험 (v2)</p>
+    <p class="fnote">도베르만 편 · 입양 가이드 + 실전 산책·돌봄 체험 (v3 · 계절 산책로 &amp; 강아지 만남)</p>
   </footer>
 </div>
 
@@ -887,7 +934,8 @@ figure.photo figcaption b{font-weight:700}
     food:'doberman_food',
     water:'doberman_water',
     bond:'doberman_bond',
-    map:'doberman_map'
+    map:'doberman_map',
+    scene:'doberman_scene'
   };
 
   var DAYS = 3;
@@ -1146,6 +1194,310 @@ figure.photo figcaption b{font-weight:700}
     }
   ];
 
+  /* ================= PART 2 · seasonal courses & dog-meet events ================= */
+  var SEASONS = {
+    spring:{ id:'spring', name:'봄', label:'봄 · 벚꽃', ic:'🌸' },
+    summer:{ id:'summer', name:'여름', label:'여름 · 녹음', ic:'☀️' },
+    autumn:{ id:'autumn', name:'가을', label:'가을 · 단풍', ic:'🍁' },
+    winter:{ id:'winter', name:'겨울', label:'겨울 · 눈길', ic:'❄️' }
+  };
+  var SEASON_ORDER = ['spring','summer','autumn','winter'];
+  var PLACE_ORDER = ['park','forest','river'];
+
+  var SEASON_PAL = {
+    spring:{
+      base:'#93C271', altA:'rgba(116,158,88,.20)', altB:'rgba(172,204,128,.22)',
+      lawn:'#A9D681', lawnEdge:'rgba(96,128,74,.55)',
+      path:'#D8CDBB', pathAlt:['#E0D7C6','#D2C6B2','#E6DDCE'], pathEdge:'#C2B49E',
+      dirt:'#CBB795', dirtAlt:'#D9C7A8', dirtEdge:'#B39D7C',
+      leafA:'#F3A6C0', leafB:'#FAD0E0', leafC:'#95C777', leafD:'#F7BBD0',
+      pineA:'#5C8F5B', pineB:'#6CA068', trunk:'#6E4F36',
+      water:'#A6D6E6', waterDeep:'#8AC1D5', reeds:'#A1BD6F',
+      amb:'rgba(255,205,222,.10)', weather:'petal'
+    },
+    summer:{
+      base:'#6EA55A', altA:'rgba(52,102,50,.22)', altB:'rgba(130,180,95,.18)',
+      lawn:'#7DB565', lawnEdge:'rgba(56,100,50,.55)',
+      path:'#D2C7B3', pathAlt:['#DAD0BD','#CBC0AB','#DFD6C5'], pathEdge:'#B8AB93',
+      dirt:'#C2AC88', dirtAlt:'#CDB996', dirtEdge:'#A68E6C',
+      leafA:'#2F7C40', leafB:'#3E9150', leafC:'#52A85C', leafD:'#2A6E39',
+      pineA:'#3F7B4F', pineB:'#4C8C5B', trunk:'#5E4329',
+      water:'#7FC4DE', waterDeep:'#5FAACB', reeds:'#84A85A',
+      amb:'rgba(255,238,170,.08)', weather:'sun'
+    },
+    autumn:{
+      base:'#C39A55', altA:'rgba(150,105,45,.22)', altB:'rgba(215,170,95,.20)',
+      lawn:'#CDA95A', lawnEdge:'rgba(118,84,40,.5)',
+      path:'#D9C7AE', pathAlt:['#E1D1BA','#D2BEA2','#E7D9C4'], pathEdge:'#BFA98C',
+      dirt:'#C7AA80', dirtAlt:'#D4BA92', dirtEdge:'#A98C64',
+      leafA:'#D9642F', leafB:'#EC9D3C', leafC:'#C7482A', leafD:'#E7B04A',
+      pineA:'#4E7A4E', pineB:'#5C8B59', trunk:'#5E4029',
+      water:'#8EC2CE', waterDeep:'#73AABA', reeds:'#C7A85E',
+      amb:'rgba(255,170,90,.09)', weather:'leaf'
+    },
+    winter:{
+      base:'#DCE6EC', altA:'rgba(188,206,222,.5)', altB:'rgba(246,251,254,.62)',
+      lawn:'#E9F1F5', lawnEdge:'rgba(148,170,190,.45)',
+      path:'#CBD5DE', pathAlt:['#D5DEE6','#C3CED8','#E0E8EE'], pathEdge:'#AFBDCB',
+      dirt:'#D6DEE4', dirtAlt:'#E3EAEF', dirtEdge:'#B4C1CD',
+      leafA:'#8A9BA0', leafB:'#A9B8BD', leafC:'#C9D6DC', leafD:'#F2F7FA',
+      pineA:'#4C7263', pineB:'#5E8474', trunk:'#5B5048',
+      water:'#C6E0EC', waterDeep:'#AECFDF', reeds:'#B9C4C8',
+      amb:'rgba(190,220,245,.16)', weather:'snow'
+    }
+  };
+
+  var PLACES = {
+    park:{
+      id:'park', name:'공원 산책로', sub:'평지 · 벤치·가로수', ic:'🌳',
+      start:{ x:760, y:470 },
+      points:[
+        { x:300, y:230, ic:'🐕', label:'골목 코너' },
+        { x:1180, y:250, ic:'🛗', label:'엘리베이터' },
+        { x:1010, y:600, ic:'🤚', label:'벤치 앞' },
+        { x:430, y:830, ic:'🌱', label:'잔디밭' },
+        { x:1400, y:445, ic:'❄️', label:'겨울 산책로 끝', labels:{ spring:'벚꽃길 끝', summer:'그늘길 끝', autumn:'단풍길 끝', winter:'겨울 산책로 끝' } },
+        { x:900, y:440, ic:'🍗', label:'보도블록' }
+      ],
+      meets:[
+        { x0:360, y0:450, x1:560, y1:450 },
+        { x0:1260, y0:320, x1:1420, y1:320 },
+        { x0:520, y0:950, x1:640, y1:950 },
+        { x0:710, y0:560, x1:710, y1:840, face:1 }
+      ]
+    },
+    forest:{
+      id:'forest', name:'숲속 산길', sub:'흙길 · 나무 그늘', ic:'🌲',
+      start:{ x:690, y:800 },
+      trail:[ [70,1000],[250,870],[470,900],[690,800],[820,600],[800,400],[700,260],[860,140],[1100,150],[1320,260],[1410,470],[1400,700],[1250,880] ],
+      points:[
+        { x:400, y:900, ic:'🐕', label:'숲길 굽이' },
+        { x:740, y:316, ic:'🛖', label:'숲속 쉼터' },
+        { x:980, y:145, ic:'🪵', label:'쉼터 벤치' },
+        { x:1400, y:590, ic:'🌿', label:'풀밭' },
+        { x:1270, y:865, ic:'❄️', label:'숲길 끝', labels:{ spring:'꽃길 끝', summer:'녹음길 끝', autumn:'단풍길 끝', winter:'눈길 끝' } },
+        { x:755, y:700, ic:'🍗', label:'숲속 흙길' }
+      ],
+      meets:[
+        { x0:481, y0:895, x1:591, y1:845 },
+        { x0:772, y0:206, x1:852, y1:146 },
+        { x0:1338, y0:302, x1:1396, y1:438 },
+        { x0:818, y0:580, x1:806, y1:464 }
+      ]
+    },
+    river:{
+      id:'river', name:'강변 둔치', sub:'강바람 · 둔치 산책로', ic:'🌊',
+      start:{ x:760, y:560 },
+      loop:[ [180,560],[300,720],[500,800],[760,840],[1020,800],[1220,680],[1360,560] ],
+      points:[
+        { x:200, y:585, ic:'🐕', label:'둔치 입구' },
+        { x:1160, y:360, ic:'🪜', label:'강변 데크' },
+        { x:1020, y:800, ic:'🤚', label:'벤치 앞' },
+        { x:760, y:840, ic:'🌱', label:'잔디밭' },
+        { x:1450, y:455, ic:'❄️', label:'강변길 끝', labels:{ spring:'벚꽃길 끝', summer:'강바람길 끝', autumn:'억새길 끝', winter:'겨울 강변 끝' } },
+        { x:760, y:455, ic:'🍗', label:'산책로 한복판' }
+      ],
+      meets:[
+        { x0:340, y0:736, x1:450, y1:780 },
+        { x0:900, y0:455, x1:1060, y1:455 },
+        { x0:1240, y0:660, x1:1330, y1:590 },
+        { x0:300, y0:455, x1:560, y1:455 }
+      ]
+    }
+  };
+
+  /* season variants for mission 4 (weather) and place variants for mission 1 (narrow space) */
+  var MISSION_WEATHER = {
+    spring:{
+      title:'봄꽃길, 아이가 목덜미를 긁기 시작했다', tag:'봄 건강',
+      scene:'벚꽃이 흩날리는 산책로. 15분쯤 걷자 아이가 목덜미를 자꾸 긁고 고개를 세차게 흔든다. 봄은 진드기가 깨어나는 철이다.',
+      opts:[
+        { lv:'best', pts:16, trust:8,
+          t:'밝은 곳에서 털을 헤쳐 진드기를 확인하고, 귀가 후 예방약 일정을 챙긴다',
+          fb:'진드기는 풀숲에서 옮아 몇 시간 안에 피부에 붙습니다. 산책 뒤 목덜미·귀·발가락 사이를 확인하는 것만으로도 옮김을 크게 줄일 수 있고, 예방약은 봄부터 꾸준히 챙겨야 합니다.',
+          tip:'봄 산책 뒤 3곳 확인: 귀 안쪽 · 목덜미 · 발가락 사이. 밝은 곳에서 털을 헤쳐 보세요.' },
+        { lv:'ok', pts:7, trust:0,
+          t:'잠깐 쓰다듬어 달래고 계속 걷는다',
+          fb:'쓰다듬는 것으로는 원인을 알 수 없습니다. 봄꽃길의 긁적임은 진드기·꽃가루·건조함 중 하나이니, 귀가 후 털을 확인했어야 합니다.',
+          tip:'산책 후 털 확인은 눈으로만으로는 부족합니다. 손으로 목덜미와 귀 뒤를 천천히 훑어 보세요.' },
+        { lv:'bad', pts:-6, trust:-10,
+          t:'"꽃가루겠지" 하고 그대로 더 걷는다',
+          fb:'진드기는 하루 이상 붙어 있으면 피를 빨고 병을 옮길 수 있습니다. 긁적임을 가볍게 넘기면 그 사이 진드기는 더 깊이 파고듭니다.',
+          tip:'진드기는 코드에 들어오면 2~3일 이상 흡혈합니다. 그전에 찾아 제거해야 합니다.' }
+      ]
+    },
+    summer:{
+      title:'한여름 오후, 지표면이 뜨겁다 — 아이가 앞발을 번쩍 든다', tag:'여름 건강',
+      scene:'한낮 2시, 검은 보도블록 위에서 아이가 갑자기 서서 앞발 하나를 번쩍 들었다. 지표 온도는 50도가 넘었다.',
+      opts:[
+        { lv:'best', pts:16, trust:8,
+          t:'즉시 그늘로 옮겨 물을 먹이고, 산책을 아침·밤으로 옮긴다',
+          fb:'아스팔트·보도블록은 50~60도까지 오르고, 개의 발바닥은 몇 초 만에 화상을 입습니다. 앞발을 드는 것은 뜨겁다는 첫 신호이니 바로 그늘로 옮겨야 합니다. 한낮 산책은 아침 7시 전이나 해 진 뒤로 옮기세요.',
+          tip:'손등을 바닥에 5초 대 보고 5초를 못 버티면 개 발바닥에는 너무 뜨겁습니다.' },
+        { lv:'ok', pts:7, trust:0,
+          t:'안아 들거나 바닥을 피해 빠르게 집으로 돌아간다',
+          fb:'피해 가는 판단은 맞지만 40kg을 안고 갈 수는 없습니다. 그늘로 이동해 물을 먹이고, 다음 산책 시간을 바꾸는 것이 핵심입니다.',
+          tip:'여름 산책은 20~30분씩 짧게, 하루 두 번(이른 아침·해 진 뒤)이 기본입니다.' },
+        { lv:'bad', pts:-6, trust:-10,
+          t:'"금방 나가면 괜찮다"며 더 걷는다',
+          fb:'발바닥 화상은 걷는 동안보다 집에 돌아오기 몇 시간 뒤에 드러나 더 위험합니다. 더위에 약한 단모종 대형견은 열사병으로도 빠르게 갑니다.',
+          tip:'여름철 산책 중 헥헥거림이 멈추지 않거나 침을 흘리면 즉시 그늘·물·젖은 수건으로 몸을 식히세요.' }
+      ]
+    },
+    autumn:{
+      title:'가을 저녁, 해가 금방 진다 — 검은 털이 보이지 않는다', tag:'가을 안전',
+      scene:'단풍길을 걷는 사이 해가 뉘엿뉘엿 졌다. 어스름한 길에서 40kg 검정 도베르만은 짙은 그림자 속에 거의 녹아들어 상대가 먼저 알아보지 못한다.',
+      opts:[
+        { lv:'best', pts:16, trust:8,
+          t:'가방에서 반사 리드줄·라이트를 켜고 밝은 길로 돌아간다',
+          fb:'해가 짧아지는 가을에는 같은 시각에도 금방 어두워집니다. 검은 털의 대형견은 차와 자전거에서 특히 늦게 보이므로, 빛나는 리드줄·조끼·라이트가 안전을 크게 높입니다.',
+          tip:'가을부터는 해 지기 30분 전에 산책을 끝내거나, 반사 장구를 챙기세요.' },
+        { lv:'ok', pts:7, trust:0,
+          t:'가로등 아래로만 붙어 빠르게 집으로 돌아간다',
+          fb:'집 쪽으로 방향을 잡은 것은 좋습니다. 다만 가로등 사이의 어두운 구간에서는 여전히 보이지 않습니다.',
+          tip:'목줄이나 하네스에 작은 라이트를 다는 것만으로도 차가 훨씬 일찍 발견합니다.' },
+        { lv:'bad', pts:-6, trust:-10,
+          t:'"가로등이 있으니 괜찮다"며 한 바퀴 더 돈다',
+          fb:'어스름에는 자전거·차의 반응 시간이 순식간에 짧아집니다. 어두워진 뒤의 산책 연장은 노령견에게 관절과 시력 부담도 큽니다.',
+          tip:'가을 저녁 산책은 해 지기 전에 마치는 것이 원칙입니다.' }
+      ]
+    }
+  };
+
+  var MISSION_SPACE = {
+    forest:{
+      title:'숲속 쉼터 출입구에서 사람과 마주쳤다', tag:'좁은 공간',
+      scene:'숲길 한가운데 작은 쉼터가 나왔다. 문이 열리며 유모차를 끄는 사람이 안쪽에서 나오려 한다. 우리 아이는 지금 40kg.',
+      opts:[
+        { lv:'best', pts:17, trust:8,
+          t:'쉼터 밖 넓은 곳으로 먼저 나와 옆으로 비켜 서고, 사람이 다 지나간 뒤에 들어간다',
+          fb:'숲속 출입구는 폭이 좁아 사람 둘이 스치기도 어렵습니다. 밖에서 먼저 비켜 서서 기다리면 사람도, 우리 아이도 서로의 시야에 들어가지 않아 긴장할 일이 없습니다.',
+          tip:'좁은 문·계단은 원칙적으로 한쪽만. 나오는 사람이 있으면 밖에서 기다리세요.' },
+        { lv:'ok', pts:7, trust:1,
+          t:'줄을 짧게 잡고 문 옆에 붙어 함께 들어간다',
+          fb:'줄을 짧게 잡은 것은 맞습니다. 다만 문틀에서 유모차와 몸이 스치는 순간 우리 아이가 놀라 뒤로 물러서면 좁은 공간에서 다시 만나게 됩니다.',
+          tip:'문통과 전에는 몸을 옆으로 돌리고, 문 바로 앞에서 멈춰 설 준비를 하세요.' },
+        { lv:'bad', pts:-6, trust:-12,
+          t:'사람이 나오기 전에 먼저 안으로 들어가 정면으로 마주친다',
+          fb:'좁은 출입구에서 마주 선 사람과 유모차는 큰 개에게 가장 부담스러운 장애물입니다. 문이 열리는 순간 40kg이 앞으로 나서면 막을 방법이 없습니다.',
+          tip:'항상 밖에서 기다리고, 문이 열리면 상대가 나온 뒤에 서로의 길을 비켜 줍니다.' }
+      ]
+    },
+    river:{
+      title:'강변 데크 계단에서 유모차를 만났다', tag:'좁은 공간',
+      scene:'강 쪽으로 난 데크 계단을 내려가려는데, 위에서 유모차를 든 사람이 내려온다. 계단은 좁고 우리 아이는 지금 40kg.',
+      opts:[
+        { lv:'best', pts:17, trust:8,
+          t:'계단 아래 평지에서 잠시 기다렸다가, 사람이 다 내려간 뒤에 오른다',
+          fb:'강변 계단은 폭이 좁고 미끄러운 데가 많아 두 사람과 큰 개가 함께 오르내리기 어렵습니다. 아래에서 기다리면 서로를 볼 필요가 없어져 훨씬 같은 길을 안전하게 지나갈 수 있습니다.',
+          tip:'좁은 계단은 아래에서 기다리는 쪽이 유리합니다. 상대가 다 내려온 뒤 천천히 오르세요.' },
+        { lv:'ok', pts:7, trust:1,
+          t:'줄을 짧게 잡고 난간에 붙어 지나간다',
+          fb:'줄을 짧게 잡은 것은 맞습니다. 다만 계단 위아래로 몸이 스치는 순간 우리 아이가 놀라면 좁은 계단에서 다시 만나게 됩니다.',
+          tip:'계단 위에서 사람이 내려오면 난간 쪽은 개가, 벽 쪽은 사람이 지나가게 하세요.' },
+        { lv:'bad', pts:-6, trust:-12,
+          t:'사람이 내려오는 계단 위로 먼저 올라간다',
+          fb:'좁은 계단에서 정면으로 마주치는 것은 대형견에게 가장 부담스러운 상황입니다. 유모차와 부딪히거나 40kg이 앞으로 나서면 막을 수 없습니다.',
+          tip:'계단·데크는 상대가 내려오면 아래에서 기다리는 것이 기본입니다.' }
+      ]
+    }
+  };
+
+  var ENCOUNTERS = [
+    {
+      id:'maltese', name:'말티즈 콩이', breed:'말티즈', size:'소형견', ic:'🐩', short:'말티즈 콩이',
+      tag:'소형견 마주침', cond:'거리 4m · 소형견 · 양쪽 목줄 착용',
+      look:{ scale:0.36, body:'#F7F1E6', belly:'#FFFFFF', ear:'#E8D7BE', accent:'#E88AA0', floppy:true, tail:'curl' },
+      title:'4m 앞, 말티즈가 폴짝거리며 다가온다',
+      scene:'리드줄을 탄 하얀 말티즈가 낑낑거리며 앞발로 땅을 긁는다. 우리 아이는 40kg — 상대에게는 훨씬 크게 보인다. 상대 견주도 우리를 보고 걸음을 멈췄다.',
+      opts:[
+        { lv:'best', pts:15, bond:4, social:9,
+          t:'리드줄을 1m로 줄여 곁에 붙이고, 상대 견주에게 "저희 아이가 커서요, 인사 괜찮으세요?" 하고 먼저 묻는다',
+          fb:'상대가 작은 개일수록 큰 개 쪽에서 먼저 거리와 허락을 맞춰야 합니다. 목줄을 줄여 옆에 붙은 것만으로도 우리 아이는 지금은 차분히 있을 때라는 신호를 받고, 상대 견주도 안심하고 지나갈 수 있습니다.',
+          tip:'인사 전 3가지: ① 줄은 1m ② 내 몸으로 두 개 사이를 반쯤 막기 ③ 상대 견주에게 먼저 묻기.' },
+        { lv:'ok', pts:7, bond:1, social:2,
+          t:'리드줄을 반쯤 줄이고 말없이 빠르게 지나간다',
+          fb:'줄을 줄인 판단은 나쁘지 않습니다. 다만 말티즈가 갑자기 우리 발밑으로 튀어나오면 40kg 아이가 놀라 멈추거나 짖을 수 있어요. 상대와 눈을 한 번 맞추고 "지나갈게요" 한마디면 상황이 훨씬 매끄러워집니다.',
+          tip:'작은 개는 큰 개의 시야 사각지대에서 갑자기 나타나기 쉽습니다. 2m 전에 내 몸으로 살짝 가려 주세요.' },
+        { lv:'bad', pts:-8, bond:-4, social:-8,
+          t:'"강아지끼리 친해지겠지" 하며 리드줄을 풀어 준다',
+          fb:'40kg과 3kg의 인사는 같은 무게로 오가지 않습니다. 말티즈가 놀라 도망치면 우리 아이는 그 움직임을 사냥감처럼 좇게 되고, 한 번의 사고로 대형견은 위험하다는 낙인이 남습니다.',
+          tip:'몸집 차이가 2배를 넘으면 자유 인사는 금지. 인사는 양쪽 보호자가 허락하고 줄을 잡은 채 3초만.' }
+      ]
+    },
+    {
+      id:'golden', name:'골든리트리버 보리', breed:'골든리트리버', size:'대형견', ic:'🦮', short:'골든리트리버 보리',
+      tag:'우호적인 대형견', cond:'거리 5m · 골든리트리버 · 꼬리 흔들며 앉아 있음',
+      look:{ scale:0.70, body:'#D9A45B', belly:'#EFD09A', ear:'#B9833E', accent:'#3C7050', floppy:true, tail:'wave' },
+      title:'꼬리를 크게 흔드는 골든리트리버가 앉아 있다',
+      scene:'상대 견주가 "우리 보리는 순해서 먼저 다가와도 돼요"라고 웃는다. 보리는 꼬리를 흔들며 몸을 낮추고 있다. 우리 아이의 귀는 앞으로 서 있고, 목줄에 힘이 살짝 들어갔다.',
+      opts:[
+        { lv:'best', pts:15, bond:4, social:9,
+          t:'목줄이 팽팽하지 않게 1.5m로 두고, 상대 견주에게 동의를 구한 뒤 두 개의 몸이 굳지 않았을 때만 3초 스니핑 인사',
+          fb:'목줄이 팽팽하면 그 긴장이 그대로 개에게 전달됩니다. 상대가 순하다고 해도 우리 아이의 몸 상태(귀·꼬리·눈)를 먼저 봐야 합니다. 짧은 스니핑 인사는 좋은 사회화 경험입니다.',
+          tip:'느슨한 목줄 = 차분함. 인사가 끝나면 "이리와"로 불러 짧게 끊어 주세요.' },
+        { lv:'ok', pts:7, bond:1, social:3,
+          t:'"다음에 인사해요" 하고 상대와 다른 방향으로 지나간다',
+          fb:'거리를 두는 건 항상 안전한 선택입니다. 다만 보호자가 먼저 말을 걸고 상대 개도 차분한 상황이었으니, 짧은 인사 한 번쯤은 시도해도 좋았을 자리였어요.',
+          tip:'모든 만남을 피하기만 하면 사회성이 자라지 않습니다. 차분한 상대와의 짧은 인사가 좋은 연습입니다.' },
+        { lv:'bad', pts:-8, bond:-4, social:-8,
+          t:'"순하다니까" 하며 두 아이가 자유롭게 뛰어놀게 둔다',
+          fb:'40kg 대형견 둘이 좁은 산책로에서 자유 놀이를 시작하면 몸싸움인지 놀이인지 구분이 순식간에 사라집니다. 특히 한쪽이 어린 개거나 노령견이면 사고 위험이 커집니다.',
+          tip:'대형견끼리의 놀이는 넓고 안전한 공간에서, 보호자가 개입할 수 있는 거리(3m 이내)에서만.' }
+      ]
+    },
+    {
+      id:'yellow', name:'노란 리본 루나', breed:'믹스견 · 중형', size:'중형견', ic:'🎗️', short:'노란 리본 루나', ribbon:true,
+      tag:'노란 리본 · 거리 두기', cond:'거리 6m · 노란 리본 · 보호자 다리 뒤에 숨어 있음',
+      look:{ scale:0.48, body:'#C9B08E', belly:'#E8D8C0', ear:'#8C6E4A', accent:'#F2C230', floppy:false, tail:'curl', ribbon:true },
+      title:'노란 리본을 단 강아지가 보호자 뒤에 숨어 있다',
+      scene:'상대 견주의 목줄에 노란 리본이 달려 있고, 작은 강아지가 다리 뒤에서 몸을 낮춘 채 한 발씩 물러난다. 보호자가 "저희는 낯가림이 심해서 접촉은 안 돼요"라고 말한다.',
+      opts:[
+        { lv:'best', pts:15, bond:4, social:9,
+          t:'길 반대편으로 넓게 돌아 5m 이상 거리를 두고, 간식으로 우리 아이 시선을 돌려 지나간다',
+          fb:'노란 리본은 "나는 공간이 필요해요"를 알리는 신호입니다. 거리를 벌리고 우리 아이에게 간식으로 시선을 돌리면, 상대도 안심하고 우리 아이도 멀리 있으면 내려놓아도 된다는 것을 배웁니다.',
+          tip:'노란 리본을 만나면: 5m 이상 거리 · 빤히 쳐다보지 않기 · 우리 개에게 간식으로 주의 끌기.' },
+        { lv:'ok', pts:7, bond:1, social:2,
+          t:'줄을 짧게 잡고 벽 쪽으로 최대한 붙어 빠르게 지나간다',
+          fb:'줄을 짧게 잡은 것은 맞지만, 그 자체로 목줄에 힘이 들어가 우리 아이도 경계 상태가 됩니다. 상대가 물러나 있는데 우리가 1m 옆을 스쳐 지나가면 상대의 불안이 더 커질 수 있어요.',
+          tip:'거리를 둘 공간이 없다면 잠시 멈춰 서서 상대가 먼저 지나가게 하세요.' },
+        { lv:'bad', pts:-8, bond:-4, social:-8,
+          t:'"자주 보면 친해지지 않을까요?" 하며 냄새를 맡게 다가간다',
+          fb:'노란 리본은 공격성이 아니라 이 개는 지금 공간이 필요하다는 배려의 표시입니다. 배려를 무시하고 다가가면 상대가 물거나, 우리 아이가 그 위협에 맞서는 법을 배우게 됩니다.',
+          tip:'노란·빨간 리본을 단 개는 이유가 있어요. 친해지는 것은 그 개의 준비가 됐을 때 상대 보호자가 먼저 허락한 경우뿐입니다.' }
+      ]
+    },
+    {
+      id:'bigdog', name:'대형견 로키', breed:'대형견 · 35kg', size:'대형견', ic:'🐕‍🦺', short:'대형견 로키',
+      tag:'또 다른 대형견', cond:'거리 8m · 대형견 · 좁은 길에서 정면으로 마주침',
+      look:{ scale:0.92, body:'#4A4B52', belly:'#6B6C74', ear:'#33343A', accent:'#C0392B', floppy:false, tail:'straight' },
+      title:'정면에서 대형견이 걸어온다, 둘 다 귀가 섰다',
+      scene:'좁은 산책로에서 35kg짜리 대형견이 정면으로 걸어온다. 상대도 우리 아이를 봤다. 두 개 모두 귀를 세우고 꼬리가 높게 올라갔다. 길은 좁고, 양옆은 풀숲이다.',
+      opts:[
+        { lv:'best', pts:15, bond:4, social:9,
+          t:'미리 속도를 줄여 길 한쪽으로 비켜서고, 줄을 1m로 줄여 내 몸 뒤로 붙인 뒤 상대가 지나갈 때까지 기다린다',
+          fb:'큰 개끼리는 정면으로 시선을 마주한 채 다가갈수록 긴장이 커집니다. 길을 비켜 주고 내 몸 뒤로 우리 아이를 붙이면 두 개 모두 서로를 볼 필요가 없어집니다. 8m에서 시작한 판단이 사고를 막습니다.',
+          tip:'대형견끼리 마주치면 8~10m 전에 결정하세요. 비켜서기 → 짧은 목줄 → 내 몸으로 가리기 → 상대가 지나갈 때까지 기다리기.' },
+        { lv:'ok', pts:7, bond:1, social:3,
+          t:'줄을 짧게 잡고 서로 옆을 스치듯 지나간다',
+          fb:'줄은 잡았지만 두 개가 1m 안에서 얼굴을 맞대게 됩니다. 이 순간 한쪽이 으르렁거리면 줄을 잡은 사람도 통제하기 어렵습니다. 속도를 줄이고 조금 더 거리를 두면 훨씬 안전합니다.',
+          tip:'스쳐 지나갈 때는 서로의 얼굴을 보지 않게, 같은 방향으로 잠시 걸어가게 하세요.' },
+        { lv:'bad', pts:-8, bond:-4, social:-8,
+          t:'"한 번 겨뤄 보게" 하며 두 개를 가까이 붙여 둔다',
+          fb:'서로 낯선 대형견이 좁은 길에서 코를 맞대면 위협인지 인사인지 구분하기 어렵습니다. 한 번의 싸움 경험은 성견에게 오래 남아 산책 자체를 힘들게 만듭니다.',
+          tip:'낯선 대형견과의 접촉은 원칙적으로 하지 않습니다. 특히 노령견(토리 8살·멜로디 7살)은 몸싸움 후 관절 부상 위험이 큽니다.' }
+      ]
+    }
+  ];
+
+  function defaultSeason(){
+    var m = new Date().getMonth() + 1;
+    if(m >= 3 && m <= 5) return 'spring';
+    if(m >= 6 && m <= 8) return 'summer';
+    if(m >= 9 && m <= 11) return 'autumn';
+    return 'winter';
+  }
+
   var GRADE = {
     S:{copy:'완벽에 가까운 준비입니다. 이 정도면 첫날부터 산책이 즐거울 겁니다.', mood:'happy'},
     A:{copy:'탄탄합니다. 몇 가지만 보완하면 충분히 안전하게 시작할 수 있습니다.', mood:'happy'},
@@ -1169,13 +1521,14 @@ figure.photo figcaption b{font-weight:700}
     partner:null,
     quiz:{ answers:[], done:false },
     cart:{ ids:[], done:false },
-    walk:{ choices:[], done:false, trust:50 },
+    walk:{ choices:[], meets:[], done:false, trust:50, social:50 },
+    scene:{ place:'park', season:'winter' },
     cond:{ day:0, happy:60, energy:45, accidents:0, log:[] },
     care:{ food:55, water:60, bond:50, mealAt:0, bondAt:[0,0,0] },
     best:0,
     bgmOn:true
   };
-  var ui = { quizFeedback:null, missionFeedback:null, returnStage:null, pick:null, dayResult:null, missionOpen:null, tab:'walk' };
+  var ui = { quizFeedback:null, missionFeedback:null, returnStage:null, pick:null, dayResult:null, missionOpen:null, encounterOpen:null, tab:'walk' };
 
   var ACCIDENTS = [
     {t:'쿠션 솜 터뜨리기', d:'거실 쿠션이 뜯겨 솜이 바닥에 깔렸습니다. 남은 에너지로 혼자 할 일을 찾은 겁니다.'},
@@ -1211,7 +1564,9 @@ figure.photo figcaption b{font-weight:700}
     var w = parseJSON(safeGet(KEYS.walk), null);
     if(w && Array.isArray(w.choices)){
       var ch = w.choices.slice(0, MISSIONS.length);
-      state.walk = { choices:ch, done: !!w.done, trust: clamp(Number(w.trust) || 50, 0, 100) };
+      var mt = Array.isArray(w.meets) ? w.meets.slice(0, ENCOUNTERS.length) : [];
+      var soc = parseInt(w.social, 10);
+      state.walk = { choices:ch, meets:mt, done: !!w.done, trust: clamp(Number(w.trust) || 50, 0, 100), social: isNaN(soc) ? 50 : clamp(soc, 0, 100) };
     }
     var cd = parseJSON(safeGet(KEYS.condition), null);
     if(cd && typeof cd === 'object'){
@@ -1242,12 +1597,17 @@ figure.photo figcaption b{font-weight:700}
       };
       if(!state.care.food && !state.care.water){ state.care.food = 55; state.care.water = 60; }
     }
+    var sc = parseJSON(safeGet(KEYS.scene), null);
+    if(sc && PLACES[sc.place] && SEASONS[sc.season]) state.scene = { place:sc.place, season:sc.season };
+    else state.scene = { place:'park', season:defaultSeason() };
     var mp = parseJSON(safeGet(KEYS.map), null);
-    if(mp && isFinite(mp.x) && isFinite(mp.y)){ dog.x = Number(mp.x); dog.y = Number(mp.y); }
+    if(mp && isFinite(mp.x) && isFinite(mp.y) && (!mp.place || mp.place === state.scene.place)){ dog.x = Number(mp.x); dog.y = Number(mp.y); }
+    else if(PLACES[state.scene.place]){ dog.x = PLACES[state.scene.place].start.x; dog.y = PLACES[state.scene.place].start.y; }
   }
   function saveQuiz(){ safeSet(KEYS.quiz, JSON.stringify({ answers:state.quiz.answers, done:state.quiz.done })); }
   function saveCart(){ safeSet(KEYS.cart, JSON.stringify({ ids:state.cart.ids, done:state.cart.done })); }
-  function saveWalk(){ safeSet(KEYS.walk, JSON.stringify({ choices:state.walk.choices, done:state.walk.done, trust:state.walk.trust })); }
+  function saveWalk(){ safeSet(KEYS.walk, JSON.stringify({ choices:state.walk.choices, meets:state.walk.meets, done:state.walk.done, trust:state.walk.trust, social:state.walk.social })); }
+  function saveScene(){ safeSet(KEYS.scene, JSON.stringify(state.scene)); }
   function saveCond(){
     safeSet(KEYS.condition, JSON.stringify({
       day:state.cond.day, happy:state.cond.happy, energy:state.cond.energy,
@@ -1412,6 +1772,10 @@ figure.photo figcaption b{font-weight:700}
     ui.quizFeedback = null;
     ui.missionFeedback = null;
     ui.dayResult = null;
+    ui.missionOpen = null;
+    ui.encounterOpen = null;
+    var sh0 = document.getElementById('sheet');
+    if(sh0) sh0.classList.remove('on');
     renderAll();
     try { window.scrollTo({ top:0, behavior:'smooth' }); } catch(e){ window.scrollTo(0,0); }
   }
@@ -1670,66 +2034,210 @@ figure.photo figcaption b{font-weight:700}
 
   /* ================= PART 2 · map ================= */
   var WORLD = { w: 1500, h: 1050 };
-  var MAP_POINTS = [
-    { i:0, x:300, y:230, ic:'🐕', label:'골목 코너' },
-    { i:1, x:1180, y:250, ic:'🛗', label:'엘리베이터' },
-    { i:2, x:1010, y:600, ic:'🤚', label:'벤치 앞' },
-    { i:3, x:430, y:830, ic:'🌱', label:'잔디밭' },
-    { i:4, x:1400, y:445, ic:'❄️', label:'겨울 산책로 끝' },
-    { i:5, x:900, y:440, ic:'🍗', label:'보도블록' }
-  ];
-  var MAP = { built: false, world: null, cam:{x:0,y:0}, viewW:620, viewH:448, PX:1, dpr:1 };
+  var MAP = { built: false, world: null, cam:{x:0,y:0}, viewW:620, viewH:448, PX:1, dpr:1, place:null, season:null };
   var dog = { x:760, y:470, dir:1, sp:0, phase:0, dist:0, lastPrint:0, prints:[], hearts:[], rest:0 };
   var input = { joy:{active:false, x:0, y:0}, target:null };
+  var NPCS = [];
+  var ENC_R = 70;
+
+  function curPlace(){ return PLACES[state.scene.place] || PLACES.park; }
+  function curPoints(){ return curPlace().points; }
+  function curPal(){ return SEASON_PAL[state.scene.season] || SEASON_PAL.winter; }
+  function pointLabel(pt, i){
+    if(i === 4 && pt.labels) return pt.labels[state.scene.season] || pt.label;
+    return pt.label;
+  }
+  function pointIcon(pt, i){
+    if(i === 4) return (SEASONS[state.scene.season] || SEASONS.winter).ic;
+    return pt.ic;
+  }
+  function getMission(i){
+    if(i === 1 && state.scene.place !== 'park' && MISSION_SPACE[state.scene.place]) return MISSION_SPACE[state.scene.place];
+    if(i === 4 && state.scene.season !== 'winter' && MISSION_WEATHER[state.scene.season]) return MISSION_WEATHER[state.scene.season];
+    return MISSIONS[i];
+  }
+
+  function initNpcs(){
+    var spots = curPlace().meets || [];
+    NPCS = ENCOUNTERS.map(function(e, i){
+      var s = spots[i] || { x0:400, y0:400, x1:600, y1:400 };
+      var dx = s.x1 - s.x0;
+      var face = s.face || (dx >= 0 ? 1 : -1);
+      return { i:i, x:s.x0, y:s.y0, x0:s.x0, y0:s.y0, x1:s.x1, y1:s.y1, t:0,
+        dir:1, face:face, facing:face, sp:32 + (i % 2) * 8, phase:i * 0.9 };
+    });
+  }
+  function updateNpcs(dt){
+    for(var i = 0; i < NPCS.length; i++){
+      var n = NPCS[i];
+      var dx = n.x1 - n.x0, dy = n.y1 - n.y0, len = Math.hypot(dx, dy) || 1;
+      n.t += n.dir * (n.sp * dt) / len;
+      if(n.t >= 1){ n.t = 1; n.dir = -1; }
+      else if(n.t <= 0){ n.t = 0; n.dir = 1; }
+      n.x = n.x0 + dx * n.t; n.y = n.y0 + dy * n.t;
+      if(Math.abs(dx) >= Math.abs(dy)) n.facing = n.dir * (dx >= 0 ? 1 : -1);
+      else n.facing = n.face;
+      n.phase += dt * 5.5;
+    }
+  }
+  function modalOpen(){
+    return (ui.missionOpen !== null && ui.missionOpen !== undefined) ||
+           (ui.encounterOpen !== null && ui.encounterOpen !== undefined);
+  }
+  function checkEncounters(){
+    if(modalOpen()) return;
+    for(var i = 0; i < NPCS.length; i++){
+      var c = state.walk.meets[i];
+      if(c !== undefined && c !== null) continue;
+      var n = NPCS[i];
+      if(Math.hypot(dog.x - n.x, dog.y - n.y) < ENC_R){ openEncounter(i); return; }
+    }
+  }
 
   function rnd(seed){ var s = seed; return function(){ s = (s * 9301 + 49297) % 233280; return s / 233280; }; }
-
-  function buildWorld(){
-    var c = document.createElement('canvas');
-    c.width = WORLD.w; c.height = WORLD.h;
-    var g = c.getContext('2d');
-    var R = rnd(7);
-    g.fillStyle = '#7EA266'; g.fillRect(0, 0, WORLD.w, WORLD.h);
-    for(var i = 0; i < 900; i++){
-      var x = R() * WORLD.w, y = R() * WORLD.h, r = 6 + R() * 24;
-      g.fillStyle = R() > 0.5 ? 'rgba(105,140,84,.20)' : 'rgba(150,178,110,.20)';
-      g.beginPath(); g.ellipse(x, y, r, r * 0.55, 0, 0, 6.3); g.fill();
+  function distToSeg(px, py, ax, ay, bx, by){
+    var dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy || 1;
+    var t = clamp(((px - ax) * dx + (py - ay) * dy) / l2, 0, 1);
+    return Math.hypot(px - (ax + dx * t), py - (ay + dy * t));
+  }
+  function distToPath(px, py, pts){
+    var d = 1e9;
+    for(var i = 0; i < pts.length - 1; i++){
+      d = Math.min(d, distToSeg(px, py, pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1]));
     }
-    // lawn
-    g.fillStyle = '#8FB86F';
+    return d;
+  }
+
+  /* ---- seasonal scenery helpers ---- */
+  function treeBroad(g, tx, ty, hh, P, season, R){
+    g.fillStyle = 'rgba(30,42,26,.18)';
+    g.beginPath(); g.ellipse(tx + 8, ty + 4, hh * 0.34, hh * 0.11, 0, 0, 6.3); g.fill();
+    g.fillStyle = P.trunk; g.fillRect(tx - 5, ty - hh * 0.5, 10, hh * 0.5 + 2);
+    if(season === 'winter'){
+      g.strokeStyle = P.trunk; g.lineWidth = 5; g.lineCap = 'round';
+      g.beginPath(); g.moveTo(tx, ty - hh * 0.3); g.lineTo(tx - hh * 0.24, ty - hh * 0.68); g.stroke();
+      g.beginPath(); g.moveTo(tx, ty - hh * 0.36); g.lineTo(tx + hh * 0.26, ty - hh * 0.72); g.stroke();
+      g.beginPath(); g.moveTo(tx, ty - hh * 0.45); g.lineTo(tx + hh * 0.06, ty - hh * 0.86); g.stroke();
+      g.strokeStyle = 'rgba(255,255,255,.85)'; g.lineWidth = 3;
+      g.beginPath(); g.moveTo(tx - hh * 0.2, ty - hh * 0.66); g.lineTo(tx - hh * 0.04, ty - hh * 0.55); g.stroke();
+      g.beginPath(); g.moveTo(tx + hh * 0.2, ty - hh * 0.69); g.lineTo(tx + hh * 0.04, ty - hh * 0.58); g.stroke();
+      return;
+    }
+    var r = hh * 0.3;
+    var cols = [P.leafA, P.leafB, P.leafC];
+    g.fillStyle = cols[Math.floor(R() * 3)];
+    g.beginPath(); g.arc(tx - r * 0.55, ty - hh * 0.55, r * 0.8, 0, 6.3); g.fill();
+    g.fillStyle = cols[Math.floor(R() * 3)];
+    g.beginPath(); g.arc(tx + r * 0.55, ty - hh * 0.58, r * 0.85, 0, 6.3); g.fill();
+    g.fillStyle = cols[Math.floor(R() * 3)];
+    g.beginPath(); g.arc(tx, ty - hh * 0.78, r, 0, 6.3); g.fill();
+    g.fillStyle = P.leafD; g.globalAlpha = 0.55;
+    g.beginPath(); g.arc(tx - r * 0.2, ty - hh * 0.86, r * 0.42, 0, 6.3); g.fill();
+    g.globalAlpha = 1;
+  }
+  function treePine(g, tx, ty, hh, P, season){
+    g.fillStyle = 'rgba(30,42,26,.18)';
+    g.beginPath(); g.ellipse(tx + 8, ty + 5, hh * 0.28, hh * 0.09, 0, 0, 6.3); g.fill();
+    g.fillStyle = P.trunk; g.fillRect(tx - 4, ty - 16, 8, 20);
+    var tiers = [
+      { b:ty - 8, a:ty - hh * 0.66, w:hh * 0.30, c:P.pineA },
+      { b:ty - hh * 0.38, a:ty - hh * 0.86, w:hh * 0.23, c:P.pineB },
+      { b:ty - hh * 0.64, a:ty - hh * 1.02, w:hh * 0.16, c:P.pineA }
+    ];
+    for(var i = 0; i < tiers.length; i++){
+      var t = tiers[i];
+      g.fillStyle = t.c;
+      g.beginPath(); g.moveTo(tx, t.a); g.lineTo(tx + t.w, t.b); g.lineTo(tx - t.w, t.b); g.closePath(); g.fill();
+      if(season === 'winter'){
+        g.fillStyle = 'rgba(255,255,255,.86)';
+        g.beginPath(); g.moveTo(tx, t.a); g.lineTo(tx + t.w * 0.55, t.a + (t.b - t.a) * 0.42);
+        g.lineTo(tx - t.w * 0.55, t.a + (t.b - t.a) * 0.42); g.closePath(); g.fill();
+      }
+    }
+  }
+  function bush(g, tx, ty, sz, P){
+    g.fillStyle = P.leafC; g.globalAlpha = 0.85;
+    g.beginPath(); g.ellipse(tx, ty, sz, sz * 0.62, 0, 0, 6.3); g.fill();
+    g.fillStyle = P.leafA; g.globalAlpha = 0.7;
+    g.beginPath(); g.ellipse(tx - sz * 0.3, ty - sz * 0.16, sz * 0.55, sz * 0.42, 0, 0, 6.3); g.fill();
+    g.globalAlpha = 1;
+  }
+  function rock(g, tx, ty, sz){
+    g.fillStyle = 'rgba(30,36,30,.16)'; g.beginPath(); g.ellipse(tx + 3, ty + 3, sz * 1.1, sz * 0.45, 0, 0, 6.3); g.fill();
+    g.fillStyle = '#9AA0A0'; g.beginPath(); g.ellipse(tx, ty, sz, sz * 0.66, 0, 0, 6.3); g.fill();
+    g.fillStyle = 'rgba(255,255,255,.28)'; g.beginPath(); g.ellipse(tx - sz * 0.25, ty - sz * 0.2, sz * 0.45, sz * 0.24, -0.3, 0, 6.3); g.fill();
+  }
+  function pavers(g, x0, y0, x1, y1, P, R){
+    g.fillStyle = P.pathEdge; g.fillRect(x0, y0, x1 - x0, y1 - y0);
+    g.fillStyle = P.path; g.fillRect(x0 + 3, y0 + 3, x1 - x0 - 6, y1 - y0 - 6);
+    g.save(); g.beginPath(); g.rect(x0, y0, x1 - x0, y1 - y0); g.clip();
+    for(var yy = y0; yy < y1; yy += 34){
+      var off = ((yy / 34) % 2) ? 32 : 0;
+      for(var xx = x0 - 64; xx < x1; xx += 64){
+        var t = R();
+        g.fillStyle = P.pathAlt[t > .66 ? 0 : (t > .33 ? 1 : 2)];
+        g.fillRect(xx + off + 2, yy + 2, 60, 30);
+      }
+    }
+    g.restore();
+  }
+  function strokeTrail(g, pts, width, P, R){
+    function path(){
+      g.beginPath();
+      g.moveTo(pts[0][0], pts[0][1]);
+      for(var i = 1; i < pts.length - 1; i++){
+        var mx = (pts[i][0] + pts[i + 1][0]) / 2, my = (pts[i][1] + pts[i + 1][1]) / 2;
+        g.quadraticCurveTo(pts[i][0], pts[i][1], mx, my);
+      }
+      var lp = pts[pts.length - 1];
+      g.lineTo(lp[0], lp[1]);
+    }
+    g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
+    g.strokeStyle = P.dirtEdge; g.lineWidth = width + 18; path(); g.stroke();
+    g.strokeStyle = P.dirtAlt; g.lineWidth = width; path(); g.stroke();
+    g.strokeStyle = P.dirt; g.lineWidth = width - 18; path(); g.stroke();
+    g.restore();
+    for(var k = 1; k < pts.length - 1; k++){
+      for(var q = 0; q < 8; q++){
+        var idx = Math.min(pts.length - 2, Math.floor(R() * (pts.length - 1)));
+        var a = pts[idx], b = pts[idx + 1], u = R();
+        var px = a[0] + (b[0] - a[0]) * u + (R() - 0.5) * width * 0.7;
+        var py = a[1] + (b[1] - a[1]) * u + (R() - 0.5) * width * 0.7;
+        g.fillStyle = R() > 0.5 ? 'rgba(255,255,255,.16)' : 'rgba(70,55,35,.14)';
+        g.beginPath(); g.ellipse(px, py, 3 + R() * 4, 2 + R() * 2, 0, 0, 6.3); g.fill();
+      }
+    }
+  }
+
+  /* ---- place layouts ---- */
+  function buildPark(g, P, R, season){
+    // lawn (bottom-left)
+    g.fillStyle = P.lawn;
     g.beginPath(); g.moveTo(250, 700); g.quadraticCurveTo(600, 660, 660, 900);
     g.quadraticCurveTo(500, 1030, 250, 1000); g.quadraticCurveTo(190, 820, 250, 700); g.fill();
-    g.strokeStyle = 'rgba(80,102,64,.55)'; g.lineWidth = 5; g.stroke();
+    g.strokeStyle = P.lawnEdge; g.lineWidth = 5; g.stroke();
     // alley (top-left)
-    g.fillStyle = '#8C8880';
-    g.beginPath(); g.moveTo(60, 90); g.lineTo(430, 90); g.lineTo(430, 350); g.lineTo(60, 350); g.closePath(); g.fill();
-    for(var a = 0; a < 60; a++){
-      g.strokeStyle = 'rgba(70,66,60,.18)'; g.lineWidth = 1;
-      g.beginPath(); g.moveTo(60 + a * 7, 90); g.lineTo(60 + a * 7 + 26, 350); g.stroke();
+    pavers(g, 60, 90, 430, 350, P, R);
+    g.save(); g.globalAlpha = 0.26; g.fillStyle = '#4A443C'; g.fillRect(60, 90, 370, 260); g.restore();
+    for(var a = 0; a < 28; a++){
+      g.strokeStyle = 'rgba(70,66,60,.16)'; g.lineWidth = 1;
+      g.beginPath(); g.moveTo(70 + a * 13, 90); g.lineTo(70 + a * 13 + 26, 350); g.stroke();
     }
-    // main boulevard
-    function pav(x0, y0, x1, y1){
-      g.fillStyle = '#CFC5B2'; g.fillRect(x0, y0, x1 - x0, y1 - y0);
-      g.save(); g.beginPath(); g.rect(x0, y0, x1 - x0, y1 - y0); g.clip();
-      for(var yy = y0; yy < y1; yy += 34){
-        var off = ((yy / 34) % 2) ? 32 : 0;
-        for(var xx = x0 - 64; xx < x1; xx += 64){
-          var t = R();
-          g.fillStyle = t > .66 ? '#D6CCB8' : (t > .33 ? '#C8BEA9' : '#DCD3C0');
-          g.fillRect(xx + off + 2, yy + 2, 60, 30);
-        }
-      }
-      g.restore();
+    // main boulevard + vertical road + plaza
+    pavers(g, 0, 355, WORLD.w, 505, P, R);
+    pavers(g, 645, 0, 775, WORLD.h, P, R);
+    pavers(g, 980, 170, 1440, 360, P, R);
+    for(var lm = 40; lm < WORLD.w; lm += 110){
+      g.fillStyle = 'rgba(255,255,255,.22)'; g.fillRect(lm, 428, 42, 4);
     }
-    pav(0, 355, WORLD.w, 505);
-    pav(645, 0, 775, WORLD.h);
-    pav(980, 170, 1440, 360);
     // apartment block (top right)
     g.fillStyle = '#E7E0D2'; g.fillRect(990, 40, 470, 140);
     g.fillStyle = '#D8D0C0'; g.fillRect(990, 168, 470, 14);
+    if(season === 'winter'){ g.fillStyle = 'rgba(255,255,255,.9)'; g.fillRect(990, 32, 470, 12); g.fillRect(988, 164, 474, 8); }
     for(var w2 = 0; w2 < 5; w2++){
-      g.fillStyle = '#9FB2BE'; g.fillRect(1020 + w2 * 88, 62, 56, 58);
+      g.fillStyle = season === 'winter' ? '#BCD0DC' : '#9FB2BE'; g.fillRect(1020 + w2 * 88, 62, 56, 58);
       g.strokeStyle = '#B7AFA0'; g.lineWidth = 3; g.strokeRect(1020 + w2 * 88, 62, 56, 58);
+      if(season === 'winter'){ g.fillStyle = 'rgba(255,255,255,.8)'; g.fillRect(1020 + w2 * 88, 114, 56, 7); }
     }
     // elevator entrance
     g.fillStyle = '#3B3833'; g.fillRect(1150, 176, 86, 96);
@@ -1742,33 +2250,233 @@ figure.photo figcaption b{font-weight:700}
       g.fillStyle = '#8A5A33'; g.fillRect(bx, by, 96, 12);
       g.fillStyle = '#6F4526'; g.fillRect(bx + 4, by + 16, 88, 9);
       g.fillStyle = '#4E4A44'; g.fillRect(bx + 8, by + 26, 7, 16); g.fillRect(bx + 81, by + 26, 7, 16);
+      if(season === 'winter'){ g.fillStyle = 'rgba(255,255,255,.8)'; g.fillRect(bx + 2, by - 3, 92, 5); }
     }
     bench(1000, 660); bench(690, 610);
     // water bowl
     g.fillStyle = '#B9B3A8'; g.beginPath(); g.ellipse(1080, 690, 22, 10, 0, 0, 6.3); g.fill();
-    g.fillStyle = '#7FB3C4'; g.beginPath(); g.ellipse(1080, 689, 15, 6, 0, 0, 6.3); g.fill();
-    // trees (metasequoia)
-    function tree(tx, ty, hh){
-      g.fillStyle = 'rgba(40,50,32,.18)';
-      g.beginPath(); g.ellipse(tx + 10, ty + 6, 26, 9, 0, 0, 6.3); g.fill();
-      g.fillStyle = '#6B4A2E'; g.fillRect(tx - 5, ty - 18, 10, 26);
-      g.fillStyle = '#3E6B3A';
-      g.beginPath(); g.moveTo(tx, ty - hh); g.lineTo(tx + 26, ty - 10); g.lineTo(tx - 26, ty - 10); g.closePath(); g.fill();
-      g.fillStyle = '#4E7F45';
-      g.beginPath(); g.moveTo(tx, ty - hh * .74); g.lineTo(tx + 20, ty - 12); g.lineTo(tx - 20, ty - 12); g.closePath(); g.fill();
+    g.fillStyle = P.water; g.beginPath(); g.ellipse(1080, 689, 15, 6, 0, 0, 6.3); g.fill();
+    // trees along boulevard
+    var i1 = 0;
+    for(var t2 = 60; t2 < WORLD.w; t2 += 168){ treeBroad(g, t2, 344, 92 + R() * 14, P, season, R); i1++; }
+    for(var t3 = 130; t3 < WORLD.w; t3 += 196){
+      if(season === 'winter' || i1 % 2) treePine(g, t3, 520, 82 + R() * 14, P, season);
+      else treeBroad(g, t3, 520, 84 + R() * 14, P, season, R);
+      i1++;
     }
-    for(var t2 = 60; t2 < WORLD.w; t2 += 168){ tree(t2, 344, 96); }
-    for(var t3 = 130; t3 < WORLD.w; t3 += 196){ tree(t3, 520, 84); }
-    for(var t4 = 300; t4 < 660; t4 += 150){ tree(t4, 990, 76); }
-    tree(1380, 1000, 90);
+    for(var t4 = 300; t4 < 660; t4 += 150){ treeBroad(g, t4, 990, 74 + R() * 12, P, season, R); }
+    treePine(g, 1380, 1000, 88, P, season);
     // lamps
-    g.fillStyle = '#57534C';
     [200, 560, 920, 1280].forEach(function(lx){
-      g.fillRect(lx, 470, 6, 44);
+      g.fillStyle = '#57534C'; g.fillRect(lx, 470, 6, 44);
       g.fillStyle = '#E8D79A'; g.beginPath(); g.arc(lx + 3, 466, 8, 0, 6.3); g.fill();
-      g.fillStyle = '#57534C';
     });
-    MAP.world = c; MAP.built = true;
+    if(season === 'winter'){
+      for(var sn = 0; sn < 16; sn++){
+        var sx = 260 + R() * 360, sy = 720 + R() * 250;
+        g.fillStyle = 'rgba(255,255,255,.65)'; g.beginPath(); g.ellipse(sx, sy, 18 + R() * 20, 7 + R() * 7, 0, 0, 6.3); g.fill();
+      }
+    }
+  }
+
+  function buildForest(g, P, R, season){
+    var trail = curPlace().trail;
+    // clearing / meadow (mission 3 zone)
+    g.fillStyle = P.lawn;
+    g.beginPath(); g.ellipse(1340, 745, 130, 92, -0.2, 0, 6.3); g.fill();
+    g.strokeStyle = P.lawnEdge; g.lineWidth = 4; g.stroke();
+    // winding trail
+    strokeTrail(g, trail, 108, P, R);
+    // rest shelter beside the trail (forest mission 1)
+    g.fillStyle = P.dirtAlt; g.beginPath(); g.ellipse(628, 318, 92, 64, 0, 0, 6.3); g.fill();
+    g.fillStyle = '#8A5A33'; g.fillRect(568, 286, 120, 66);
+    g.fillStyle = '#6F4526'; g.fillRect(562, 280, 132, 10);
+    g.fillStyle = '#B58455';
+    for(var dl = 0; dl < 5; dl++){ g.fillRect(576 + dl * 22, 292, 3, 54); }
+    g.fillStyle = '#5B4630'; g.fillRect(568, 262, 8, 24); g.fillRect(680, 262, 8, 24);
+    g.fillStyle = '#9C6B3D'; g.beginPath(); g.moveTo(556, 266); g.lineTo(636, 236); g.lineTo(704, 266); g.closePath(); g.fill();
+    if(season === 'winter'){
+      g.fillStyle = 'rgba(255,255,255,.85)';
+      g.beginPath(); g.moveTo(562, 262); g.lineTo(636, 234); g.lineTo(698, 260); g.closePath(); g.fill();
+      g.fillRect(566, 284, 124, 5);
+    }
+    // bench at forest mission 2 (980,145)
+    g.fillStyle = '#8A5A33'; g.fillRect(932, 202, 96, 12);
+    g.fillStyle = '#6F4526'; g.fillRect(936, 218, 88, 9);
+    g.fillStyle = '#4E4A44'; g.fillRect(940, 228, 7, 16); g.fillRect(1013, 228, 7, 16);
+    if(season === 'winter'){ g.fillStyle = 'rgba(255,255,255,.8)'; g.fillRect(934, 199, 92, 5); }
+    // wooden signpost
+    g.fillStyle = '#6B4A2E'; g.fillRect(462, 852, 7, 42);
+    g.fillStyle = '#C79A63'; g.fillRect(440, 852, 50, 16);
+    g.fillStyle = '#5B3E24'; g.font = 'bold 10px sans-serif'; g.textAlign = 'center'; g.fillText('숲길', 465, 864);
+    // scatter trees away from trail, meadow, shelter, bench
+    var placed = 0, tries = 0;
+    while(placed < 74 && tries < 900){
+      tries++;
+      var tx = 30 + R() * (WORLD.w - 60), ty = 60 + R() * (WORLD.h - 70);
+      if(distToPath(tx, ty, trail) < 104) continue;
+      if(Math.hypot(tx - 1340, ty - 745) < 118) continue;
+      if(Math.hypot(tx - 628, ty - 318) < 108) continue;
+      if(Math.hypot(tx - 980, ty - 210) < 90) continue;
+      if(Math.hypot(tx - 465, ty - 870) < 60) continue;
+      var hh = 68 + R() * 58;
+      if(R() < 0.48) treePine(g, tx, ty, hh, P, season);
+      else treeBroad(g, tx, ty, hh, P, season, R);
+      placed++;
+    }
+    for(var rk = 0; rk < 22; rk++){
+      var rx = 60 + R() * (WORLD.w - 120), ry = 80 + R() * (WORLD.h - 130);
+      if(distToPath(rx, ry, trail) < 78) continue;
+      if(R() < 0.45) rock(g, rx, ry, 12 + R() * 14);
+      else bush(g, rx, ry, 18 + R() * 14, P);
+    }
+    for(var gt = 0; gt < 60; gt++){
+      var gx = 40 + R() * (WORLD.w - 80), gy = 60 + R() * (WORLD.h - 80);
+      if(distToPath(gx, gy, trail) < 70) continue;
+      g.strokeStyle = season === 'winter' ? 'rgba(120,140,150,.5)' : 'rgba(60,105,55,.55)';
+      g.lineWidth = 2.4; g.lineCap = 'round';
+      g.beginPath(); g.moveTo(gx, gy); g.lineTo(gx - 4, gy - 10);
+      g.moveTo(gx, gy); g.lineTo(gx + 1, gy - 13);
+      g.moveTo(gx, gy); g.lineTo(gx + 6, gy - 9); g.stroke();
+    }
+  }
+
+  function buildRiver(g, P, R, season){
+    var loop = curPlace().loop;
+    // river
+    g.fillStyle = P.water; g.fillRect(0, 0, WORLD.w, 312);
+    g.fillStyle = 'rgba(60,90,70,.35)'; g.fillRect(0, 0, WORLD.w, 26);
+    for(var fb = 0; fb < 24; fb++){
+      g.fillStyle = P.pineA; g.beginPath(); g.arc(30 + fb * 66 + R() * 20, 16 + R() * 8, 14 + R() * 8, 0, 6.3); g.fill();
+    }
+    for(var rp = 0; rp < 90; rp++){
+      var rx = R() * WORLD.w, ry = 40 + R() * 240, rw = 18 + R() * 44;
+      g.strokeStyle = R() > 0.5 ? P.waterDeep : 'rgba(255,255,255,.38)';
+      g.lineWidth = 2 + R() * 2; g.lineCap = 'round';
+      g.beginPath(); g.moveTo(rx, ry); g.quadraticCurveTo(rx + rw / 2, ry - 5, rx + rw, ry); g.stroke();
+    }
+    if(season === 'winter'){
+      for(var fl = 0; fl < 14; fl++){
+        var fx = R() * WORLD.w, fy = 50 + R() * 210;
+        g.fillStyle = 'rgba(255,255,255,.6)'; g.beginPath(); g.ellipse(fx, fy, 22 + R() * 30, 8 + R() * 8, 0, 0, 6.3); g.fill();
+      }
+    }
+    // bank strip
+    g.fillStyle = season === 'winter' ? '#E3EAEF' : P.dirtAlt;
+    g.beginPath(); g.moveTo(0, 302);
+    for(var bx = 0; bx < WORLD.w; bx += 100){
+      g.quadraticCurveTo(bx + 50, 294 + Math.sin(bx / 140) * 10, bx + 100, 304);
+    }
+    g.lineTo(WORLD.w, 372); g.lineTo(0, 372); g.closePath(); g.fill();
+    // reeds
+    for(var rd = 0; rd < 90; rd++){
+      var dx2 = R() * WORLD.w, dy2 = 314 + R() * 42;
+      g.strokeStyle = P.reeds; g.lineWidth = 2.4; g.lineCap = 'round';
+      var hh2 = 16 + R() * 20;
+      g.beginPath(); g.moveTo(dx2, dy2); g.lineTo(dx2 + (R() - 0.5) * 8, dy2 - hh2); g.stroke();
+      if(R() > 0.7){
+        g.fillStyle = season === 'autumn' ? '#D9C08A' : (season === 'winter' ? '#F5F9FC' : '#C9A66B');
+        g.beginPath(); g.ellipse(dx2, dy2 - hh2, 2.4, 5, 0, 0, 6.3); g.fill();
+      }
+    }
+    // stones along the bank
+    for(var st = 0; st < 26; st++){
+      var sx = 20 + st * 58 + R() * 20;
+      g.fillStyle = '#A7AAAB'; g.beginPath(); g.ellipse(sx, 306 + R() * 10, 12 + R() * 8, 6 + R() * 3, 0, 0, 6.3); g.fill();
+    }
+    // riverside deck & stairs (river mission 1 at 1160,360)
+    g.fillStyle = '#8A5A33'; g.fillRect(1108, 286, 124, 104);
+    g.fillStyle = '#A97142';
+    for(var pl = 0; pl < 10; pl++){ g.fillRect(1112, 290 + pl * 10, 116, 3); }
+    g.fillStyle = '#6F4526'; g.fillRect(1104, 282, 6, 112); g.fillRect(1230, 282, 6, 112);
+    g.fillStyle = '#7C5230'; g.fillRect(1108, 280, 124, 8);
+    if(season === 'winter'){ g.fillStyle = 'rgba(255,255,255,.75)'; g.fillRect(1110, 279, 122, 6); }
+    // promenade
+    pavers(g, 0, 400, WORLD.w, 510, P, R);
+    for(var lm2 = 40; lm2 < WORLD.w; lm2 += 116){ g.fillStyle = 'rgba(255,255,255,.2)'; g.fillRect(lm2, 452, 44, 4); }
+    // loop path in the lawn
+    strokeTrail(g, loop, 78, P, R);
+    // lamp posts along promenade
+    [160, 600, 1040, 1480].forEach(function(lx){
+      g.fillStyle = '#57534C'; g.fillRect(lx, 512, 6, 46);
+      g.fillStyle = '#E8D79A'; g.beginPath(); g.arc(lx + 3, 508, 8, 0, 6.3); g.fill();
+    });
+    // bench near loop (1020,800)
+    g.fillStyle = '#8A5A33'; g.fillRect(1054, 850, 96, 12);
+    g.fillStyle = '#6F4526'; g.fillRect(1058, 866, 88, 9);
+    g.fillStyle = '#4E4A44'; g.fillRect(1062, 876, 7, 16); g.fillRect(1135, 876, 7, 16);
+    if(season === 'winter'){ g.fillStyle = 'rgba(255,255,255,.8)'; g.fillRect(1056, 847, 92, 5); }
+    // trees in the lower lawn
+    var placed2 = 0, tries2 = 0;
+    while(placed2 < 34 && tries2 < 700){
+      tries2++;
+      var tx = 30 + R() * (WORLD.w - 60), ty = 540 + R() * 470;
+      if(distToPath(tx, ty, loop) < 88) continue;
+      if(Math.hypot(tx - 1090, ty - 870) < 90) continue;
+      var hh3 = 62 + R() * 46;
+      if(R() < 0.4) treePine(g, tx, ty, hh3, P, season);
+      else treeBroad(g, tx, ty, hh3, P, season, R);
+      placed2++;
+    }
+    for(var tb = 90; tb < WORLD.w; tb += 260){
+      if(Math.abs(tb - 1160) < 140) continue;
+      treeBroad(g, tb, 392, 58 + R() * 16, P, season, R);
+    }
+    for(var bs = 0; bs < 12; bs++){
+      var bx2 = 40 + R() * (WORLD.w - 80), by2 = 560 + R() * 440;
+      if(distToPath(bx2, by2, loop) < 66) continue;
+      if(Math.hypot(bx2 - 1090, by2 - 870) < 70) continue;
+      bush(g, bx2, by2, 16 + R() * 12, P);
+    }
+  }
+
+  function buildWorld(){
+    var c = document.createElement('canvas');
+    c.width = WORLD.w; c.height = WORLD.h;
+    var g = c.getContext('2d');
+    var place = state.scene.place, season = state.scene.season;
+    var P = curPal();
+    var R = rnd(11 + SEASON_ORDER.indexOf(season) * 31 + PLACE_ORDER.indexOf(place) * 17);
+
+    g.fillStyle = P.base; g.fillRect(0, 0, WORLD.w, WORLD.h);
+    for(var i = 0; i < 950; i++){
+      var x = R() * WORLD.w, y = R() * WORLD.h, r = 6 + R() * 26;
+      g.fillStyle = R() > 0.5 ? P.altA : P.altB;
+      g.beginPath(); g.ellipse(x, y, r, r * 0.55, 0, 0, 6.3); g.fill();
+    }
+
+    if(place === 'forest') buildForest(g, P, R, season);
+    else if(place === 'river') buildRiver(g, P, R, season);
+    else buildPark(g, P, R, season);
+
+    // seasonal details sprinkled over the ground
+    if(season === 'autumn'){
+      for(var lf = 0; lf < 150; lf++){
+        var lx = R() * WORLD.w, ly = 40 + R() * (WORLD.h - 60);
+        g.fillStyle = R() > 0.5 ? 'rgba(217,100,47,.55)' : 'rgba(236,157,60,.55)';
+        g.beginPath(); g.ellipse(lx, ly, 5 + R() * 5, 2.4 + R() * 2, R() * 3, 0, 6.3); g.fill();
+      }
+    } else if(season === 'winter'){
+      for(var sf = 0; sf < 90; sf++){
+        var sx2 = R() * WORLD.w, sy2 = 40 + R() * (WORLD.h - 60);
+        g.fillStyle = 'rgba(255,255,255,.5)';
+        g.beginPath(); g.ellipse(sx2, sy2, 12 + R() * 24, 5 + R() * 8, 0, 0, 6.3); g.fill();
+      }
+    } else if(season === 'spring'){
+      for(var pf = 0; pf < 160; pf++){
+        var px2 = R() * WORLD.w, py2 = 40 + R() * (WORLD.h - 60);
+        g.fillStyle = R() > 0.5 ? 'rgba(244,166,192,.6)' : 'rgba(255,255,255,.6)';
+        g.beginPath(); g.ellipse(px2, py2, 4 + R() * 4, 2.2 + R() * 2, R() * 3, 0, 6.3); g.fill();
+      }
+    }
+
+    MAP.world = c; MAP.built = true; MAP.place = place; MAP.season = season;
+  }
+
+  function ensureWorld(){
+    if(MAP.built && MAP.place === state.scene.place && MAP.season === state.scene.season) return;
+    buildWorld();
+    initNpcs();
   }
 
   function resizeCanvas(){
@@ -1820,6 +2528,176 @@ figure.photo figcaption b{font-weight:700}
     g.drawImage(sheet, f * SPR.fw, 0, SPR.fw, SPR.fh, SPR.X0, -SPR.Y0, SPR.W, SPR.H);
   }
 
+  function hash01(i){
+    var x = Math.sin(i * 127.1 + 311.7) * 43758.5453;
+    return x - Math.floor(x);
+  }
+  function drawWeather(g, cw, ch, t){
+    var w = curPal().weather;
+    var i, x, y;
+    if(w === 'snow'){
+      g.fillStyle = 'rgba(255,255,255,.92)';
+      for(i = 0; i < 58; i++){
+        var sp = 16 + hash01(i + 3) * 26;
+        x = (hash01(i) * (cw + 40) + Math.sin(t * 0.7 + i) * 10 + t * 9) % (cw + 40) - 20;
+        if(x < -20) x += cw + 40;
+        y = (hash01(i + 11) * (ch + 40) + t * sp) % (ch + 40) - 20;
+        var rr = 1.1 + hash01(i + 5) * 2.2;
+        g.globalAlpha = 0.55 + hash01(i + 7) * 0.4;
+        g.beginPath(); g.arc(x, y, rr, 0, 6.3); g.fill();
+      }
+      g.globalAlpha = 1;
+    } else if(w === 'petal'){
+      for(i = 0; i < 38; i++){
+        var psp = 18 + hash01(i + 2) * 20;
+        x = (hash01(i) * (cw + 60) + t * (12 + hash01(i + 4) * 16)) % (cw + 60) - 30;
+        y = (hash01(i + 9) * (ch + 40) + t * psp) % (ch + 40) - 20;
+        g.save();
+        g.translate(x + Math.sin(t * 1.1 + i) * 14, y);
+        g.rotate(t * (0.6 + hash01(i + 6)) + i);
+        g.globalAlpha = 0.75;
+        g.fillStyle = i % 3 === 0 ? '#FDE6EF' : '#F6A9C4';
+        g.beginPath(); g.ellipse(0, 0, 4.2 + hash01(i + 8) * 1.6, 2.3, 0, 0, 6.3); g.fill();
+        g.restore();
+      }
+      g.globalAlpha = 1;
+    } else if(w === 'leaf'){
+      var lcols = ['#D9642F', '#EC9D3C', '#C7482A', '#E7B04A'];
+      for(i = 0; i < 24; i++){
+        var lsp = 26 + hash01(i + 2) * 24;
+        x = (hash01(i) * (cw + 80) + t * (14 + hash01(i + 4) * 18)) % (cw + 80) - 40;
+        y = (hash01(i + 9) * (ch + 60) + t * lsp) % (ch + 60) - 30;
+        g.save();
+        g.translate(x + Math.sin(t * 1.3 + i) * 20, y);
+        g.rotate(t * (0.7 + hash01(i + 6)) + i * 2);
+        g.globalAlpha = 0.88;
+        g.fillStyle = lcols[i % 4];
+        g.beginPath(); g.moveTo(-6, 0); g.quadraticCurveTo(0, -6, 6, 0);
+        g.quadraticCurveTo(0, 5, -6, 0); g.fill();
+        g.strokeStyle = 'rgba(120,60,20,.5)'; g.lineWidth = 1;
+        g.beginPath(); g.moveTo(-5, 0); g.lineTo(6, 0); g.stroke();
+        g.restore();
+      }
+      g.globalAlpha = 1;
+    } else {
+      for(i = 0; i < 30; i++){
+        x = (hash01(i) * (cw + 40) + Math.sin(t * 0.5 + i * 1.7) * 22 + t * 6) % (cw + 40) - 20;
+        if(x < -20) x += cw + 40;
+        y = (hash01(i + 9) * (ch + 40) - t * (6 + hash01(i + 3) * 8)) % (ch + 40);
+        if(y < 0) y += ch + 40;
+        y -= 20;
+        var tw = 0.25 + 0.35 * (0.5 + 0.5 * Math.sin(t * 2.2 + i));
+        g.globalAlpha = tw;
+        g.fillStyle = i % 3 === 0 ? '#FFF4C2' : '#EFFFD0';
+        g.beginPath(); g.arc(x, y, 1.6 + hash01(i + 4) * 2.2, 0, 6.3); g.fill();
+      }
+      g.globalAlpha = 1;
+    }
+  }
+
+  function drawNpcDog(g, n, cx, cy, PX, t){
+    var e = ENCOUNTERS[n.i];
+    if(!e) return;
+    var L = e.look;
+    var done = state.walk.meets[n.i] !== undefined && state.walk.meets[n.i] !== null;
+    var sx = (n.x - cx) * PX, sy = (n.y - cy) * PX;
+    var u = PX * L.scale * 1.9;
+    var f = n.facing >= 0 ? 1 : -1;
+    g.save();
+    g.translate(sx, sy);
+    if(done) g.globalAlpha = 0.82;
+    g.fillStyle = 'rgba(24,34,20,.24)';
+    g.beginPath(); g.ellipse(0, 2 * u, 58 * u, 12 * u, 0, 0, 6.3); g.fill();
+    g.save();
+    g.scale(f * u, u);
+    var swing = Math.sin(n.phase) * 6;
+    var swing2 = Math.sin(n.phase + Math.PI) * 6;
+    // legs
+    g.strokeStyle = L.body; g.lineWidth = 9; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(-24, -26); g.lineTo(-24 + swing, -2); g.stroke();
+    g.beginPath(); g.moveTo(-12, -24); g.lineTo(-12 + swing2, -2); g.stroke();
+    g.beginPath(); g.moveTo(20, -26); g.lineTo(20 + swing2, -2); g.stroke();
+    g.beginPath(); g.moveTo(30, -24); g.lineTo(30 + swing, -2); g.stroke();
+    // tail
+    g.strokeStyle = L.body; g.lineWidth = 7; g.lineCap = 'round'; g.lineJoin = 'round';
+    g.beginPath();
+    if(L.tail === 'curl'){
+      g.moveTo(-40, -42); g.quadraticCurveTo(-58, -50, -52, -70 + Math.sin(n.phase * 2) * 3);
+    } else if(L.tail === 'wave'){
+      g.moveTo(-40, -40); g.quadraticCurveTo(-58, -46 + Math.sin(n.phase * 2.4) * 8, -54, -62 + Math.sin(n.phase * 2.4) * 10);
+    } else {
+      g.moveTo(-42, -42); g.quadraticCurveTo(-58, -36, -70, -26 + Math.sin(n.phase * 1.8) * 4);
+    }
+    g.stroke();
+    // body
+    g.fillStyle = L.body;
+    g.beginPath(); g.ellipse(-2, -36, 42, 19, 0, 0, 6.3); g.fill();
+    g.fillStyle = L.belly || L.body;
+    g.beginPath(); g.ellipse(0, -27, 30, 9, 0, 0, 6.3); g.fill();
+    // neck + head
+    g.fillStyle = L.body;
+    g.beginPath(); g.ellipse(30, -48, 18, 15, -0.3, 0, 6.3); g.fill();
+    g.beginPath(); g.arc(40, -58, 16, 0, 6.3); g.fill();
+    g.beginPath(); g.ellipse(55, -53, 13, 9, 0, 0, 6.3); g.fill();
+    g.fillStyle = '#2B211C';
+    g.beginPath(); g.ellipse(66, -54, 3.4, 2.8, 0, 0, 6.3); g.fill();
+    g.beginPath(); g.arc(45, -61, 2.4, 0, 6.3); g.fill();
+    // ears
+    if(L.floppy){
+      g.fillStyle = L.ear;
+      g.beginPath(); g.ellipse(31, -56, 7, 16, 0.25, 0, 6.3); g.fill();
+    } else {
+      g.fillStyle = L.ear;
+      g.beginPath(); g.moveTo(33, -68); g.lineTo(30, -88); g.lineTo(44, -70); g.closePath(); g.fill();
+      g.beginPath(); g.moveTo(40, -69); g.lineTo(46, -86); g.lineTo(52, -68); g.closePath(); g.fill();
+    }
+    // collar
+    g.strokeStyle = L.accent; g.lineWidth = 5;
+    g.beginPath(); g.moveTo(26, -44); g.lineTo(36, -40); g.stroke();
+    // yellow ribbon
+    if(L.ribbon || e.ribbon){
+      g.fillStyle = '#F2C230';
+      g.beginPath(); g.moveTo(26, -42); g.lineTo(12, -54); g.lineTo(14, -36); g.closePath(); g.fill();
+      g.beginPath(); g.moveTo(26, -42); g.lineTo(40, -54); g.lineTo(38, -35); g.closePath(); g.fill();
+      g.beginPath(); g.arc(26, -42, 4.5, 0, 6.3); g.fill();
+    }
+    // owner behind the dog
+    var ox = -96, bob = Math.sin(n.phase * 0.5) * 2;
+    g.fillStyle = 'rgba(24,34,20,.20)';
+    g.beginPath(); g.ellipse(ox, 2, 26, 8, 0, 0, 6.3); g.fill();
+    g.strokeStyle = '#3C4250'; g.lineWidth = 9; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(ox - 6, -34); g.lineTo(ox - 8, -2 + bob * 0.4); g.stroke();
+    g.beginPath(); g.moveTo(ox + 6, -34); g.lineTo(ox + 9, -2 - bob * 0.4); g.stroke();
+    g.fillStyle = '#5B6778';
+    g.beginPath();
+    if(g.roundRect){ g.roundRect(ox - 14, -78, 28, 46, 10); } else { g.rect(ox - 14, -78, 28, 46); }
+    g.fill();
+    g.fillStyle = '#E7C3A0';
+    g.beginPath(); g.arc(ox, -92, 12, 0, 6.3); g.fill();
+    g.fillStyle = '#3A3128';
+    g.beginPath(); g.arc(ox - 1, -96, 12, Math.PI, Math.PI * 2); g.fill();
+    // arm + leash
+    g.strokeStyle = '#5B6778'; g.lineWidth = 8; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(ox + 8, -68); g.lineTo(ox + 30, -50); g.stroke();
+    g.strokeStyle = (L.ribbon || e.ribbon) ? '#8A6F1F' : '#54402F'; g.lineWidth = 2.6;
+    g.beginPath(); g.moveTo(ox + 30, -50); g.quadraticCurveTo(-24, -22, 28, -44); g.stroke();
+    g.restore();
+
+    // floating marker above the pair
+    g.save();
+    g.globalAlpha = done ? 0.7 : 1;
+    g.font = Math.round(15 * Math.max(0.85, PX * 1.1)) + 'px sans-serif';
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    var by = -112 * u - 6 + (done ? 0 : Math.sin(t * 3 + n.i) * 3);
+    g.fillStyle = done ? 'rgba(60,112,80,.85)' : 'rgba(255,255,255,.9)';
+    g.beginPath(); g.arc(0, by, 11, 0, 6.3); g.fill();
+    g.fillStyle = done ? '#fff' : '#8A4A1F';
+    g.fillText(done ? '✓' : '🐾', 0, by + 1);
+    g.restore();
+    g.restore();
+    g.globalAlpha = 1;
+  }
+
   function drawMap(force){
     var cv = document.getElementById('walkCanvas');
     if(!cv || !MAP.built || !MAP.cssW) return;
@@ -1836,19 +2714,22 @@ figure.photo figcaption b{font-weight:700}
     MAP.cam.x = cx; MAP.cam.y = cy;
     g.imageSmoothingQuality = 'high';
     g.drawImage(MAP.world, cx, cy, MAP.viewW, MAP.viewH, 0, 0, cw, ch);
+    var pal = curPal();
+    if(pal.amb){ g.fillStyle = pal.amb; g.fillRect(0, 0, cw, ch); }
     // ground prints
     for(var i = 0; i < dog.prints.length; i++){
       var p = dog.prints[i];
       g.globalAlpha = p.life * 0.5;
-      g.fillStyle = '#5E7A4B';
+      g.fillStyle = state.scene.season === 'winter' ? '#8FA6B6' : '#5E7A4B';
       g.beginPath();
       g.ellipse((p.x - cx) * PX, (p.y - cy) * PX, 1.7, 2.5, 0, 0, 6.3);
       g.fill();
     }
     g.globalAlpha = 1;
     // mission points
-    for(var m = 0; m < MAP_POINTS.length; m++){
-      var pt = MAP_POINTS[m];
+    var pts = curPoints();
+    for(var m = 0; m < pts.length && m < MISSIONS.length; m++){
+      var pt = pts[m];
       var sx = (pt.x - cx) * PX, sy = (pt.y - cy) * PX;
       if(sx < -40 || sy < -40 || sx > cw + 40 || sy > ch + 40) continue;
       var done = state.walk.choices[m] !== undefined && state.walk.choices[m] !== null;
@@ -1861,18 +2742,22 @@ figure.photo figcaption b{font-weight:700}
       g.lineWidth = 2; g.strokeStyle = done ? '#2A5540' : '#8A5A33'; g.stroke();
       g.globalAlpha = 1;
       g.font = '14px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-      g.fillText(done ? '✓' : pt.ic, sx, sy + 1);
+      g.fillText(done ? '✓' : pointIcon(pt, m), sx, sy + 1);
+    }
+    // other dogs & owners
+    for(var n2 = 0; n2 < NPCS.length; n2++){
+      drawNpcDog(g, NPCS[n2], cx, cy, PX, Date.now() / 1000);
     }
     // hearts
     for(var hh = 0; hh < dog.hearts.length; hh++){
       var hd = dog.hearts[hh];
       g.globalAlpha = Math.max(0, hd.life);
       g.font = Math.round(16 * Math.max(0.7, PX * 1.4)) + 'px sans-serif';
-      g.textAlign = 'center';
+      g.textAlign = 'center'; g.textBaseline = 'alphabetic';
       g.fillText(hd.ch, (hd.x - cx) * PX, (hd.y - cy) * PX);
     }
     g.globalAlpha = 1;
-    // dog
+    // player dog
     var dx = (dog.x - cx) * PX, dy = (dog.y - cy) * PX;
     g.save();
     g.beginPath(); g.ellipse(dx - dog.dir * 42 * PX, dy, 84 * PX, 13 * PX, 0, 0, 6.3);
@@ -1896,6 +2781,8 @@ figure.photo figcaption b{font-weight:700}
                        (handX - cx) * PX, (handY - cy) * PX);
     g.stroke();
     g.restore();
+    // weather particles (screen space)
+    drawWeather(g, cw, ch, Date.now() / 1000);
     g.restore();
   }
 
@@ -1905,12 +2792,37 @@ figure.photo figcaption b{font-weight:700}
     MISSIONS.forEach(function(m, i){
       var c = state.walk.choices[i];
       if(c === undefined || c === null) return;
-      var o = m.opts[c];
+      var o = getMission(i).opts[c];
       if(o) raw += o.pts;
     });
     return raw;
   }
-  function mannerScore(){ return clamp(Math.round(missionRaw() / 100 * 100), 0, 100); }
+  function encounterRaw(){
+    var raw = 0;
+    ENCOUNTERS.forEach(function(e, i){
+      var c = state.walk.meets[i];
+      if(c === undefined || c === null) return;
+      var o = e.opts[c];
+      if(o) raw += o.pts;
+    });
+    return raw;
+  }
+  function mannerMax(){
+    var max = 0;
+    MISSIONS.forEach(function(m, i){
+      var mx = 0;
+      getMission(i).opts.forEach(function(o){ if(o.pts > mx) mx = o.pts; });
+      max += mx;
+    });
+    ENCOUNTERS.forEach(function(e){
+      var mx = 0;
+      e.opts.forEach(function(o){ if(o.pts > mx) mx = o.pts; });
+      max += mx;
+    });
+    return max || 1;
+  }
+  function mannerScore(){ return clamp(Math.round((missionRaw() + encounterRaw()) / mannerMax() * 100), 0, 100); }
+  function socialScore(){ return clamp(Math.round(state.walk.social), 0, 100); }
   function missionsDone(){
     var n = 0;
     MISSIONS.forEach(function(m, i){
@@ -1918,6 +2830,14 @@ figure.photo figcaption b{font-weight:700}
     });
     return n;
   }
+  function meetsDone(){
+    var n = 0;
+    ENCOUNTERS.forEach(function(e, i){
+      if(state.walk.meets[i] !== undefined && state.walk.meets[i] !== null) n++;
+    });
+    return n;
+  }
+  function allSituationsDone(){ return missionsDone() === MISSIONS.length && meetsDone() === ENCOUNTERS.length; }
   function setBar(el, v){ if(el) el.style.width = clamp(v, 0, 100) + '%'; }
   function condBadge(){
     var c = state.cond;
@@ -1937,9 +2857,10 @@ figure.photo figcaption b{font-weight:700}
       gaugeCell('e', '쌓인 에너지', state.cond.energy) +
       gaugeCell('f', '포만감', state.care.food) +
       gaugeCell('w', '수분', state.care.water) +
-      gaugeCell('b', '유대감', state.care.bond);
+      gaugeCell('b', '유대감', state.care.bond) +
+      gaugeCell('s', '사회성', socialScore());
     var tv = document.getElementById('tabWalkSub');
-    if(tv) tv.textContent = missionsDone() + '/6 상황';
+    if(tv) tv.textContent = missionsDone() + '/' + MISSIONS.length + ' · 만남 ' + meetsDone() + '/' + ENCOUNTERS.length;
     var tl = document.getElementById('tabLifeSub');
     if(tl) tl.textContent = 'DAY ' + Math.min(state.cond.day + 1, DAYS) + '/' + DAYS;
     var tc = document.getElementById('tabCareSub');
@@ -1994,12 +2915,21 @@ figure.photo figcaption b{font-weight:700}
   function renderPointList(){
     var box = document.getElementById('pointList');
     if(!box) return;
-    box.innerHTML = MAP_POINTS.map(function(p, i){
+    var pts = curPoints();
+    var html = '';
+    for(var i = 0; i < pts.length && i < MISSIONS.length; i++){
       var done = state.walk.choices[i] !== undefined && state.walk.choices[i] !== null;
-      return '<span class="pt' + (done ? ' done' : '') + '">' + (done ? '✓' : p.ic) + ' ' + p.label + '</span>';
-    }).join('') + (missionsDone() === MISSIONS.length
-      ? '<button type="button" class="pt done" style="border:0;font-weight:700;cursor:pointer" data-act="to-report">6/6 완료 · 종합 리포트 보기 →</button>'
-      : '');
+      html += '<span class="pt' + (done ? ' done' : '') + '">' + (done ? '✓' : pointIcon(pts[i], i)) + ' ' + pointLabel(pts[i], i) + '</span>';
+    }
+    ENCOUNTERS.forEach(function(e, i){
+      var mdone = state.walk.meets[i] !== undefined && state.walk.meets[i] !== null;
+      html += '<span class="pt meet' + (mdone ? ' done' : '') + '">' + (mdone ? '✓' : e.ic) + ' ' + e.short + '</span>';
+    });
+    if(allSituationsDone()){
+      html += '<button type="button" class="pt done" style="border:0;font-weight:700;cursor:pointer" data-act="to-report">' +
+        MISSIONS.length + '/' + MISSIONS.length + ' + 만남 ' + ENCOUNTERS.length + '/' + ENCOUNTERS.length + ' 완료 · 종합 리포트 보기 →</button>';
+    }
+    box.innerHTML = html;
   }
 
   function renderStage3(){
@@ -2008,22 +2938,76 @@ figure.photo figcaption b{font-weight:700}
   function renderStage3inner(){
     renderGauges();
     renderBond();
+    renderCourse();
     renderPointList();
     var el = document.getElementById('expLede');
     if(el){
-      el.textContent = P().name + '와 사흘을 보냅니다. 산책로를 직접 걸어 다니고, 밥·물·교감을 챙기세요.';
+      el.textContent = P().name + '와 사흘을 보냅니다. 장소와 계절을 골라 산책로를 걷고, 다른 강아지와의 만남까지 연습해 보세요. 밥·물·교감도 잊지 마세요.';
     }
+    ensureWorld();
+    resizeCanvas();
+    updateHud();
+    renderRoutine();
+    renderActionsLife();
+    startLoop();
+  }
+
+  function updateHud(){
     var md = document.getElementById('mapDone');
-    if(md) md.textContent = missionsDone() + '/6';
+    if(md) md.textContent = missionsDone() + '/' + MISSIONS.length;
+    var mt = document.getElementById('mapMeet');
+    if(mt) mt.textContent = meetsDone() + '/' + ENCOUNTERS.length;
     var dst = document.getElementById('mapDist');
     if(dst) dst.textContent = Math.round(dog.dist) + 'm';
     var mm = document.getElementById('mapMood');
     if(mm) mm.textContent = moodWord();
-    if(!MAP.built) buildWorld();
+    var tv = document.getElementById('tabWalkSub');
+    if(tv) tv.textContent = missionsDone() + '/' + MISSIONS.length + ' · 만남 ' + meetsDone() + '/' + ENCOUNTERS.length;
+  }
+
+  function renderCourse(){
+    var now = document.getElementById('courseNow');
+    var pl = curPlace(), sn = SEASONS[state.scene.season] || SEASONS.winter;
+    if(now) now.textContent = pl.name + ' · ' + sn.label;
+    var pr = document.getElementById('placeRow');
+    if(pr){
+      pr.innerHTML = PLACE_ORDER.map(function(k){
+        var p = PLACES[k];
+        return '<button type="button" class="placebtn' + (k === state.scene.place ? ' on' : '') + '" data-act="place" data-place="' + k + '">' +
+          '<span class="pi">' + p.ic + '</span><b>' + p.name + '</b><small>' + p.sub + '</small></button>';
+      }).join('');
+    }
+    var sr = document.getElementById('seasonRow');
+    if(sr){
+      sr.innerHTML = SEASON_ORDER.map(function(k){
+        var s = SEASONS[k];
+        return '<button type="button" class="seasonbtn' + (k === state.scene.season ? ' on' : '') + '" data-act="season" data-season="' + k + '">' +
+          '<span>' + s.ic + '</span>' + s.name + '</button>';
+      }).join('');
+    }
+  }
+
+  function applyScene(place, season, byUser){
+    if(!PLACES[place] || !SEASONS[season]) return;
+    var placeChanged = place !== state.scene.place;
+    state.scene = { place:place, season:season };
+    saveScene();
+    MAP.built = false;
+    ensureWorld();
+    if(placeChanged){
+      var st = PLACES[place].start;
+      dog.x = st.x; dog.y = st.y; dog.prints = []; input.target = null;
+    }
+    input.joy.active = false; input.joy.x = 0; input.joy.y = 0;
+    renderCourse();
+    renderPointList();
+    updateHud();
     resizeCanvas();
-    renderRoutine();
-    renderActionsLife();
-    startLoop();
+    saveMapPos();
+    if(byUser){
+      var pl = PLACES[place], sn = SEASONS[season];
+      toast(pl.ic + ' ' + pl.name + ' · ' + sn.label + ' 코스로 바뀌었습니다.');
+    }
   }
 
   function renderActionsLife(){
@@ -2056,7 +3040,7 @@ figure.photo figcaption b{font-weight:700}
   }
   function updateWalk(dt){
     var vx = 0, vy = 0;
-    if(ui.missionOpen !== null && ui.missionOpen !== undefined){ input.joy.active = false; }
+    if(modalOpen()){ input.joy.active = false; input.target = null; }
     if(input.joy.active && (input.joy.x || input.joy.y)){
       vx = input.joy.x; vy = input.joy.y;
     } else if(input.target){
@@ -2109,31 +3093,45 @@ figure.photo figcaption b{font-weight:700}
     var camX = dog.x - MAP.viewW / 2, camY = dog.y - MAP.viewH / 2;
     MAP.cam.x += (camX - MAP.cam.x) * Math.min(1, dt * 6);
     MAP.cam.y += (camY - MAP.cam.y) * Math.min(1, dt * 6);
+    if(!modalOpen()){ updateNpcs(dt); checkEncounters(); }
     tickCare(dt);
   }
 
   function checkPoints(){
-    if(ui.missionOpen !== null && ui.missionOpen !== undefined) return;
-    for(var i = 0; i < MAP_POINTS.length; i++){
-      var p = MAP_POINTS[i];
+    if(modalOpen()) return;
+    var pts = curPoints();
+    for(var i = 0; i < pts.length && i < MISSIONS.length; i++){
+      var p = pts[i];
       if(state.walk.choices[i] !== undefined && state.walk.choices[i] !== null) continue;
       if(Math.hypot(dog.x - p.x, dog.y - p.y) < 34){ openMission(i); return; }
     }
   }
-  function nearestTodoPoint(){
-    var best = -1, bd = 1e9;
-    MAP_POINTS.forEach(function(p, i){
-      if(state.walk.choices[i] !== undefined && state.walk.choices[i] !== null) return;
-      var d = Math.hypot(dog.x - p.x, dog.y - p.y);
-      if(d < bd){ bd = d; best = i; }
-    });
+  function nearestTodo(){
+    var best = null, bd = 1e9;
+    var pts = curPoints();
+    for(var i = 0; i < pts.length && i < MISSIONS.length; i++){
+      if(state.walk.choices[i] !== undefined && state.walk.choices[i] !== null) continue;
+      var d = Math.hypot(dog.x - pts[i].x, dog.y - pts[i].y);
+      if(d < bd){ bd = d; best = { x:pts[i].x, y:pts[i].y, ic:pointIcon(pts[i], i), label:pointLabel(pts[i], i) }; }
+    }
+    for(var k = 0; k < NPCS.length; k++){
+      if(state.walk.meets[k] !== undefined && state.walk.meets[k] !== null) continue;
+      var n = NPCS[k];
+      var mx = (n.x0 + n.x1) / 2, my = (n.y0 + n.y1) / 2;
+      var d2 = Math.hypot(dog.x - mx, dog.y - my);
+      if(d2 < bd){ bd = d2; best = { x:mx, y:my, ic:ENCOUNTERS[k].ic, label:ENCOUNTERS[k].name }; }
+    }
     return best;
+  }
+  function isVariantMission(i){
+    return (i === 1 && state.scene.place !== 'park') || (i === 4 && state.scene.season !== 'winter');
   }
 
   /* ================= mission sheet ================= */
   function openMission(i){
     if(i === null || i === undefined || !MISSIONS[i]) return;
     input.target = null; input.joy.active = false; input.joy.x = 0; input.joy.y = 0;
+    ui.encounterOpen = null;
     ui.missionOpen = i;
     ui.missionFeedback = null;
     paintSheet();
@@ -2142,7 +3140,7 @@ figure.photo figcaption b{font-weight:700}
     var i = ui.missionOpen;
     var sheet = document.getElementById('sheet'), box = document.getElementById('sheetIn');
     if(i === null || i === undefined || !MISSIONS[i]){ sheet.classList.remove('on'); return; }
-    var m = MISSIONS[i], d = P();
+    var m = getMission(i), d = P();
     var answered = state.walk.choices[i] !== undefined && state.walk.choices[i] !== null;
     var bestIdx = 0;
     m.opts.forEach(function(o, oi){ if(o.pts > m.opts[bestIdx].pts) bestIdx = oi; });
@@ -2159,14 +3157,60 @@ figure.photo figcaption b{font-weight:700}
       html += '<div class="mfb ' + pick.lv + '">' +
         '<div class="mh">' + (pick.lv === 'best' ? '좋은 판단입니다' : (pick.lv === 'ok' ? '나쁘지 않지만 아쉽습니다' : '위험한 선택입니다')) + '</div>' +
         '<p>' + pick.fb + '</p>' +
-        '<p class="tip"><b>' + d.name + ' 메모 · </b>' + d.notes[i] + '</p>' +
+        (isVariantMission(i) ? '' : '<p class="tip"><b>' + d.name + ' 메모 · </b>' + d.notes[i] + '</p>') +
         '<p class="tip"><b>실전 팁 · </b>' + pick.tip + '</p></div>' +
         '<button type="button" class="btn btn-primary wide" style="margin-top:14px" data-act="sheet-close">계속 산책하기 →</button>';
     }
     box.innerHTML = html;
     sheet.classList.add('on');
   }
-  function closeSheet(){ document.getElementById('sheet').classList.remove('on'); ui.missionOpen = null; }
+  /* ================= encounter sheet ================= */
+  function openEncounter(i){
+    if(i === null || i === undefined || !ENCOUNTERS[i]) return;
+    input.target = null; input.joy.active = false; input.joy.x = 0; input.joy.y = 0;
+    ui.missionOpen = null; ui.encounterOpen = i;
+    paintEncounter();
+  }
+  function deltaChipsHTML(o){
+    function chip(label, v, suffix){
+      if(!v) return '';
+      return '<span class="dchip ' + (v > 0 ? 'up' : 'down') + '">' + label + ' ' + (v > 0 ? '+' : '') + v + (suffix || '') + '</span>';
+    }
+    return '<div class="dchips">' + chip('유대감', o.bond || 0, '') + chip('사회성', o.social || 0, '') + chip('산책 매너', o.pts || 0, 'p') + '</div>';
+  }
+  function paintEncounter(){
+    var i = ui.encounterOpen;
+    var sheet = document.getElementById('sheet'), box = document.getElementById('sheetIn');
+    if(i === null || i === undefined || !ENCOUNTERS[i]){ sheet.classList.remove('on'); return; }
+    var e = ENCOUNTERS[i];
+    var answered = state.walk.meets[i] !== undefined && state.walk.meets[i] !== null;
+    var html = '<div class="sheethead"><span class="chip chip-tan">만남 ' + (i + 1) + ' / ' + ENCOUNTERS.length + ' · ' + e.tag + '</span>' +
+      '<button class="sheetx" type="button" data-act="sheet-close">✕</button></div>' +
+      '<div class="encname"><span class="encbadge">' + e.ic + '</span><span><b>' + e.name + '</b><small>' + e.breed + ' · ' + e.size + '</small></span>' +
+      (e.ribbon ? '<span class="ribbonchip">🎗 노란 리본</span>' : '') + '</div>' +
+      '<div class="enccond"><b>상황 조건</b> · ' + e.cond + '</div>' +
+      '<h3 class="mtitle">' + e.title + '</h3><p class="mscene">' + e.scene + '</p>';
+    if(!answered){
+      html += '<div class="mopts">' + e.opts.map(function(o, oi){
+        return '<button type="button" class="opt" data-act="encounter" data-i="' + i + '" data-o="' + oi + '">' +
+          '<span class="k">' + String.fromCharCode(65 + oi) + '</span><span>' + o.t + '</span></button>';
+      }).join('') + '</div>';
+    } else {
+      var pick = e.opts[state.walk.meets[i]];
+      html += '<div class="mfb ' + pick.lv + '">' +
+        '<div class="mh">' + (pick.lv === 'best' ? '좋은 판단입니다' : (pick.lv === 'ok' ? '나쁘지 않지만 아쉽습니다' : '위험한 선택입니다')) + '</div>' +
+        '<p>' + pick.fb + '</p>' +
+        deltaChipsHTML(pick) +
+        '<p class="tip"><b>실전 팁 · </b>' + pick.tip + '</p></div>' +
+        '<button type="button" class="btn btn-primary wide" style="margin-top:14px" data-act="sheet-close">계속 산책하기 →</button>';
+    }
+    box.innerHTML = html;
+    sheet.classList.add('on');
+  }
+  function closeSheet(){
+    document.getElementById('sheet').classList.remove('on');
+    ui.missionOpen = null; ui.encounterOpen = null;
+  }
 
   /* ================= care ================= */
   function tickCare(dt){
@@ -2408,10 +3452,11 @@ figure.photo figcaption b{font-weight:700}
     var comp = compScore();
     var safe = safetyScore();
     var man = mannerScore();
+    var social = socialScore();
     var life = lifeScore();
     var care = careScore();
-    var total = Math.round(comp * 0.20 + safe * 0.20 + man * 0.26 + care * 0.16 + life * 0.18);
-    return { comp:comp, safe:safe, man:man, life:life, care:care, total:total, trust:state.walk.trust };
+    var total = Math.round(comp * 0.16 + safe * 0.16 + man * 0.20 + social * 0.16 + care * 0.14 + life * 0.18);
+    return { comp:comp, safe:safe, man:man, social:social, life:life, care:care, total:total, trust:state.walk.trust };
   }
   function gradeOf(total){
     if(total >= 90) return 'S';
@@ -2429,11 +3474,19 @@ figure.photo figcaption b{font-weight:700}
       if(it.kind === 'trap' && has(it.id)) out.push({cat:'장비', t:it.name + ' 부적합 — ' + it.fix});
     });
     MISSIONS.forEach(function(m, i){
+      var mi = getMission(i);
       var c = state.walk.choices[i];
-      if(c === undefined || c === null){ out.push({cat:'산책', t:m.title + ' — 답하지 않았습니다'}); return; }
+      if(c === undefined || c === null){ out.push({cat:'산책', t:mi.title + ' — 답하지 않았습니다'}); return; }
       var bestIdx = 0;
-      m.opts.forEach(function(o, oi){ if(o.pts > m.opts[bestIdx].pts) bestIdx = oi; });
-      if(c !== bestIdx) out.push({cat:'산책', t:m.title + ' — ' + m.opts[bestIdx].tip});
+      mi.opts.forEach(function(o, oi){ if(o.pts > mi.opts[bestIdx].pts) bestIdx = oi; });
+      if(c !== bestIdx) out.push({cat:'산책', t:mi.title + ' — ' + mi.opts[bestIdx].tip});
+    });
+    ENCOUNTERS.forEach(function(e, i){
+      var c = state.walk.meets[i];
+      if(c === undefined || c === null){ out.push({cat:'만남', t:e.name + ' — 아직 만나지 않았습니다'}); return; }
+      var bestIdx = 0;
+      e.opts.forEach(function(o, oi){ if(o.pts > e.opts[bestIdx].pts) bestIdx = oi; });
+      if(c !== bestIdx) out.push({cat:'만남', t:e.name + ' — ' + e.opts[bestIdx].tip});
     });
     if(state.cond.accidents > 0){
       out.push({cat:'생활', t:'3일 중 실내 사고 ' + state.cond.accidents + '회 — 도베르만은 매일 1~2시간의 고강도 운동이 필요합니다'});
@@ -2454,6 +3507,10 @@ figure.photo figcaption b{font-weight:700}
     if(md2 < MISSIONS.length){
       out.push({cat:'산책', t:'돌발 상황 ' + (MISSIONS.length - md2) + '곳을 아직 지나지 않았습니다'});
     }
+    var mt2 = meetsDone();
+    if(mt2 < ENCOUNTERS.length && md2 === MISSIONS.length){
+      out.push({cat:'만남', t:'아직 만나지 못한 강아지가 ' + (ENCOUNTERS.length - mt2) + '마리 있습니다'});
+    }
     return out;
   }
 
@@ -2472,7 +3529,8 @@ figure.photo figcaption b{font-weight:700}
 
     var compLabel = sc.comp >= 90 ? '견종 특성을 정확히 알고 있습니다.' : (sc.comp >= 60 ? '핵심은 알지만 몇 가지가 흔들립니다.' : '견종 이해를 처음부터 다시 읽어 보세요.');
     var safeLabel = sc.safe >= 90 ? '필수 장비를 빠짐없이 갖췄습니다.' : (sc.safe >= 60 ? '대체로 갖췄지만 누락이 있습니다.' : '안전 장비가 크게 부족합니다.');
-    var manLabel = sc.man >= 90 ? '돌발 상황에서도 매너가 흔들리지 않았습니다.' : (sc.man >= 60 ? '기본 매너는 있으나 판단이 갈립니다.' : '실전 매너를 다시 연습해야 합니다.');
+    var manLabel = sc.man >= 90 ? '돌발 상황과 만남에서도 매너가 흔들리지 않았습니다.' : (sc.man >= 60 ? '기본 매너는 있으나 판단이 갈립니다.' : '실전 매너를 다시 연습해야 합니다.');
+    var socialLabel = sc.social >= 80 ? '다른 강아지 앞에서도 차분하게 거리와 허락을 지켰습니다.' : (sc.social >= 55 ? '만남에서 기본은 해냈지만 판단이 갈렸습니다. 노란 리본·거리 두기부터 복습하세요.' : '다른 강아지와의 만남에서 긴장이 컸습니다. 줄 줄이기와 먼저 묻기부터 연습하세요.');
     var lifeLabel = sc.life >= 90 ? '사흘 내내 에너지를 잘 풀어냈습니다.' : (sc.life >= 60 ? '대체로 안정적이지만 하루는 아쉬웠습니다.' : '실내 사고가 반복됐습니다. 매일 1~2시간 고강도 운동이 필요합니다.');
     var careLabel = sc.care >= 90 ? '밥·물·교감을 빠짐없이 챙겼습니다. 유대감이 단단합니다.' : (sc.care >= 60 ? '돌봄은 대체로 해냈지만 아쉬운 순간이 있었습니다.' : '급여·급수·교감이 부족했습니다. 하루 세 번의 작은 루틴부터 만드세요.');
 
@@ -2497,6 +3555,9 @@ figure.photo figcaption b{font-weight:700}
         '<div class="area"><div class="ah"><span class="an">산책 매너</span><span class="ap">' + sc.man + '</span></div>' +
           '<div class="ab"><i data-fill="' + sc.man + '" style="background:linear-gradient(90deg,#7A4A28,#C87D3B)"></i></div>' +
           '<p class="as">' + manLabel + '</p></div>' +
+        '<div class="area"><div class="ah"><span class="an">사회성 <span style="font-weight:400;color:var(--ink2);font-size:11px">· 강아지 만남 ' + meetsDone() + '/' + ENCOUNTERS.length + '</span></span><span class="ap">' + sc.social + '</span></div>' +
+          '<div class="ab"><i data-fill="' + sc.social + '" style="background:linear-gradient(90deg,#6C5AB0,#A99AE0)"></i></div>' +
+          '<p class="as">' + socialLabel + '</p></div>' +
         '<div class="area"><div class="ah"><span class="an">돌봄 · 유대감 <span style="font-weight:400;color:var(--ink2);font-size:11px">· 유대감 ' + Math.round(state.care.bond) + ' / 포만감 ' + Math.round(state.care.food) + ' / 수분 ' + Math.round(state.care.water) + '</span></span><span class="ap">' + sc.care + '</span></div>' +
           '<div class="ab"><i data-fill="' + sc.care + '" style="background:linear-gradient(90deg,#B4485E,#E88CA0)"></i></div>' +
           '<p class="as">' + careLabel + '</p></div>' +
@@ -2532,14 +3593,16 @@ figure.photo figcaption b{font-weight:700}
     safeDel(KEYS.quiz); safeDel(KEYS.cart); safeDel(KEYS.walk); safeDel(KEYS.stage);
     state.quiz = { answers:[], done:false };
     state.cart = { ids:[], done:false };
-    state.walk = { choices:[], done:false, trust:50 };
+    state.walk = { choices:[], meets:[], done:false, trust:50, social:50 };
     state.cond = { day:0, happy:60, energy:45, accidents:0, log:[] };
     state.care = { food:55, water:60, bond:50, mealAt:0, bondAt:[0,0,0] };
-    dog.x = 760; dog.y = 470; dog.dist = 0; dog.prints = [];
+    dog.x = PLACES[state.scene.place].start.x; dog.y = PLACES[state.scene.place].start.y; dog.dist = 0; dog.prints = [];
     saveCare(); saveCond();
     ui.quizFeedback = null;
     ui.missionFeedback = null;
     ui.dayResult = null;
+    ui.missionOpen = null;
+    ui.encounterOpen = null;
     go(1);
   }
 
@@ -2638,21 +3701,47 @@ figure.photo figcaption b{font-weight:700}
       var mi = Number(t.getAttribute('data-i'));
       var mo = Number(t.getAttribute('data-o'));
       if(state.walk.choices[mi] !== undefined && state.walk.choices[mi] !== null) return;
-      var m = MISSIONS[mi];
+      var m = getMission(mi);
       var opt = m.opts[mo];
+      if(!opt) return;
       state.walk.choices[mi] = mo;
       state.walk.trust = clamp(state.walk.trust + opt.trust, 0, 100);
       var eff = opt.lv === 'best' ? { h:5, e:-7, b:3 } : (opt.lv === 'ok' ? { h:1, e:-4, b:0 } : { h:-6, e:-2, b:-2 });
       state.cond.happy = clamp(state.cond.happy + eff.h, 0, 100);
       state.cond.energy = clamp(state.cond.energy + eff.e, 0, 100);
       state.care.bond = clamp(state.care.bond + eff.b, 0, 100);
-      if(missionsDone() === MISSIONS.length) state.walk.done = true;
+      if(allSituationsDone()) state.walk.done = true;
       saveWalk(); saveCond(); saveCare();
       ui.missionFeedback = mi;
       paintSheet();
-      renderGauges(); renderPointList();
-      var md = document.getElementById('mapDone');
-      if(md) md.textContent = missionsDone() + '/6';
+      renderGauges(); renderPointList(); renderBond(); updateHud();
+      return;
+    }
+    if(act === 'encounter'){
+      var ei = Number(t.getAttribute('data-i'));
+      var eo = Number(t.getAttribute('data-o'));
+      if(state.walk.meets[ei] !== undefined && state.walk.meets[ei] !== null) return;
+      var enc = ENCOUNTERS[ei];
+      if(!enc) return;
+      var eopt = enc.opts[eo];
+      if(!eopt) return;
+      state.walk.meets[ei] = eo;
+      state.walk.social = clamp(state.walk.social + (eopt.social || 0), 0, 100);
+      state.care.bond = clamp(state.care.bond + (eopt.bond || 0), 0, 100);
+      state.cond.happy = clamp(state.cond.happy + (eopt.bond > 0 ? 4 : -4), 0, 100);
+      if(allSituationsDone()) state.walk.done = true;
+      saveWalk(); saveCare(); saveCond();
+      ui.encounterOpen = ei;
+      paintEncounter();
+      renderGauges(); renderPointList(); renderBond(); updateHud();
+      return;
+    }
+    if(act === 'place'){
+      applyScene(t.getAttribute('data-place'), state.scene.season, true);
+      return;
+    }
+    if(act === 'season'){
+      applyScene(state.scene.place, t.getAttribute('data-season'), true);
       return;
     }
     if(act === 'sheet-close'){ closeSheet(); return; }
@@ -2668,11 +3757,10 @@ figure.photo figcaption b{font-weight:700}
     if(act === 'water'){ water(); return; }
     if(act === 'bond'){ doBond(Number(t.getAttribute('data-b'))); return; }
     if(act === 'walk-goal'){
-      var ni = nearestTodoPoint();
-      if(ni < 0){ go(4); return; }
-      var np = MAP_POINTS[ni];
-      input.target = { x: np.x, y: np.y };
-      toast(np.ic + ' ' + np.label + ' 쪽으로 걸어갑니다.');
+      var tgt = nearestTodo();
+      if(!tgt){ go(4); return; }
+      input.target = { x: tgt.x, y: tgt.y };
+      toast(tgt.ic + ' ' + tgt.label + ' 쪽으로 걸어갑니다.');
       return;
     }
     if(act === 'walk-rest'){
@@ -2788,7 +3876,7 @@ figure.photo figcaption b{font-weight:700}
       setTimeout(function(){ if(state.stage === 3) resizeCanvas(); }, 240);
     });
   }
-  function saveMapPos(){ safeSet(KEYS.map, JSON.stringify({ x: Math.round(dog.x), y: Math.round(dog.y) })); }
+  function saveMapPos(){ safeSet(KEYS.map, JSON.stringify({ x: Math.round(dog.x), y: Math.round(dog.y), place: state.scene.place })); }
 
   /* ================= init ================= */
   function init(){
