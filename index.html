@@ -1236,10 +1236,10 @@ figure.photo figcaption b{font-weight:700}
       amb:'rgba(255,170,90,.09)', weather:'leaf'
     },
     winter:{
-      base:'#DCE6EC', altA:'rgba(188,206,222,.5)', altB:'rgba(246,251,254,.62)',
-      lawn:'#E9F1F5', lawnEdge:'rgba(148,170,190,.45)',
-      path:'#CBD5DE', pathAlt:['#D5DEE6','#C3CED8','#E0E8EE'], pathEdge:'#AFBDCB',
-      dirt:'#D6DEE4', dirtAlt:'#E3EAEF', dirtEdge:'#B4C1CD',
+      base:'#D8E4EC', altA:'rgba(186,204,220,.5)', altB:'rgba(246,251,254,.62)',
+      lawn:'#E6EFF4', lawnEdge:'rgba(140,162,184,.5)',
+      path:'#CBD5DE', pathAlt:['#D5DEE6','#C3CED8','#E0E8EE'], pathEdge:'#A5B6C6',
+      dirt:'#D2DBE2', dirtAlt:'#E2E9EE', dirtEdge:'#98ABBC',
       leafA:'#8A9BA0', leafB:'#A9B8BD', leafC:'#C9D6DC', leafD:'#F2F7FA',
       pineA:'#4C7263', pineB:'#5E8474', trunk:'#5B5048',
       water:'#C6E0EC', waterDeep:'#AECFDF', reeds:'#B9C4C8',
@@ -1287,21 +1287,21 @@ figure.photo figcaption b{font-weight:700}
     },
     river:{
       id:'river', name:'강변 둔치', sub:'강바람 · 둔치 산책로', ic:'🌊',
-      start:{ x:760, y:560 },
-      loop:[ [180,560],[300,720],[500,800],[760,840],[1020,800],[1220,680],[1360,560] ],
+      start:{ x:760, y:470 },
+      loop:[ [140,560],[240,640],[460,672],[760,700],[1060,668],[1260,630],[1400,560] ],
       points:[
-        { x:200, y:585, ic:'🐕', label:'둔치 입구' },
+        { x:155, y:572, ic:'🐕', label:'둔치 입구' },
         { x:1160, y:360, ic:'🪜', label:'강변 데크' },
-        { x:1020, y:800, ic:'🤚', label:'벤치 앞' },
-        { x:760, y:840, ic:'🌱', label:'잔디밭' },
+        { x:1060, y:668, ic:'🤚', label:'벤치 앞' },
+        { x:760, y:700, ic:'🌱', label:'잔디밭' },
         { x:1450, y:455, ic:'❄️', label:'강변길 끝', labels:{ spring:'벚꽃길 끝', summer:'강바람길 끝', autumn:'억새길 끝', winter:'겨울 강변 끝' } },
-        { x:760, y:455, ic:'🍗', label:'산책로 한복판' }
+        { x:600, y:455, ic:'🍗', label:'산책로 한복판' }
       ],
       meets:[
-        { x0:340, y0:736, x1:450, y1:780 },
+        { x0:295, y0:648, x1:416, y1:666 },
         { x0:900, y0:455, x1:1060, y1:455 },
-        { x0:1240, y0:660, x1:1330, y1:590 },
-        { x0:300, y0:455, x1:560, y1:455 }
+        { x0:1281, y0:620, x1:1372, y1:574 },
+        { x0:300, y0:455, x1:520, y1:455 }
       ]
     }
   };
@@ -2393,6 +2393,7 @@ figure.photo figcaption b{font-weight:700}
     if(season === 'winter'){ g.fillStyle = 'rgba(255,255,255,.75)'; g.fillRect(1110, 279, 122, 6); }
     // promenade
     pavers(g, 0, 400, WORLD.w, 510, P, R);
+    g.strokeStyle = 'rgba(86,106,126,.32)'; g.lineWidth = 4; g.strokeRect(2, 402, WORLD.w - 4, 106);
     for(var lm2 = 40; lm2 < WORLD.w; lm2 += 116){ g.fillStyle = 'rgba(255,255,255,.2)'; g.fillRect(lm2, 452, 44, 4); }
     // loop path in the lawn
     strokeTrail(g, loop, 78, P, R);
@@ -2401,18 +2402,19 @@ figure.photo figcaption b{font-weight:700}
       g.fillStyle = '#57534C'; g.fillRect(lx, 512, 6, 46);
       g.fillStyle = '#E8D79A'; g.beginPath(); g.arc(lx + 3, 508, 8, 0, 6.3); g.fill();
     });
-    // bench near loop (1020,800)
-    g.fillStyle = '#8A5A33'; g.fillRect(1054, 850, 96, 12);
-    g.fillStyle = '#6F4526'; g.fillRect(1058, 866, 88, 9);
-    g.fillStyle = '#4E4A44'; g.fillRect(1062, 876, 7, 16); g.fillRect(1135, 876, 7, 16);
-    if(season === 'winter'){ g.fillStyle = 'rgba(255,255,255,.8)'; g.fillRect(1056, 847, 92, 5); }
+    // bench near loop (1060,668)
+    g.fillStyle = '#8A5A33'; g.fillRect(1016, 726, 96, 12);
+    g.fillStyle = '#6F4526'; g.fillRect(1020, 742, 88, 9);
+    g.fillStyle = '#4E4A44'; g.fillRect(1024, 752, 7, 16); g.fillRect(1097, 752, 7, 16);
+    if(season === 'winter'){ g.fillStyle = 'rgba(255,255,255,.8)'; g.fillRect(1018, 723, 92, 5); }
     // trees in the lower lawn
     var placed2 = 0, tries2 = 0;
     while(placed2 < 34 && tries2 < 700){
       tries2++;
       var tx = 30 + R() * (WORLD.w - 60), ty = 540 + R() * 470;
       if(distToPath(tx, ty, loop) < 88) continue;
-      if(Math.hypot(tx - 1090, ty - 870) < 90) continue;
+      if(Math.hypot(tx - 1060, ty - 745) < 95) continue;
+      if(Math.hypot(tx - 760, ty - 520) < 150) continue;
       var hh3 = 62 + R() * 46;
       if(R() < 0.4) treePine(g, tx, ty, hh3, P, season);
       else treeBroad(g, tx, ty, hh3, P, season, R);
@@ -2425,7 +2427,8 @@ figure.photo figcaption b{font-weight:700}
     for(var bs = 0; bs < 12; bs++){
       var bx2 = 40 + R() * (WORLD.w - 80), by2 = 560 + R() * 440;
       if(distToPath(bx2, by2, loop) < 66) continue;
-      if(Math.hypot(bx2 - 1090, by2 - 870) < 70) continue;
+      if(Math.hypot(bx2 - 1060, by2 - 745) < 80) continue;
+      if(Math.hypot(bx2 - 760, by2 - 520) < 130) continue;
       bush(g, bx2, by2, 16 + R() * 12, P);
     }
   }
@@ -3340,8 +3343,8 @@ figure.photo figcaption b{font-weight:700}
     var bd = $('#condBadge');
     bd.className = 'cbadge ' + b.cls;
     bd.textContent = b.t;
-    $('#condHappy').textContent = c.happy;
-    $('#condEnergy').textContent = c.energy;
+    $('#condHappy').textContent = Math.round(c.happy);
+    $('#condEnergy').textContent = Math.round(c.energy);
     $('#condHappyBar').style.width = clamp(c.happy, 0, 100) + '%';
     $('#condEnergyBar').style.width = clamp(c.energy, 0, 100) + '%';
   }
@@ -3561,7 +3564,7 @@ figure.photo figcaption b{font-weight:700}
         '<div class="area"><div class="ah"><span class="an">돌봄 · 유대감 <span style="font-weight:400;color:var(--ink2);font-size:11px">· 유대감 ' + Math.round(state.care.bond) + ' / 포만감 ' + Math.round(state.care.food) + ' / 수분 ' + Math.round(state.care.water) + '</span></span><span class="ap">' + sc.care + '</span></div>' +
           '<div class="ab"><i data-fill="' + sc.care + '" style="background:linear-gradient(90deg,#B4485E,#E88CA0)"></i></div>' +
           '<p class="as">' + careLabel + '</p></div>' +
-        '<div class="area"><div class="ah"><span class="an">생활 리듬 <span style="font-weight:400;color:var(--ink2);font-size:11px">· 행복도 ' + state.cond.happy + ' / 에너지 ' + state.cond.energy + '</span></span><span class="ap">' + sc.life + '</span></div>' +
+        '<div class="area"><div class="ah"><span class="an">생활 리듬 <span style="font-weight:400;color:var(--ink2);font-size:11px">· 행복도 ' + Math.round(state.cond.happy) + ' / 에너지 ' + Math.round(state.cond.energy) + '</span></span><span class="ap">' + sc.life + '</span></div>' +
           '<div class="ab"><i data-fill="' + sc.life + '" style="background:linear-gradient(90deg,#6B4A30,#C87D3B)"></i></div>' +
           '<p class="as">' + lifeLabel + '</p></div>' +
       '</div>' +
