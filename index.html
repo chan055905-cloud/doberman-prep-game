@@ -2598,21 +2598,23 @@ figure.photo figcaption b{font-weight:700}
     }
   }
 
-  function drawNpcDog(g, n, cx, cy, PX, t){
-    var e = ENCOUNTERS[n.i];
-    if(!e) return;
+  // --- other dogs: photographic sprite sheets (dog-*-walk.png) ----------
+  var NPC_SPR = {
+    bigdog: { src:'dog-dane-walk.png', k:1.13, frames:8 },
+    golden: { src:'dog-golden-walk.png', k:0.84, frames:8 }
+  };
+  var NPC_IMG = {};
+  function loadNpcSprites(){
+    for(var id in NPC_SPR){
+      var im = new Image();
+      (function(rec){ im.onload = function(){ rec.ready = true; }; })(NPC_SPR[id]);
+      im.src = NPC_SPR[id].src;
+      NPC_SPR[id].img = im;
+    }
+  }
+
+  function drawNpcVectorDog(g, e, n, u){
     var L = e.look;
-    var done = state.walk.meets[n.i] !== undefined && state.walk.meets[n.i] !== null;
-    var sx = (n.x - cx) * PX, sy = (n.y - cy) * PX;
-    var u = PX * L.scale * 1.9;
-    var f = n.facing >= 0 ? 1 : -1;
-    g.save();
-    g.translate(sx, sy);
-    if(done) g.globalAlpha = 0.82;
-    g.fillStyle = 'rgba(24,34,20,.24)';
-    g.beginPath(); g.ellipse(0, 2 * u, 58 * u, 12 * u, 0, 0, 6.3); g.fill();
-    g.save();
-    g.scale(f * u, u);
     var swing = Math.sin(n.phase) * 6;
     var swing2 = Math.sin(n.phase + Math.PI) * 6;
     // legs
@@ -2664,34 +2666,101 @@ figure.photo figcaption b{font-weight:700}
       g.beginPath(); g.moveTo(26, -42); g.lineTo(40, -54); g.lineTo(38, -35); g.closePath(); g.fill();
       g.beginPath(); g.arc(26, -42, 4.5, 0, 6.3); g.fill();
     }
-    // owner behind the dog
-    var ox = -96, bob = Math.sin(n.phase * 0.5) * 2;
-    g.fillStyle = 'rgba(24,34,20,.20)';
-    g.beginPath(); g.ellipse(ox, 2, 26, 8, 0, 0, 6.3); g.fill();
-    g.strokeStyle = '#3C4250'; g.lineWidth = 9; g.lineCap = 'round';
-    g.beginPath(); g.moveTo(ox - 6, -34); g.lineTo(ox - 8, -2 + bob * 0.4); g.stroke();
-    g.beginPath(); g.moveTo(ox + 6, -34); g.lineTo(ox + 9, -2 - bob * 0.4); g.stroke();
-    g.fillStyle = '#5B6778';
+  }
+
+  function npcFrameIndex(n){
+    // 8-frame walk cycle driven by the NPC's own walk speed, 2 idle frames at the end
+    var ph = (n.phase / (Math.PI * 2)) % 1;
+    if(ph < 0) ph += 1;
+    return Math.floor(ph * 8) % 8;
+  }
+
+  function drawNpcDog(g, n, cx, cy, PX, t){
+    var e = ENCOUNTERS[n.i];
+    if(!e) return;
+    var L = e.look;
+    var done = state.walk.meets[n.i] !== undefined && state.walk.meets[n.i] !== null;
+    var sx = (n.x - cx) * PX, sy = (n.y - cy) * PX;
+    var u = PX * L.scale * 1.9;
+    var f = n.facing >= 0 ? 1 : -1;
+    var spr = NPC_SPR[e.id];
+    var useSprite = spr && spr.ready && spr.img && spr.img.complete && spr.img.naturalWidth > 0;
+
+    g.save();
+    g.translate(sx, sy);
+    if(done) g.globalAlpha = 0.82;
+    g.fillStyle = 'rgba(24,34,20,.24)';
     g.beginPath();
-    if(g.roundRect){ g.roundRect(ox - 14, -78, 28, 46, 10); } else { g.rect(ox - 14, -78, 28, 46); }
+    g.ellipse(0, 2, useSprite ? 46 * spr.k * PX : 58 * u, useSprite ? 9 * spr.k * PX : 12 * u, 0, 0, 6.3);
     g.fill();
-    g.fillStyle = '#E7C3A0';
-    g.beginPath(); g.arc(ox, -92, 12, 0, 6.3); g.fill();
-    g.fillStyle = '#3A3128';
-    g.beginPath(); g.arc(ox - 1, -96, 12, Math.PI, Math.PI * 2); g.fill();
-    // arm + leash
-    g.strokeStyle = '#5B6778'; g.lineWidth = 8; g.lineCap = 'round';
-    g.beginPath(); g.moveTo(ox + 8, -68); g.lineTo(ox + 30, -50); g.stroke();
+
+    if(useSprite){
+      var w = 192 * spr.k * PX, h = 160 * spr.k * PX;
+      var fi = (n.sp > 1) ? npcFrameIndex(n) : 8;
+      g.save();
+      g.scale(f, 1);
+      g.drawImage(spr.img, fi * 461, 0, 461, 384, -w * 0.5, -(152 / 160) * h, w, h);
+      g.restore();
+    } else {
+      g.save();
+      g.scale(f * u, u);
+      drawNpcVectorDog(g, e, n, u);
+      g.restore();
+    }
+
+    // the person holding the leash
+    function drawOwnerVec(){
+      g.fillStyle = 'rgba(24,34,20,.20)';
+      g.beginPath(); g.ellipse(0, 2, 26, 8, 0, 0, 6.3); g.fill();
+      g.strokeStyle = '#3C4250'; g.lineWidth = 9; g.lineCap = 'round';
+      g.beginPath(); g.moveTo(-6, -34); g.lineTo(-8, -2 + bob * 0.4); g.stroke();
+      g.beginPath(); g.moveTo(6, -34); g.lineTo(9, -2 - bob * 0.4); g.stroke();
+      g.fillStyle = '#5B6778';
+      g.beginPath();
+      if(g.roundRect){ g.roundRect(-14, -78, 28, 46, 10); } else { g.rect(-14, -78, 28, 46); }
+      g.fill();
+      g.fillStyle = '#E7C3A0';
+      g.beginPath(); g.arc(0, -92, 12, 0, 6.3); g.fill();
+      g.fillStyle = '#3A3128';
+      g.beginPath(); g.arc(-1, -96, 12, Math.PI, Math.PI * 2); g.fill();
+      g.strokeStyle = '#5B6778'; g.lineWidth = 8; g.lineCap = 'round';
+      g.beginPath(); g.moveTo(8, -68); g.lineTo(30, -50); g.stroke();
+    }
+    var bob = Math.sin(n.phase * 0.5) * 2;
+    var collarX, collarY, handX, handY;
+    if(useSprite){
+      var S = 1.45 * PX;
+      var ownerWorldX = f * (-(120 * spr.k) * PX);
+      g.save();
+      g.translate(ownerWorldX, 0);
+      g.scale(f * S, S);
+      drawOwnerVec();
+      g.restore();
+      handX = ownerWorldX + f * S * 30;
+      handY = -50 * S;
+      collarX = f * (44 * spr.k) * PX;
+      collarY = -(80 * spr.k) * PX;
+    } else {
+      g.save();
+      g.scale(f * u, u);
+      drawOwnerVec();
+      handX = f * 30 * u;
+      handY = -50 * u;
+      collarX = f * 28 * u;
+      collarY = -44 * u;
+      g.restore();
+    }
     g.strokeStyle = (L.ribbon || e.ribbon) ? '#8A6F1F' : '#54402F'; g.lineWidth = 2.6;
-    g.beginPath(); g.moveTo(ox + 30, -50); g.quadraticCurveTo(-24, -22, 28, -44); g.stroke();
-    g.restore();
+    g.beginPath(); g.moveTo(handX, handY);
+    g.quadraticCurveTo((handX + collarX) / 2, Math.min(handY, collarY) + 10, collarX, collarY);
+    g.stroke();
 
     // floating marker above the pair
     g.save();
     g.globalAlpha = done ? 0.7 : 1;
     g.font = Math.round(15 * Math.max(0.85, PX * 1.1)) + 'px sans-serif';
     g.textAlign = 'center'; g.textBaseline = 'middle';
-    var by = -112 * u - 6 + (done ? 0 : Math.sin(t * 3 + n.i) * 3);
+    var by = (useSprite ? -(104 * spr.k) * PX : -112 * u) - 6 + (done ? 0 : Math.sin(t * 3 + n.i) * 3);
     g.fillStyle = done ? 'rgba(60,112,80,.85)' : 'rgba(255,255,255,.9)';
     g.beginPath(); g.arc(0, by, 11, 0, 6.3); g.fill();
     g.fillStyle = done ? '#fff' : '#8A4A1F';
@@ -3888,6 +3957,7 @@ figure.photo figcaption b{font-weight:700}
     renderTraits();
     mountDogs();
     loadSprites();
+    loadNpcSprites();
     setupMapInput();
     state.stage = resumeStage();
     renderAll();
