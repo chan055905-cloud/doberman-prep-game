@@ -1,0 +1,2829 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>도베르만 입양 준비 게임</title>
+<style>
+:root{
+  --sans: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --display: "Do Hyeon", "Jua", Pretendard, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --bg:#F7F0E5;
+  --panel:#FFFDF8;
+  --panel2:#F4EADC;
+  --ink:#1E1B18;
+  --ink2:#6A5C50;
+  --line:#E0D1BC;
+  --tan:#C87D3B;
+  --tan2:#A25F22;
+  --tanSoft:#F2E1CB;
+  --good:#3C7050;
+  --goodSoft:#E1EDE2;
+  --bad:#A73B27;
+  --badSoft:#F6DFD9;
+  --shadow:0 1px 2px rgba(30,27,24,.05), 0 14px 30px -18px rgba(30,27,24,.35);
+  --radius:20px;
+  --onTan:#22190F;
+  --grass:#7FA86A;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#12100E;
+    --panel:#1F1B17;
+    --panel2:#2A241E;
+    --ink:#F3EAE0;
+    --ink2:#B4A493;
+    --line:#3B3129;
+    --tan:#E19955;
+    --tan2:#EFB077;
+    --tanSoft:#3A2A1C;
+    --good:#79C596;
+    --goodSoft:#1D2E23;
+    --bad:#EE8F78;
+    --badSoft:#331D18;
+    --shadow:0 1px 2px rgba(0,0,0,.5), 0 20px 36px -20px rgba(0,0,0,.9);
+    --onTan:#1A1208;
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%}
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.6;
+  color:var(--ink);
+  background:
+    radial-gradient(120% 70% at 100% -10%, rgba(200,125,59,.16), transparent 62%),
+    radial-gradient(90% 55% at -10% 105%, rgba(200,125,59,.10), transparent 62%),
+    var(--bg);
+  -webkit-text-size-adjust:100%;
+  padding-bottom:calc(24px + env(safe-area-inset-bottom));
+  overflow-x:hidden;
+}
+h1,h2,h3,h4{font-family:var(--display);font-weight:400;line-height:1.25;letter-spacing:-.01em;margin:0}
+p{margin:0}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.app{max-width:1040px;margin:0 auto;padding:0 16px}
+@media (min-width:840px){.app{padding:0 28px}}
+.grid>*,.row>*,.cols>*,.hero>*,.pickgrid>*,.shopgrid>*{min-width:0}
+
+/* ---------- header ---------- */
+.top{padding:18px 0 4px}
+.brandrow{display:flex;align-items:center;gap:12px}
+.mark{
+  width:46px;height:46px;flex:0 0 auto;border-radius:15px;
+  background:linear-gradient(160deg,#2C2620,#16120F);
+  color:var(--tan);display:grid;place-items:center;
+  box-shadow:0 8px 18px -10px rgba(30,27,24,.7);
+}
+.brandtext{min-width:0;flex:1}
+.brandtext h1{font-size:19px;letter-spacing:-.02em}
+.brandtext p{
+  margin:2px 0 0;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--ink2);
+}
+.bgm{
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;
+  border:1.5px solid var(--tan);background:var(--tan);color:var(--onTan);
+  border-radius:99px;padding:8px 12px;font-size:12px;font-weight:700;cursor:pointer;
+  transition:transform .12s, background .2s, color .2s;
+}
+.bgm:active{transform:scale(.96)}
+.bgm .dot{width:6px;height:6px;border-radius:50%;background:var(--onTan);opacity:.85}
+.bgm.off{background:transparent;color:var(--ink2);border-color:var(--line)}
+.bgm.off .dot{background:var(--ink2);opacity:.5}
+.partnerline{
+  display:flex;align-items:center;gap:8px;margin-top:10px;
+  background:var(--panel);border:1px solid var(--line);border-radius:99px;
+  padding:4px 6px 4px 4px;width:fit-content;max-width:100%;
+}
+.partnerline[hidden]{display:none}
+.pav{width:28px;height:28px;border-radius:50%;object-fit:cover;flex:0 0 auto}
+.pname{font-weight:700;font-size:13px}
+.pmeta{font-size:11.5px;color:var(--ink2);font-family:var(--mono)}
+.linkbtn{
+  border:0;background:transparent;color:var(--tan2);font-size:12px;font-weight:700;
+  padding:4px 8px;border-radius:99px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;
+}
+.rail{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;list-style:none;margin:14px 0 22px;padding:0}
+.rail li{min-width:0;cursor:pointer}
+.rail .b{height:4px;border-radius:99px;background:var(--line);overflow:hidden}
+.rail .b i{display:block;height:100%;width:0;background:var(--tan);transition:width .45s ease}
+.lbl{display:block;margin-top:7px;font-size:11px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rail li.on .lbl{color:var(--tan2);font-weight:700}
+.rail li.done .b i{width:100%}
+
+/* ---------- generic ---------- */
+.screen{display:none;animation:fade .35s ease both}
+.screen.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.screen{animation:none}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.kicker{
+  display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10.5px;
+  letter-spacing:.13em;color:var(--tan2);background:var(--tanSoft);
+  padding:5px 11px;border-radius:99px;font-weight:700;
+}
+h2{font-size:27px;margin:12px 0 8px}
+.lede{color:var(--ink2);font-size:14.5px;max-width:56ch}
+@media (min-width:840px){h2{font-size:33px}}
+.chip{
+  display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;
+  padding:4px 10px;border-radius:99px;background:var(--panel2);color:var(--ink2);
+  border:1px solid var(--line);white-space:nowrap;
+}
+.chip-tan{background:var(--tanSoft);color:var(--tan2);border-color:transparent}
+.chip-good{background:var(--goodSoft);color:var(--good);border-color:transparent}
+.chip-bad{background:var(--badSoft);color:var(--bad);border-color:transparent}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border-radius:15px;padding:14px 22px;font-size:15.5px;font-weight:700;
+  cursor:pointer;border:1.5px solid transparent;transition:transform .12s, opacity .2s;
+  text-align:center;
+}
+.btn:active{transform:scale(.985)}
+.btn-primary{background:var(--tan);color:var(--onTan);box-shadow:0 10px 22px -14px rgba(162,95,34,.95)}
+.btn-ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn-primary:disabled{opacity:.4;box-shadow:none;cursor:default}
+.btn.wide{width:100%}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 8px}
+.hint{font-size:12.5px;color:var(--ink2)}
+.spacer{flex:1}
+
+/* ---------- dog ---------- */
+.doge{--c1:#2A2420;--c2:#171310;--mk:#C87D3B;--acc:#C0392B}
+.doge[data-dog="melody"]{--c1:#5B3622;--c2:#341F0F;--mk:#D18B4C;--acc:#E2789F}
+.doge svg{width:100%;display:block}
+.doge .c1{fill:var(--c1)}
+.doge .c2{fill:var(--c2)}
+.doge .mk{fill:var(--mk)}
+.doge .dk{fill:#141110}
+.doge .accs{stroke:var(--acc)}
+.doge .sh{fill:rgba(0,0,0,.22)}
+.doge .rim{stroke:rgba(226,166,104,.34);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.doge .ey,.doge .mo{display:none}
+.doge[data-mood="neutral"] .ey-open,.doge[data-mood="neutral"] .mo-idle{display:block}
+.doge[data-mood="happy"] .ey-happy,.doge[data-mood="happy"] .mo-happy{display:block}
+.doge[data-mood="alert"] .ey-alert,.doge[data-mood="alert"] .mo-flat{display:block}
+.doge[data-mood="sad"] .ey-sad,.doge[data-mood="sad"] .mo-sad{display:block}
+.doge .ear,.doge .tail{transform-box:view-box;transition:transform .32s ease}
+.doge .ear-l{transform-origin:120px 60px}
+.doge .ear-r{transform-origin:120px 60px}
+.doge[data-mood="sad"] .ear-l{transform:rotate(11deg)}
+.doge[data-mood="sad"] .ear-r{transform:rotate(-11deg)}
+.doge[data-mood="alert"] .ear-l{transform:rotate(-5deg)}
+.doge[data-mood="alert"] .ear-r{transform:rotate(5deg)}
+.doge .tail{transform-origin:166px 198px}
+.doge[data-mood="happy"] .tail{transform:rotate(-26deg)}
+.doge[data-mood="sad"] .tail{transform:rotate(22deg)}
+.doge .gear{opacity:0;transition:opacity .35s ease}
+.doge.g-vest .gear-vest{opacity:1}
+.doge.g-harness .gear-harness{opacity:1}
+.doge.g-lead .gear-lead{opacity:1}
+.doge .excl{opacity:0;transition:opacity .2s}
+.doge[data-mood="alert"] .excl{opacity:1}
+
+.dogcard{
+  position:relative;overflow:hidden;border-radius:22px;
+  background:
+    radial-gradient(90% 65% at 50% 118%, rgba(200,125,59,.42), transparent 68%),
+    linear-gradient(170deg,#2A2420,#141110);
+  padding:14px 14px 0;display:flex;flex-direction:column;gap:6px;justify-content:flex-end;
+  border:1px solid #342C25;
+}
+.dogcard .bubble{
+  position:relative;background:rgba(255,255,255,.075);border:1px solid rgba(242,215,180,.22);
+  color:#F7EFE4;font-size:13px;line-height:1.5;padding:10px 12px;border-radius:14px;
+  overflow-wrap:anywhere;
+}
+.dogcard .bubble::after{
+  content:"";position:absolute;left:26px;bottom:-6px;width:12px;height:12px;
+  background:rgba(255,255,255,.075);border-right:1px solid rgba(242,215,180,.22);
+  border-bottom:1px solid rgba(242,215,180,.22);transform:rotate(45deg);
+}
+.dogcard .doge{padding:6px 0 0}
+.dogcard .doge svg{max-width:230px;margin:0 auto}
+.dogcard .tagline{
+  position:absolute;top:12px;right:12px;font-family:var(--mono);font-size:9.5px;
+  letter-spacing:.12em;color:#C8A87F;text-transform:uppercase;
+}
+
+/* ---------- stage 1 ---------- */
+.hero{display:grid;gap:14px;margin:18px 0 6px;grid-template-columns:1fr}
+@media (min-width:820px){.hero{grid-template-columns:310px minmax(0,1fr);align-items:start}}
+.traits{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.traits li{
+  display:grid;grid-template-columns:38px minmax(0,1fr);gap:11px;align-items:start;
+  background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:11px 13px;
+}
+.traits .ic{
+  width:38px;height:38px;border-radius:12px;background:var(--tanSoft);color:var(--tan2);
+  display:grid;place-items:center;flex:0 0 auto;
+}
+.traits b{display:block;font-size:14px;letter-spacing:-.01em}
+.traits span{display:block;font-size:12.5px;color:var(--ink2);line-height:1.5;margin-top:1px}
+figure.photo{
+  margin:0;position:relative;overflow:hidden;border-radius:20px;border:1px solid var(--line);
+  background:var(--panel2);
+}
+figure.photo img{width:100%;height:100%;object-fit:cover;display:block}
+figure.photo.banner{height:250px;margin:16px 0 4px}
+figure.photo.banner img{object-position:center 58%}
+figure.photo.winter{height:200px}
+figure.photo.winter img{object-position:center 34%}
+figure.photo figcaption{
+  position:absolute;left:0;right:0;bottom:0;padding:26px 14px 11px;
+  background:linear-gradient(to top, rgba(15,12,10,.9), rgba(15,12,10,.55) 55%, transparent);
+  color:#F8F0E5;font-size:12px;line-height:1.5;display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;
+}
+figure.photo figcaption b{font-weight:700}
+.swatch{
+  display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.14);
+  border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:2px 8px;font-size:10.5px;
+  font-family:var(--mono);letter-spacing:.02em;white-space:nowrap;
+}
+.swatch i{width:8px;height:8px;border-radius:50%;display:block}
+
+.quiz{padding:16px;margin-top:14px}
+.qmeta{display:flex;justify-content:space-between;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;color:var(--ink2)}
+.qtext{font-family:var(--display);font-size:19.5px;line-height:1.45;margin:11px 0 14px;overflow-wrap:anywhere}
+.opts{display:grid;gap:8px}
+.opt{
+  display:grid;grid-template-columns:28px minmax(0,1fr);gap:11px;align-items:center;
+  width:100%;text-align:left;padding:12px 14px;background:var(--panel2);
+  border:1.5px solid transparent;border-radius:14px;font-size:14.5px;line-height:1.45;
+  cursor:pointer;transition:background .15s, border-color .15s;
+}
+.opt .k{
+  width:28px;height:28px;border-radius:9px;background:var(--panel);border:1px solid var(--line);
+  display:grid;place-items:center;font-family:var(--mono);font-size:12px;font-weight:700;color:var(--ink2);
+}
+.opt:active{transform:scale(.995)}
+.opt.right{border-color:var(--good);background:var(--goodSoft)}
+.opt.right .k{background:var(--good);border-color:var(--good);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--badSoft)}
+.opt.wrong .k{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt:disabled{cursor:default}
+.opt:disabled:not(.right):not(.wrong){opacity:.5}
+.explain{margin-top:14px;border-radius:15px;padding:13px 14px;border:1px solid transparent;animation:fade .3s both}
+.explain.good{background:var(--goodSoft);border-color:rgba(60,112,80,.3)}
+.explain.bad{background:var(--badSoft);border-color:rgba(167,59,39,.3)}
+.explain h4{font-size:13px;margin-bottom:4px;display:flex;align-items:center;gap:6px}
+.explain.good h4{color:var(--good)}
+.explain.bad h4{color:var(--bad)}
+.explain p{font-size:13.5px;line-height:1.6;color:var(--ink)}
+.qlist{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:7px}
+.qlist li{display:flex;align-items:center;gap:10px;font-size:13.5px;padding:9px 12px;background:var(--panel2);border-radius:12px}
+.qlist .n{font-family:var(--mono);font-size:11px;color:var(--ink2);width:16px;flex:0 0 auto}
+.qlist .t{flex:1;min-width:0}
+
+/* ---------- stage 2 ---------- */
+.budget{
+  position:sticky;top:0;z-index:30;margin:16px 0 14px;padding:13px 14px;
+  display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;
+  background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
+}
+.budget .doge{width:54px;flex:0 0 auto}
+.budget .doge svg{max-width:54px}
+.brow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.brow .bl{font-size:12px;color:var(--ink2);font-weight:700;letter-spacing:.02em}
+.brow .bv{font-family:var(--mono);font-size:14px;font-weight:700}
+.bbar{height:9px;border-radius:99px;background:var(--panel2);overflow:hidden;margin:8px 0 7px;border:1px solid var(--line)}
+.bbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--tan),var(--tan2));transition:width .35s ease}
+.bfoot{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;color:var(--ink2);flex-wrap:wrap}
+.bfoot b{font-family:var(--mono);color:var(--ink)}
+.cmsg{font-size:12px;color:var(--bad);font-weight:700;margin-top:6px;min-height:0;overflow-wrap:anywhere}
+@keyframes shake{10%,90%{transform:translateX(-2px)}30%,70%{transform:translateX(3px)}50%{transform:translateX(-1px)}}
+.shake{animation:shake .42s ease}
+.shopgrid{display:grid;gap:9px;grid-template-columns:1fr;margin-top:4px}
+@media (min-width:600px){.shopgrid{grid-template-columns:1fr 1fr}}
+@media (min-width:980px){.shopgrid{grid-template-columns:repeat(3,1fr)}}
+.item{
+  position:relative;display:flex;flex-direction:column;gap:5px;text-align:left;
+  padding:13px 14px;border-radius:16px;border:1.5px solid var(--line);background:var(--panel);
+  cursor:pointer;transition:border-color .15s, background .15s, transform .12s;
+}
+.item:active{transform:scale(.99)}
+.item .nm{font-size:14.5px;font-weight:700;letter-spacing:-.01em;padding-right:26px;line-height:1.35}
+.item .ds{font-size:12px;color:var(--ink2);line-height:1.45}
+.item .pr{font-family:var(--mono);font-size:13.5px;font-weight:700;color:var(--tan2)}
+.item .tick{
+  position:absolute;top:11px;right:11px;width:21px;height:21px;border-radius:50%;
+  border:1.5px solid var(--line);background:var(--panel);display:grid;place-items:center;
+  font-size:11px;color:transparent;
+}
+.item.sel{border-color:var(--tan);background:var(--tanSoft)}
+.item.sel .tick{background:var(--tan);border-color:var(--tan);color:var(--onTan)}
+.item.miss{border-color:var(--bad);border-style:dashed}
+.item.bad{border-color:var(--bad)}
+.item .flag{position:absolute;top:-8px;left:12px;font-size:10px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--bad);color:#fff}
+.item .flag.ok{background:var(--good)}
+.item .why{font-size:11.5px;line-height:1.5;color:var(--bad);border-top:1px dashed var(--line);padding-top:6px;margin-top:2px}
+.item.locked{cursor:default}
+.verdict{margin-top:14px;padding:15px;border-radius:18px;background:var(--panel);border:1px solid var(--line);animation:fade .3s both}
+.vhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.vscore{font-family:var(--mono);font-size:30px;font-weight:700;color:var(--tan2);line-height:1}
+.vscore small{font-size:12px;color:var(--ink2);font-weight:400}
+.vlist{list-style:none;margin:11px 0 0;padding:0;display:grid;gap:6px}
+.vlist li{font-size:12.5px;line-height:1.5;padding-left:16px;position:relative;color:var(--ink)}
+.vlist li::before{content:"";position:absolute;left:2px;top:7px;width:6px;height:6px;border-radius:50%;background:var(--bad)}
+.vlist li.ok::before{background:var(--good)}
+
+/* ---------- stage 3 ---------- */
+.walktop{display:grid;gap:12px;margin:16px 0 12px;grid-template-columns:1fr}
+@media (min-width:820px){.walktop{grid-template-columns:300px minmax(0,1fr);align-items:start}}
+.dogcard.slim{min-height:190px}
+.gauges{display:grid;gap:9px;grid-template-columns:1fr 1fr}
+.gauge{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:11px 13px;position:relative;overflow:hidden}
+.gauge .gh{display:flex;justify-content:space-between;align-items:baseline;font-size:11.5px;color:var(--ink2);margin-bottom:7px}
+.gauge .gv{font-family:var(--mono);font-size:15px;font-weight:700;color:var(--ink)}
+.gbar{height:8px;border-radius:99px;background:var(--panel2);overflow:hidden;border:1px solid var(--line)}
+.gbar i{display:block;height:100%;width:0;transition:width .5s ease}
+.gbar.m i{background:linear-gradient(90deg,#C87D3B,#E0A05E)}
+.gbar.t i{background:linear-gradient(90deg,#8B5E3C,#D08A5C)}
+.delta{
+  position:absolute;right:8px;bottom:6px;font-family:var(--mono);font-size:11.5px;font-weight:700;
+  opacity:0;transform:translateY(4px);transition:opacity .2s, transform .2s;
+  background:var(--panel);padding:0 4px;border-radius:6px;line-height:1.5;
+}
+.delta.show{opacity:1;transform:none}
+.delta.plus{color:var(--good)}
+.delta.minus{color:var(--bad)}
+.mission{padding:16px;border-radius:20px}
+.mmeta{display:flex;justify-content:space-between;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;color:var(--ink2)}
+.mtitle{font-size:21px;margin:10px 0 6px}
+.mscene{font-size:14px;color:var(--ink2);line-height:1.6;overflow-wrap:anywhere}
+.mopts{display:grid;gap:8px;margin-top:14px}
+.mopts .opt{padding:13px 14px;font-size:14px}
+.mopts .opt:disabled.best{opacity:1}
+.mopts .opt:disabled.wrong{opacity:1}
+.mopts .opt.best{border-color:var(--good);background:var(--goodSoft)}
+.mopts .opt.best .k{background:var(--good);border-color:var(--good);color:#fff}
+.mfb{margin-top:14px;border-radius:15px;padding:13px 14px;animation:fade .3s both}
+.mfb.best{background:var(--goodSoft);border:1px solid rgba(60,112,80,.32)}
+.mfb.ok{background:var(--tanSoft);border:1px solid rgba(200,125,59,.35)}
+.mfb.bad{background:var(--badSoft);border:1px solid rgba(167,59,39,.32)}
+.mfb .mh{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;margin-bottom:5px}
+.mfb.best .mh{color:var(--good)}
+.mfb.ok .mh{color:var(--tan2)}
+.mfb.bad .mh{color:var(--bad)}
+.mfb p{font-size:13.5px;line-height:1.62}
+.mfb .tip{margin-top:9px;padding-top:9px;border-top:1px dashed rgba(120,100,80,.3);font-size:12.5px;color:var(--ink2);line-height:1.55}
+.mfb .tip b{color:var(--ink)}
+
+/* ---------- stage 4 ---------- */
+.report{margin-top:16px}
+.rhead{display:grid;gap:14px;grid-template-columns:1fr;align-items:center}
+@media (min-width:700px){.rhead{grid-template-columns:200px minmax(0,1fr)}}
+.rport{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);aspect-ratio:1/1;max-height:300px}
+.rport img{width:100%;height:100%;object-fit:cover}
+.rport .rlabel{
+  position:absolute;left:0;right:0;bottom:0;padding:22px 12px 10px;color:#fff;font-size:12px;
+  background:linear-gradient(to top, rgba(15,12,10,.88), transparent);
+}
+.gradeline{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.stamp{
+  width:96px;height:96px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;
+  border:3px solid var(--tan);color:var(--tan2);font-family:var(--display);font-size:50px;
+  position:relative;background:var(--tanSoft);
+}
+.stamp::after{content:"";position:absolute;inset:6px;border:1px dashed var(--tan);border-radius:50%;opacity:.55}
+.gcopy{min-width:0;flex:1}
+.gcopy h3{font-size:19px;margin-bottom:3px}
+.gcopy p{font-size:13.5px;color:var(--ink2);line-height:1.55}
+.totalline{display:flex;align-items:baseline;gap:8px;margin-top:8px}
+.totalline .tv{font-family:var(--mono);font-size:34px;font-weight:700;line-height:1}
+.totalline .tu{font-size:12px;color:var(--ink2)}
+.bestline{font-size:11.5px;color:var(--ink2);margin-top:4px}
+.areas{display:grid;gap:9px;margin-top:16px}
+.area{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:12px 14px}
+.area .ah{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:7px}
+.area .an{font-size:13.5px;font-weight:700}
+.area .ap{font-family:var(--mono);font-size:13px;color:var(--tan2);font-weight:700}
+.area .ab{height:8px;border-radius:99px;background:var(--panel2);overflow:hidden;border:1px solid var(--line)}
+.area .ab i{display:block;height:100%;width:0;transition:width .7s cubic-bezier(.2,.7,.2,1)}
+.area .as{font-size:11.5px;color:var(--ink2);margin-top:6px}
+.missed{margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:15px}
+.missed h3{font-size:16px;margin-bottom:4px}
+.missed .mlead{font-size:12.5px;color:var(--ink2);margin-bottom:10px}
+.mlist{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.mlist li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px;align-items:start;font-size:13px;line-height:1.55}
+.mlist .cat{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--tan2);background:var(--tanSoft);border-radius:6px;padding:2px 6px;margin-top:2px;white-space:nowrap}
+.nextbreeds{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:18px 0 6px}
+.nb-label{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--ink2);text-transform:uppercase}
+.nb{font-size:12px;padding:5px 10px;border-radius:99px;border:1px dashed var(--line);color:var(--ink2)}
+.nb-soon{font-size:10.5px;color:var(--tan2);font-weight:700}
+
+/* ---------- partner pick ---------- */
+.pickhead{text-align:center;margin:8px 0 18px}
+.pickhead h2{margin:10px 0 6px}
+.pickhead .lede{margin:0 auto}
+.pickgrid{display:grid;gap:12px;grid-template-columns:1fr 1fr;max-width:640px;margin:0 auto}
+.pickcard{
+  position:relative;border:2px solid var(--line);border-radius:22px;overflow:hidden;
+  background:var(--panel);cursor:pointer;padding:0;text-align:left;transition:border-color .18s, transform .15s;
+  box-shadow:var(--shadow);
+}
+.pickcard:active{transform:scale(.985)}
+.pickcard img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
+.pickcard .pinfo{padding:10px 12px 12px;display:grid;gap:2px}
+.pickcard .pn{font-family:var(--display);font-size:20px;line-height:1.2;display:flex;align-items:center;gap:7px}
+.pickcard .pn i{width:10px;height:10px;border-radius:50%;display:block;flex:0 0 auto}
+.pickcard .pm{font-size:11.5px;color:var(--ink2);font-family:var(--mono);letter-spacing:-.01em}
+.pickcard .pd{font-size:11.5px;color:var(--ink2);line-height:1.45;margin-top:3px}
+.pickcard.sel{border-color:var(--tan)}
+.pickcard .selmark{
+  position:absolute;top:10px;right:10px;background:var(--tan);color:var(--onTan);
+  font-size:10.5px;font-weight:700;border-radius:99px;padding:3px 9px;opacity:0;transition:opacity .2s;
+}
+.pickcard.sel .selmark{opacity:1}
+.pickfoot{display:flex;justify-content:center;margin:18px 0 10px}
+
+/* ---------- condition ---------- */
+.condbar{
+  display:flex;align-items:center;gap:10px;margin-top:10px;
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px 11px;
+}
+.condbar[hidden]{display:none}
+.cbadge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;white-space:nowrap;flex:0 0 auto}
+.cb-happy{background:var(--goodSoft);color:var(--good)}
+.cb-ok{background:var(--panel2);color:var(--ink2);border:1px solid var(--line)}
+.cb-sad{background:var(--tanSoft);color:var(--tan2)}
+.cb-alert{background:var(--badSoft);color:var(--bad)}
+.cminis{display:flex;gap:10px;flex:1;min-width:0}
+.cmini{flex:1;min-width:0}
+.cmini .cl{display:flex;justify-content:space-between;gap:4px;font-family:var(--mono);font-size:10px;color:var(--ink2)}
+.cmini .ct{height:5px;border-radius:99px;background:var(--panel2);overflow:hidden;margin-top:3px;border:1px solid var(--line)}
+.cmini .ct i{display:block;height:100%;width:0;transition:width .45s ease}
+.cmini.h .ct i{background:linear-gradient(90deg,#C87D3B,#E8B472)}
+.cmini.e .ct i{background:linear-gradient(90deg,#8A6A4E,#C98B5A)}
+
+/* ---------- routine ---------- */
+.routine{padding:16px}
+.condrow{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.condbig{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.condbig .cl{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-size:11.5px;color:var(--ink2)}
+.condbig .cl b{font-family:var(--mono);font-size:16px;color:var(--ink)}
+.condbig .cb{height:8px;border-radius:99px;background:var(--panel);overflow:hidden;border:1px solid var(--line);margin-top:7px}
+.condbig .cb i{display:block;height:100%;width:0;transition:width .5s ease}
+.condbig.h .cb i{background:linear-gradient(90deg,#C87D3B,#E8B472)}
+.condbig.e .cb i{background:linear-gradient(90deg,#8A6A4E,#C98B5A)}
+.dayopts{display:grid;gap:9px;margin-top:14px}
+@media (min-width:700px){.dayopts{grid-template-columns:repeat(3,1fr)}}
+.dayopt{
+  display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;text-align:left;
+  padding:13px 14px;border-radius:15px;border:1.5px solid var(--line);background:var(--panel);
+  cursor:pointer;transition:border-color .15s, background .15s, transform .12s;
+}
+.dayopt:active{transform:scale(.99)}
+.dayopt:hover{border-color:var(--tan)}
+.dayopt .di{width:34px;height:34px;border-radius:11px;background:var(--tanSoft);color:var(--tan2);display:grid;place-items:center;flex:0 0 auto}
+.dayopt b{display:block;font-size:14.5px;letter-spacing:-.01em}
+.dayopt .s{display:block;font-size:11.5px;color:var(--ink2);line-height:1.4;margin-top:1px}
+.daylog{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+.daylog li{font-size:12px;color:var(--ink2);padding:7px 10px;background:var(--panel2);border-radius:10px;line-height:1.5;overflow-wrap:anywhere}
+.daylog li b{font-family:var(--mono);font-size:10.5px;color:var(--tan2);margin-right:4px}
+.daylog li.acc{color:var(--bad);background:var(--badSoft)}
+
+/* ---------- part 2 : experience ---------- */
+.p22note{display:flex;gap:10px;align-items:flex-start;background:var(--tanSoft);border:1px solid rgba(200,125,59,.3);border-radius:16px;padding:12px 14px;margin:14px 0 4px}
+.p22note b{font-size:13.5px}
+.p22note p{font-size:12.5px;color:var(--ink2);line-height:1.55;margin-top:2px}
+.donehero{text-align:center;padding:26px 18px 22px}
+.donehero .stamp{margin:0 auto 14px}
+.donehero h2{margin:6px 0 8px}
+.donehero .lede{margin:0 auto}
+.checkrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0 6px}
+.tabs{display:flex;gap:6px;background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:5px;margin:16px 0 14px;position:sticky;top:0;z-index:20}
+.tabs button{flex:1;min-width:0;border:0;background:transparent;border-radius:12px;padding:10px 6px;font-size:13px;font-weight:700;color:var(--ink2);cursor:pointer;transition:background .15s,color .15s}
+.tabs button b{display:block;font-size:11px;font-weight:700;opacity:.75;margin-top:1px}
+.tabs button.on{background:var(--panel);color:var(--ink);box-shadow:0 2px 8px -6px rgba(30,27,24,.6)}
+.tabpane{display:none}
+.tabpane.on{display:block}
+
+/* gauges */
+.g5{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (min-width:640px){.g5{grid-template-columns:repeat(5,1fr)}}
+.gcell{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:9px 11px}
+.gcell .gl{display:flex;justify-content:space-between;align-items:baseline;font-size:11px;color:var(--ink2);gap:4px}
+.gcell .gl b{font-family:var(--mono);font-size:13px;color:var(--ink)}
+.gcell .gb{height:6px;border-radius:99px;background:var(--panel2);overflow:hidden;margin-top:6px;border:1px solid var(--line)}
+.gcell .gb i{display:block;height:100%;width:0;transition:width .45s ease}
+.gb.h i{background:linear-gradient(90deg,#C87D3B,#E8B472)}
+.gb.e i{background:linear-gradient(90deg,#8A6A4E,#C98B5A)}
+.gb.f i{background:linear-gradient(90deg,#7A8C4A,#B4C46A)}
+.gb.w i{background:linear-gradient(90deg,#4A7C8C,#7FB6C4)}
+.gb.b i{background:linear-gradient(90deg,#B4485E,#E88CA0)}
+
+/* map */
+.mapwrap{position:relative;max-width:660px;margin:6px auto 0;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#7FA86A;box-shadow:var(--shadow);touch-action:none;user-select:none;-webkit-user-select:none}
+#walkCanvas{display:block;width:100%;height:auto;touch-action:none}
+.maphud{position:absolute;left:10px;right:10px;top:10px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;pointer-events:none}
+.maphud .pill{background:rgba(20,18,15,.62);color:#F6EEE2;border:1px solid rgba(255,255,255,.16);border-radius:99px;padding:4px 9px;font-size:10.5px;font-family:var(--mono);letter-spacing:.02em;backdrop-filter:blur(6px);white-space:nowrap}
+.maphud .pill b{color:#FFC98A;font-weight:700}
+.joystick{position:absolute;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));width:106px;height:106px;border-radius:50%;background:rgba(20,18,15,.28);border:2px solid rgba(255,255,255,.34);touch-action:none;backdrop-filter:blur(2px)}
+.joystick i{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(255,255,255,.85);box-shadow:0 4px 12px -4px rgba(0,0,0,.6);display:block}
+.joystick::after{content:"이동";position:absolute;left:50%;transform:translateX(-50%);bottom:-16px;font-size:9px;color:rgba(255,255,255,.8);font-family:var(--mono);letter-spacing:.1em}
+.mapfoot{position:absolute;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.mapfoot .btn{padding:9px 13px;font-size:12.5px;border-radius:12px}
+.maptoast{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(130px + env(safe-area-inset-bottom));background:rgba(20,18,15,.86);color:#FFF3E2;border-radius:12px;padding:8px 12px;font-size:12px;max-width:82%;text-align:center;line-height:1.45;opacity:0;transition:opacity .25s;pointer-events:none}
+.maptoast.on{opacity:1}
+.missioncard{margin-top:12px}
+.pointlist{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pointlist .pt{font-size:11px;border-radius:99px;padding:4px 9px;background:var(--panel2);color:var(--ink2);border:1px solid var(--line);display:inline-flex;gap:4px;align-items:center}
+.pointlist .pt.done{background:var(--goodSoft);color:var(--good);border-color:transparent;font-weight:700}
+
+/* care */
+.caregrid{display:grid;gap:12px;margin-top:12px}
+@media (min-width:700px){.caregrid{grid-template-columns:1fr 1fr}}
+.carebox{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px}
+.carebox h3{font-size:16px;display:flex;align-items:center;gap:7px}
+.carebox .sub{font-size:12px;color:var(--ink2);line-height:1.5;margin-top:3px}
+.bowlstage{position:relative;height:118px;margin:8px 0 4px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(180deg,var(--panel2),transparent)}
+.bowl{position:relative;width:132px;height:64px}
+.bowl .rim{position:absolute;left:0;top:8px;width:100%;height:40px;border-radius:50%;background:#CBB9A1;box-shadow:inset 0 -6px 10px rgba(0,0,0,.16)}
+.bowl .inner{position:absolute;left:9px;top:14px;width:calc(100% - 18px);height:28px;border-radius:50%;background:#8E7B63;overflow:hidden}
+.bowl .fill{position:absolute;left:0;bottom:0;width:100%;height:0;transition:height .5s cubic-bezier(.2,.8,.2,1)}
+.bowl.food .fill{background:radial-gradient(circle at 40% 30%,#B6773F,#7C4A22)}
+.bowl.water .fill{background:linear-gradient(180deg,#8FC7D6,#4E8CA0)}
+.bowl .foot{position:absolute;left:22px;bottom:2px;width:calc(100% - 44px);height:12px;border-radius:50%;background:#B0A08A}
+.bowl .knob{position:absolute;left:50%;transform:translateX(-50%);bottom:-6px;font-family:var(--mono);font-size:10px;color:var(--ink2)}
+.bowlstage .who{position:absolute;bottom:2px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--ink2)}
+.careacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.careacts .btn{flex:1 1 auto;min-width:120px;padding:11px 14px;font-size:13.5px}
+.bondrow{display:grid;gap:8px;margin-top:10px}
+.bondbtn{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:center;text-align:left;padding:11px 13px;border-radius:14px;border:1.5px solid var(--line);background:var(--panel);cursor:pointer}
+.bondbtn:active{transform:scale(.99)}
+.bondbtn .ic{width:34px;height:34px;border-radius:11px;background:var(--tanSoft);color:var(--tan2);display:grid;place-items:center}
+.bondbtn b{display:block;font-size:14px}
+.bondbtn span{display:block;font-size:11.5px;color:var(--ink2)}
+.bondbtn:disabled{opacity:.45;cursor:default}
+.bondsay{margin-top:10px;background:var(--tanSoft);border:1px solid rgba(200,125,59,.3);border-radius:14px;padding:11px 13px;font-size:13px;line-height:1.55;min-height:20px;display:none}
+.bondsay.on{display:block;animation:fade .3s both}
+.bondsay b{color:var(--tan2)}
+.hearts{position:absolute;inset:0;pointer-events:none;overflow:hidden;height:100%}
+.heart{position:absolute;font-size:16px;animation:floatup 1.1s ease-out forwards;opacity:.95}
+@keyframes floatup{0%{transform:translateY(0) scale(.7);opacity:0}20%{opacity:1}100%{transform:translateY(-58px) scale(1.15);opacity:0}}
+.tipbox{background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:10px 12px;font-size:12px;line-height:1.55;color:var(--ink2);margin-top:10px}
+.tipbox b{color:var(--ink)}
+.mealbadge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;border-radius:99px;padding:3px 9px;background:var(--badSoft);color:var(--bad)}
+.mealbadge.ok{background:var(--goodSoft);color:var(--good)}
+
+/* mission sheet */
+.sheet{position:fixed;inset:0;z-index:80;display:none;align-items:flex-end;justify-content:center;background:rgba(15,12,10,.55);backdrop-filter:blur(3px);padding:0}
+.sheet.on{display:flex}
+.sheetin{width:100%;max-width:640px;background:var(--panel);border-radius:22px 22px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto;animation:sheetup .28s cubic-bezier(.2,.8,.2,1) both}
+@keyframes sheetup{from{transform:translateY(28px);opacity:.4}to{transform:none;opacity:1}}
+.sheethead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sheetx{border:0;background:var(--panel2);color:var(--ink2);border-radius:99px;width:30px;height:30px;font-size:15px;cursor:pointer}
+
+/* ---------- footer ---------- */
+.foot{margin-top:26px;padding-top:14px;border-top:1px solid var(--line)}
+.fnote{font-size:11px;color:var(--ink2);margin-top:8px;font-family:var(--mono);letter-spacing:.02em}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="top">
+    <div class="brandrow">
+      <div class="mark" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+          <ellipse cx="7" cy="7.4" rx="2.1" ry="2.7"/><ellipse cx="12" cy="6.2" rx="2.1" ry="2.9"/>
+          <ellipse cx="17" cy="7.4" rx="2.1" ry="2.7"/><ellipse cx="20.2" cy="11.6" rx="1.8" ry="2.2"/>
+          <path d="M12 10.4c3 0 5.6 2.2 5.6 4.9 0 2.1-1.7 3.4-3.6 3.4-1 0-1.4-.4-2-.4s-1 .4-2 .4c-1.9 0-3.6-1.3-3.6-3.4 0-2.7 2.6-4.9 5.6-4.9z"/>
+        </svg>
+      </div>
+      <div class="brandtext">
+        <h1>도베르만 입양 준비 &amp; 체험</h1>
+        <p>READY TO ADOPT · VOL.2</p>
+      </div>
+      <button class="bgm" id="bgmBtn" type="button" data-act="bgm" aria-pressed="true">
+        <span>🎵</span><span id="bgmLabel">BGM</span><span class="dot" aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <div class="partnerline" id="partnerLine" hidden>
+      <img class="pav" id="pavImg" src="tori-portrait.jpg" alt="">
+      <span class="pname" id="pavName">토리</span>
+      <span class="pmeta" id="pavMeta">블랙&amp;탄 · 8살</span>
+      <button class="linkbtn" type="button" data-act="change-partner">변경</button>
+    </div>
+
+    <div class="condbar" id="condBar" hidden>
+      <span class="cbadge cb-ok" id="condBadge">보통 😐</span>
+      <div class="cminis">
+        <div class="cmini h" title="행복도">
+          <div class="cl"><span>행복도</span><span id="condHappy">60</span></div>
+          <div class="ct"><i id="condHappyBar"></i></div>
+        </div>
+        <div class="cmini e" title="쌓인 에너지">
+          <div class="cl"><span>에너지</span><span id="condEnergy">45</span></div>
+          <div class="ct"><i id="condEnergyBar"></i></div>
+        </div>
+      </div>
+    </div>
+
+    <ol class="rail" id="rail">
+      <li data-step="1" role="button" tabindex="0"><span class="b"><i></i></span><span class="lbl">1 · 견종 이해</span></li>
+      <li data-step="2" role="button" tabindex="0"><span class="b"><i></i></span><span class="lbl">2 · 준비물</span></li>
+      <li data-step="3" role="button" tabindex="0"><span class="b"><i></i></span><span class="lbl">3 · 실전 체험</span></li>
+      <li data-step="4" role="button" tabindex="0"><span class="b"><i></i></span><span class="lbl">4 · 리포트</span></li>
+    </ol>
+  </header>
+
+  <main>
+    <!-- ============ 0. partner ============ -->
+    <section class="screen" data-screen="0">
+      <div class="pickhead">
+        <span class="kicker">START · 파트너 선택</span>
+        <h2>오늘 함께 걸을 아이는?</h2>
+        <p class="lede">고른 아이에 맞춰 캐릭터의 모색·장비 색과 조언이 바뀝니다. 둘 다 우리 도베르만이니, 한 명씩 골라 두 번 플레이해도 좋습니다.</p>
+      </div>
+      <div class="pickgrid">
+        <button class="pickcard" type="button" data-act="pick" data-dog="tori">
+          <span class="selmark">선택됨</span>
+          <img src="tori-portrait.jpg" alt="검정 털에 탄색 마킹이 있는 도베르만 토리">
+          <span class="pinfo">
+            <span class="pn"><i style="background:#C0392B"></i>토리</span>
+            <span class="pm">블랙 &amp; 탄 · 8살</span>
+            <span class="pd">산책로에서 늘 앞을 살피던 아이. 빨간 리드줄.</span>
+          </span>
+        </button>
+        <button class="pickcard" type="button" data-act="pick" data-dog="melody">
+          <span class="selmark">선택됨</span>
+          <img src="melody-portrait.jpg" alt="초콜릿빛 레드 털의 도베르만 멜로디">
+          <span class="pinfo">
+            <span class="pn"><i style="background:#E2789F"></i>멜로디</span>
+            <span class="pm">레드 &amp; 탄 · 7살</span>
+            <span class="pd">검정·핑크 조끼가 잘 어울리는 아이. 레드 모색.</span>
+          </span>
+        </button>
+      </div>
+      <div class="pickfoot">
+        <button class="btn btn-primary" type="button" data-act="pick-go" id="pickGo" disabled>이 아이와 시작하기 →</button>
+      </div>
+      <p class="hint" style="text-align:center">소리는 <b>🎵 BGM</b> 버튼으로 켜고 끌 수 있습니다.</p>
+    </section>
+
+    <!-- ============ 1. breed ============ -->
+    <section class="screen" data-screen="1">
+      <span class="kicker">STEP 01 — 견종 이해</span>
+      <h2>우리 아이를 먼저 아는 것부터</h2>
+      <p class="lede">40kg의 근육과 빠른 경계 반응. 준비 없이 맞이하면 첫 주가 위험해집니다. 5가지 특성을 읽고 4문항을 풀어 보세요.</p>
+
+      <div class="hero">
+        <div class="dogcard" id="card1">
+          <span class="tagline" id="tag1">DOBERMANN</span>
+          <div class="bubble" id="bubble1">먼저 저를 알아 봐 주세요.</div>
+          <div class="doge" data-dog="tori" data-mood="neutral" data-dogs="1"></div>
+        </div>
+        <ul class="traits" id="traits"></ul>
+      </div>
+
+      <figure class="photo banner">
+        <img src="tori-melody-walk.jpg" alt="가을 산책로에서 나란히 앉은 토리와 멜로디">
+        <figcaption>
+          <span><b>같은 견종, 다른 모색.</b> 왼쪽 토리는 블랙 &amp; 탄, 오른쪽 멜로디는 레드 &amp; 탄. 털 색만 다를 뿐 힘·운동량·경계심은 같습니다.</span>
+          <span class="swatch"><i style="background:#1E1B18"></i>블랙&amp;탄</span>
+          <span class="swatch"><i style="background:#6B3A22"></i>레드&amp;탄</span>
+        </figcaption>
+      </figure>
+
+      <div class="card quiz" id="quizCard"></div>
+
+      <div class="actions">
+        <button class="btn btn-primary" type="button" data-act="go" data-stage="2" id="btn1next" disabled>2단계 · 준비물 쇼핑 →</button>
+        <span class="hint" id="hint1">4문항을 모두 풀어야 열립니다.</span>
+      </div>
+    </section>
+
+    <!-- ============ 2. gear ============ -->
+    <section class="screen" data-screen="2">
+      <span class="kicker">STEP 02 — 입양 전 준비물</span>
+      <h2>50만 원으로 가방을 싸 봅니다</h2>
+      <p class="lede">필수 장비와 그럴듯해 보이는 함정이 섞여 있습니다. 예산을 넘길 수 없으니, 무엇이 정말 필요한지 골라 담으세요.</p>
+
+      <div class="budget card" id="budget">
+        <div class="doge" data-dog="tori" data-mood="neutral" data-dogs="2" id="dog2"></div>
+        <div style="min-width:0">
+          <div class="brow">
+            <span class="bl">장바구니 합계</span>
+            <span class="bv" id="budTotal">0 / 500,000원</span>
+          </div>
+          <div class="bbar" id="budBarWrap"><i id="budBar"></i></div>
+          <div class="bfoot">
+            <span>남은 예산 <b id="budLeft">500,000원</b></span>
+            <span id="budMust">필수 9종 중 0종</span>
+          </div>
+          <p class="cmsg" id="cartMsg"></p>
+        </div>
+      </div>
+
+      <figure class="photo winter">
+        <img src="tori-melody-winter.jpg" alt="실내에서 검정·핑크 조끼를 입은 멜로디와 검정·레드 조끼를 입은 토리">
+        <figcaption><span><b>12월의 두 아이.</b> 단모종 도베르만에게 방한 조끼는 선택이 아니라 필수입니다.</span></figcaption>
+      </figure>
+
+      <div class="shopgrid" id="shopGrid"></div>
+      <div id="cartVerdict"></div>
+
+      <div class="actions" id="actions2"></div>
+    </section>
+
+    <!-- ============ 2.5 guide done ============ -->
+    <section class="screen" data-screen="25">
+      <div class="card donehero">
+        <div class="stamp" id="doneStamp">✓</div>
+        <span class="kicker">PART 1 완료 · 입양 가이드</span>
+        <h2>입양 가이드 완료!</h2>
+        <p class="lede" id="doneLede">이제 토리와 실전 생활을 체험해 보세요. 산책로를 직접 걸어 다니고, 밥과 물을 챙기고, 교감하면 아이의 표정이 달라집니다.</p>
+        <div class="checkrow" id="doneChecks"></div>
+        <div class="actions" style="justify-content:center">
+          <button class="btn btn-primary" type="button" data-act="go" data-stage="3">실전 체험 시작 →</button>
+          <button class="btn btn-ghost" type="button" data-act="go" data-stage="4">리포트 먼저 보기</button>
+        </div>
+      </div>
+      <div class="p22note">
+        <span style="font-size:18px">🐾</span>
+        <div><b>체험 모드에서 할 수 있는 것</b>
+          <p>· 2D 산책 맵에서 조이스틱·탭으로 직접 걸어 다니기 (발도장·리드줄이 따라옵니다)<br>
+             · 산책로 6곳의 펫티켓 상황에 부딪혀 판단하기<br>
+             · 사료·물 갈아주기, 쓰다듬기·칭찬·노즈워크로 유대감 쌓기</p></div>
+      </div>
+    </section>
+
+    <!-- ============ 3. experience ============ -->
+    <section class="screen" data-screen="3">
+      <span class="kicker">PART 2 — 실전 체험 · 산책 · 밥 · 물 · 교감</span>
+      <h2>사흘의 생활, 그리고 여섯 번의 돌발 상황</h2>
+      <p class="lede" id="expLede">직접 걸어 다니며 펫티켓을 익히고, 밥·물·교감으로 유대감을 쌓으세요. 잘 챙기면 행복도와 유대감이 함께 올라갑니다.</p>
+
+      <div class="g5" id="gaugeRow"></div>
+
+      <div class="tabs" id="expTabs" role="tablist">
+        <button type="button" data-act="tab" data-t="walk" class="on">🐾 산책<b id="tabWalkSub">0/6 상황</b></button>
+        <button type="button" data-act="tab" data-t="care">🍚 밥·물·교감<b id="tabCareSub">돌봄</b></button>
+        <button type="button" data-act="tab" data-t="life">📅 생활 리듬<b id="tabLifeSub">DAY 1/3</b></button>
+      </div>
+
+      <div class="tabpane on" data-pane="walk">
+        <div class="mapwrap" id="mapWrap">
+          <canvas id="walkCanvas" width="720" height="520"></canvas>
+          <div class="maphud">
+            <span class="pill">산책 <b id="mapDist">0m</b></span>
+            <span class="pill">펫티켓 <b id="mapDone">0/6</b></span>
+            <span class="pill" id="mapMood">보통</span>
+          </div>
+          <div class="joystick" id="joy" aria-label="이동 조이스틱"><i id="joyKnob"></i></div>
+          <div class="mapfoot">
+            <button class="btn btn-primary" type="button" data-act="walk-goal">가까운 상황으로</button>
+            <button class="btn btn-ghost" type="button" data-act="walk-rest">잠깐 쉬기</button>
+          </div>
+          <div class="maptoast" id="mapToast"></div>
+        </div>
+        <p class="hint" style="margin-top:9px">왼쪽 조이스틱을 끌거나, 지도를 <b>탭</b>하면 그 자리로 걸어갑니다. 상황 지점에 닿으면 자동으로 판단 창이 열립니다.</p>
+        <div class="pointlist" id="pointList"></div>
+        <div class="card mission missioncard" id="missionCard" hidden></div>
+        <div class="actions" id="actions3"></div>
+      </div>
+
+      <div class="tabpane" data-pane="care">
+        <div class="caregrid">
+          <div class="carebox">
+            <h3>🍚 사료 주기</h3>
+            <p class="sub">높이 조절 식기를 쓰고, 식후 1시간은 격한 운동을 피합니다 — 대형견 위염전 예방의 기본입니다.</p>
+            <div class="bowlstage">
+              <div class="bowl food" id="bowlFood"><span class="foot"></span><span class="rim"></span><span class="inner"><span class="fill" id="foodFill"></span></span></div>
+              <span class="who" id="foodWho">그릇이 비어 있습니다</span>
+              <div class="hearts" id="foodHearts"></div>
+            </div>
+            <div class="careacts">
+              <button class="btn btn-primary" type="button" data-act="feed">사료 주기</button>
+            </div>
+            <div class="tipbox"><b>포만감 <span id="foodV">0</span>%</b> · 식후 <span id="mealState">운동 가능</span><br>급여 후 60분 안의 격한 운동은 위염전(위확장·염전) 위험을 높입니다.</div>
+          </div>
+          <div class="carebox">
+            <h3>💧 신선한 물 갈아주기</h3>
+            <p class="sub">물은 하루에 여러 번 갈아 주고, 산책 뒤에는 꼭 한 번 더 확인합니다.</p>
+            <div class="bowlstage">
+              <div class="bowl water" id="bowlWater"><span class="foot"></span><span class="rim"></span><span class="inner"><span class="fill" id="waterFill"></span></span></div>
+              <span class="who" id="waterWho">물이 부족합니다</span>
+              <div class="hearts" id="waterHearts"></div>
+            </div>
+            <div class="careacts">
+              <button class="btn btn-primary" type="button" data-act="water">물 갈아주기</button>
+            </div>
+            <div class="tipbox"><b>수분 <span id="waterV">0</span>%</b> · 물그릇은 하루 2~3회 세척<br>단모종 대형견은 겨울에도 물 섭취가 줄면 피부·신장에 부담이 갑니다.</div>
+          </div>
+        </div>
+
+        <div class="carebox" style="margin-top:12px">
+          <h3>🤝 교감 · 유대감</h3>
+          <p class="sub">도베르만은 보호자와의 유대가 깊은 견종입니다. 짧아도 매일 세 가지를 반복해 주세요.</p>
+          <div class="bondrow" id="bondRow"></div>
+          <div class="bondsay" id="bondSay"></div>
+          <div class="hearts" id="bondHearts"></div>
+          <div class="tipbox"><b>유대감 <span id="bondV">50</span>/100</b> · 지금 표정: <span id="bondMood">보통</span><br>산책·밥·물·교감을 모두 챙기면 S등급 리포트로 이어집니다.</div>
+        </div>
+      </div>
+
+      <div class="tabpane" data-pane="life">
+        <div id="routineWrap"></div>
+        <div class="actions" id="actionsLife"></div>
+      </div>
+    </section>
+
+    <!-- ============ 4. report ============ -->
+    <section class="screen" data-screen="4">
+      <span class="kicker">STEP 04 — 종합 리포트</span>
+      <h2 id="reportTitle">토리와의 입양 준비도</h2>
+      <div class="report" id="reportBody"></div>
+      <div class="actions" id="actions4"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="nextbreeds">
+      <span class="nb-label">다음 견종 확장 예정</span>
+      <span class="nb">골든 리트리버</span>
+      <span class="nb">웰시코기</span>
+      <span class="nb">말티즈</span>
+      <span class="nb-soon">준비 중</span>
+    </div>
+    <p class="fnote">도베르만 편 · 입양 가이드 + 실전 산책·돌봄 체험 (v2)</p>
+  </footer>
+</div>
+
+<audio id="bgm" src="bgm.mp3" loop playsinline preload="none"></audio>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true">
+  <div class="sheetin" id="sheetIn"></div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ================= data ================= */
+  var BUDGET = 500000;
+
+  var KEYS = {
+    stage:'doberman_stage',
+    quiz:'doberman_quiz',
+    cart:'doberman_cart',
+    walk:'doberman_walk',
+    best:'doberman_best',
+    partner:'doberman_partner',
+    bgm:'doberman_bgm',
+    condition:'doberman_condition',
+    care:'doberman_care',
+    food:'doberman_food',
+    water:'doberman_water',
+    bond:'doberman_bond',
+    map:'doberman_map'
+  };
+
+  var DAYS = 3;
+
+  var BOND = [
+    { ic:'🤲', name:'쓰다듬기', sub:'목 뒤·가슴을 천천히', bond:6, happy:5, energy:0,
+      lines:[
+        '보호자 옆에 바짝 기대어 앉았어요. 몸을 맡기는 건 신뢰의 표시입니다.',
+        '눈을 가늘게 뜨고 목을 길게 빼더니, 손이 멈추자 코로 툭 건드려요.',
+        '등을 쓰다듬자 꼬리가 천천히 흔들립니다. 이완된 신호입니다.'
+      ] },
+    { ic:'👀', name:'눈 맞추고 칭찬', sub:'이름 부르고 3초 아이콘택트', bond:8, happy:6, energy:0,
+      lines:[
+        '이름을 부르자 바로 눈이 마주쳤어요. 도베르만은 시선을 오래 붙이는 견종입니다.',
+        '"잘했어" 한마디에 귀가 쫑긋 섰습니다. 칭찬은 짧고 즉시 줄수록 잘 남습니다.',
+        '눈을 맞추고 3초. 그 짧은 시간이 하루의 신뢰를 만듭니다.'
+      ] },
+    { ic:'🎾', name:'노즈워크·놀아주기', sub:'간식 숨기기·공 굴리기 5분', bond:9, happy:9, energy:7,
+      lines:[
+        '코를 바닥에 붙이고 간식을 찾아냈어요. 5분 노즈워크는 30분 산책과 맞먹습니다.',
+        '공을 물고 오더니 앞발로 밀어 보입니다. 한 번 더 하자는 뜻이에요.',
+        '찾은 간식을 물고 뿌듯한 얼굴입니다. 머리를 쓴 놀이는 스트레스를 줄입니다.'
+      ] }
+  ];
+
+  var DOGS = {
+    tori:{
+      id:'tori', name:'토리', coat:'블랙 & 탄',
+      meta:'블랙&탄 · 8살', accent:'#C0392B', portrait:'tori-portrait.jpg',
+      tag:'TORI · BLACK & TAN',
+      lines:{
+        start:'8살 토리와 함께 준비해 볼까요.',
+        s1:'먼저 저를 알아 봐 주세요. 8살이어도 힘은 그대로예요.',
+        s2:'가방이 무거워질수록 산책은 가벼워집니다.',
+        s3:'줄은 짧게, 마음은 여유 있게.',
+        s4:'8살 토리와의 첫 산책, 준비됐습니다.'
+      },
+      notes:[
+        '8살 토리 같은 대형견은 급정지·급회전이 관절에 부담입니다. 코너 전에 미리 줄을 줄이세요.',
+        '큰 체구일수록 좁은 엘리베이터에서 몸을 작게 만드는 연습이 필요합니다. 토리에게도 매일 1분.',
+        '낯선 사람의 손이 머리 위로 오면 큰 개는 위협으로 읽습니다. 토리일수록 내가 먼저 막아야 합니다.',
+        '노령견은 소변 간격이 짧아질 수 있습니다. 물과 봉투를 한 세트로 챙기세요.',
+        '8살에게 영하 6도는 사람보다 훨씬 혹독합니다. 조끼는 선택이 아니라 필수입니다.',
+        '치아가 약해지는 나이입니다. 뼈를 씹다 다치지 않게 "떨어져"를 먼저 가르치세요.'
+      ]
+    },
+    melody:{
+      id:'melody', name:'멜로디', coat:'레드 & 탄',
+      meta:'레드&탄 · 7살', accent:'#E2789F', portrait:'melody-portrait.jpg',
+      tag:'MELODY · RED & TAN',
+      lines:{
+        start:'7살 멜로디와 함께 준비해 볼까요.',
+        s1:'레드 모색도 힘과 경계심은 똑같아요.',
+        s2:'검정·핑크 조끼, 이 사이즈로 맞춰 주세요.',
+        s3:'코를 박기 전에 불러 주세요.',
+        s4:'7살 멜로디와의 첫 산책, 준비됐습니다.'
+      },
+      notes:[
+        '레드 멜로디도 40kg급입니다. 작은 상대 견에게는 두 배로 크게 보입니다.',
+        '조끼를 입은 날은 앉기 동작이 느려집니다. 문이 열리는 순간을 대비하세요.',
+        '"예쁘다"는 말에 손이 먼저 나옵니다. 멜로디일수록 내 몸으로 가려야 합니다.',
+        '단모 레드는 소변이 짧고 잦습니다. 물병과 봉투는 한 세트로 챙기세요.',
+        '7살 멜로디의 검정·핑크 조끼는 두께가 있는 겨울용입니다. 얇은 패딩은 소용없습니다.',
+        '코를 박는 순간엔 늦습니다. 3~5m 앞에서 방향을 트는 게 멜로디에게 특히 중요합니다.'
+      ]
+    }
+  };
+
+  var TRAITS = [
+    {t:'대형견 · 40kg의 힘', d:'수컷은 40~45kg까지. 사람이 한 손으로 제압할 수 없는 체급입니다.', ic:'weight'},
+    {t:'하루 1~2시간 고강도 운동', d:'빠른 걸음·달리기·노즈워크. 부족하면 짖기와 물어뜯기로 돌아옵니다.', ic:'run'},
+    {t:'단모종이라 추위에 약함', d:'체지방이 적어 겨울 새벽엔 방한 조끼가 사실상 필수입니다.', ic:'snow'},
+    {t:'깊은 유대 + 강한 경계심', d:'가족에겐 다정하지만 낯선 자극에는 반응이 빠릅니다.', ic:'heart'},
+    {t:'리드줄의 길이와 인장강도', d:'2m 고정 + 체중을 견디는 웨빙. 자동릴줄은 돌진을 못 막습니다.', ic:'leash'}
+  ];
+
+  var ICONS = {
+    weight:'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="3.4" height="6" rx="1.2"/><rect x="17.6" y="9" width="3.4" height="6" rx="1.2"/><path d="M6.4 12h11.2"/><rect x="8.6" y="7" width="6.8" height="10" rx="2"/></svg>',
+    run:'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="14.5" cy="4.6" r="2"/><path d="M13 8.2 9.6 11l1.6 3.2-1.4 4.6M13 8.2l3.6 1.4 1 3M11.2 14.2l3.4 1.2 1 4M7.4 10.4H4.2"/></svg>',
+    snow:'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/><path d="M12 6.4 9.4 4.2M12 6.4l2.6-2.2M12 17.6l-2.6 2.2M12 17.6l2.6 2.2"/></svg>',
+    heart:'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.6-7-9.2A4 4 0 0 1 12 8a4 4 0 0 1 7 2.8C19 15.4 12 20 12 20z"/></svg>',
+    leash:'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20c0-6 3.6-7.4 6.4-9.2C15.6 9.2 16.4 8 16.4 6.4"/><circle cx="16.4" cy="4.6" r="2"/><path d="M4.6 18h4.8"/></svg>',
+    house:'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.4 12 4l8 6.4V20a1 1 0 0 1-1 1h-4.2v-6H9.2v6H5a1 1 0 0 1-1-1z"/></svg>'
+  };
+
+  var QUIZ = [
+    {
+      label:'하루 운동량', tag:'운동량',
+      q:'도베르만에게 하루 얼마만큼의 운동이 필요할까요?',
+      opts:['10~20분 산책 두 번이면 충분하다','1시간 이내의 느긋한 산책으로 충분하다','1~2시간의 고강도 운동이 필요하다','주 2회 집중 운동으로 충분하다'],
+      a:2,
+      why:'도베르만은 근육량이 많은 대형견입니다. 하루 1~2시간의 빠른 걸음·달리기·노즈워크가 필요하고, 부족하면 짖기와 물어뜯기로 돌아옵니다.',
+      fix:'하루 1~2시간 고강도 운동을 일과에 넣습니다.'
+    },
+    {
+      label:'단모종과 추위', tag:'방한',
+      q:'도베르만은 이중모종이라 한겨울 새벽 산책에도 방한복이 필요 없다.',
+      opts:['O','X'],
+      a:1,
+      why:'도베르만은 짧은 단모종에 체지방이 적습니다. 영하의 새벽엔 사람보다 빨리 체온을 잃어 방한 조끼가 사실상 필수입니다.',
+      fix:'단모종에게는 겨울 방한 조끼가 필수입니다.'
+    },
+    {
+      label:'경계심과 사회성', tag:'성격',
+      q:'도베르만의 성격으로 가장 가까운 것은?',
+      opts:['누구에게나 애교를 부리는 사교형','보호자와의 유대가 깊고 경계심이 강하다','혼자 두는 것을 좋아하는 독립형','활동량이 적고 조용한 편이다'],
+      a:1,
+      why:'가족에게는 다정하지만 낯선 사람·동물에 대한 경계 반응이 빠르고 힘이 셉니다. 어릴 때부터 사회화와 매너 훈련을 쌓아야 하는 이유입니다.',
+      fix:'사람·견·소리에 미리 노출해 사회화를 쌓습니다.'
+    },
+    {
+      label:'리드줄 선택', tag:'장비 기준',
+      q:'대형견 산책 장비를 고르는 기준으로 옳은 것은?',
+      opts:['목줄은 가볍고 얇을수록 좋다','자동릴줄로 자유롭게 다니게 한다','체중을 견디는 인장강도와 2m 내외 고정 길이','하네스는 패션 아이템이므로 아무거나 좋다'],
+      a:2,
+      why:'수컷 40kg을 넘는 힘을 버티는 웨빙과 2m 고정 길이가 기본입니다. 자동릴줄은 갑작스러운 돌진에 제동이 늦습니다.',
+      fix:'인장강도와 2m 내외 고정 길이로 장비를 고릅니다.'
+    }
+  ];
+
+  var ITEMS = [
+    {id:'lead', name:'2m 고정 리드줄', price:32000, kind:'must', desc:'250kg 인장강도 웨빙 · 길이 고정', fix:'체중을 견디는 2m 고정 리드줄'},
+    {id:'retract', name:'5m 자동릴줄', price:24000, kind:'trap', desc:'한 손으로 줄 길이 자동 조절', fix:'버튼 제동이 늦어 40kg 돌진을 못 막습니다. 2m 고정줄로 바꾸세요'},
+    {id:'harness', name:'Y자형 앞섬방지 하네스', price:78000, kind:'must', desc:'가슴 앞 고리로 당김을 분산', fix:'목이 아닌 가슴으로 힘을 받는 앞섬방지 하네스'},
+    {id:'food', name:'대형견 관절·심장 케어 사료 10kg', price:89000, kind:'must', desc:'대형견 급여량 · 관절 성분', fix:'대형견 체형에 맞춘 관절·심장 케어 사료'},
+    {id:'fashion', name:'슬림 패션 목줄', price:19000, kind:'trap', desc:'가볍고 스타일리시한 가죽', fix:'한 번 당기면 끊어질 수 있는 두께입니다. 하중 기준으로 고르세요'},
+    {id:'bowl', name:'높이조절 식기 2구', price:42000, kind:'must', desc:'목 각도 보호 · 30~45cm 조절', fix:'목을 숙이지 않게 하는 높이조절 식기'},
+    {id:'poop', name:'배변봉투 3롤 + 디스펜서', price:9000, kind:'must', desc:'리드줄에 거는 케이스 포함', fix:'배변봉투와 디스펜서'},
+    {id:'choco', name:'초코맛 수제 쿠키', price:12000, kind:'trap', desc:'선물용으로 인기 있는 간식', fix:'초콜릿(테오브로민)은 개에게 독성입니다'},
+    {id:'bottle', name:'휴대용 물병 + 접이식 그릇', price:18000, kind:'must', desc:'산책 중 급수 · 500ml', fix:'산책 중 급수용 물병과 접이식 그릇'},
+    {id:'tag', name:'각인 인식표', price:15000, kind:'must', desc:'이름·연락처 각인 · 법적 의무', fix:'연락처를 각인한 인식표는 법적 의무입니다'},
+    {id:'smallfood', name:'소형견 간식 세트', price:21000, kind:'trap', desc:'한입 사이즈 인기 간식 모음', fix:'대형견 훈련엔 알갱이가 너무 작아 보상이 안 됩니다. 지방·염분 기준도 다릅니다'},
+    {id:'muzzle', name:'바스켓형 입마개', price:35000, kind:'must', desc:'입이 벌어지는 통풍형 · 적응 훈련용', fix:'숨쉴 수 있는 바스켓형 입마개'},
+    {id:'kong', name:'씹기 장난감 (코)', price:19000, kind:'rec', desc:'분리불안·이갈이 대체', fix:'혼자 있는 시간을 버티게 할 씹기 장난감'},
+    {id:'winter', name:'겨울 방한 패딩', price:56000, kind:'must', desc:'단모종 대형견 사이즈 · 두께 있는 겨울용', fix:'단모종에게 필요한 두께 있는 방한 패딩'},
+    {id:'firstaid', name:'반려견 응급 키트', price:28000, kind:'rec', desc:'붕대·소독·체온계 구성', fix:'가정에 두는 응급 키트'},
+    {id:'clicker', name:'클리커 + 간식 파우치', price:16000, kind:'rec', desc:'보상 타이밍 훈련', fix:'보상 타이밍을 잡아 주는 클리커와 파우치'},
+    {id:'choke', name:'초크체인 훈련 목줄', price:17000, kind:'trap', desc:'당기면 조여지는 전통 훈련 도구', fix:'기도·갑상선 손상 위험. 힘으로 제압하지 않습니다'},
+    {id:'mat', name:'미끄럼방지 러그 3매', price:26000, kind:'rec', desc:'마룻바닥 관절 보호', fix:'마룻바닥에서 관절을 지키는 러그'}
+  ];
+
+  var MISSIONS = [
+    {
+      title:'골목 코너에서 소형견과 마주쳤다',
+      tag:'접촉 사고',
+      scene:'모퉁이를 도는 순간 3m 앞에서 리드줄을 한 소형견이 나타났다. 우리 아이는 아직 상대를 보지 못했다.',
+      opts:[
+        {lv:'best', pts:17, trust:8,
+         t:'리드줄을 1m 안으로 당겨 곁에 붙이고, 몸을 돌려 시선을 끊은 뒤 넓게 돌아간다',
+         fb:'코너는 서로를 가장 늦게 발견하는 곳입니다. 도베르만은 시야에 들어온 자극에 반응이 빠르고 몸집이 커서, 상대 견이 먼저 놀라 달아나면 그대로 사고가 됩니다. 거리를 미리 만드는 것이 유일한 예방입니다.',
+         tip:'상대 견이 보이면 5m 전에 이미 줄을 줄이고, 내 몸으로 두 개 사이를 막는 블로킹 자세를 쓰세요.'},
+        {lv:'ok', pts:6, trust:-2,
+         t:'아무 일 없게 그대로 속도를 유지하며 지나간다',
+         fb:'사고가 나지 않을 수도 있습니다. 다만 코너에서 튀어나온 견에 대한 반응을 전혀 준비하지 않은 상태입니다.',
+         tip:'상대가 있어도 우리 아이의 집중이 흐트러지면 즉시 "이리와"로 방향을 돌리세요.'},
+        {lv:'bad', pts:-6, trust:-12,
+         t:'서로 인사하게 하려고 줄을 느슨하게 풀고 다가간다',
+         fb:'목줄이 풀린 순간 두 개 사이의 거리는 사람이 통제할 수 없게 됩니다. 대형견이 먼저 달려들면 상대 견의 부상은 곧 보호자의 책임이고, 우리 아이는 "달려들면 만날 수 있다"를 배웁니다.',
+         tip:'인사는 양쪽 보호자가 허락하고 두 개 모두 몸이 굳지 않았을 때, 3초 이내로만.'}
+      ]
+    },
+    {
+      title:'엘리베이터에 사람이 타고 있다',
+      tag:'좁은 공간',
+      scene:'문이 열렸다. 안에는 유모차를 끄는 사람이 서 있다. 우리 아이는 지금 40kg.',
+      opts:[
+        {lv:'best', pts:17, trust:8,
+         t:'한 칸 기다렸다가 빈 엘리베이터를 타고, 구석에 앉혀 리드줄을 발로 밟아 고정한다',
+         fb:'좁은 상자 안에서 사람·개와 몸이 닿는 것이 대형견에게 가장 큰 스트레스입니다. 줄을 발로 밟아 두면 문이 열리는 순간의 돌진도 막을 수 있습니다.',
+         tip:'탑승 전 "앉아" → 문이 열리면 상대가 내릴 때까지 기다리기, 매일 1분씩 연습하세요.'},
+        {lv:'ok', pts:7, trust:1,
+         t:'줄을 짧게 잡고 함께 탄다',
+         fb:'줄을 짧게 잡은 것은 맞습니다. 다만 몸을 구석에 붙이고 앉히지 않으면 문이 열릴 때 앞으로 나설 수 있습니다.',
+         tip:'엘리베이터 안에서는 몸을 작게, 줄은 발 밑에 두는 것이 기본입니다.'},
+        {lv:'bad', pts:-6, trust:-12,
+         t:'사람 앞쪽에 세워 두고 탄다',
+         fb:'사람과 개가 정면으로 마주 선 상태에서 문이 열리면, 상대가 놀라는 순간 우리 아이도 놀랍니다. 40kg이 앞으로 튀어나오면 막을 방법이 없습니다.',
+         tip:'항상 구석, 항상 앉아, 항상 짧은 줄. 세 가지만 지켜도 사고의 대부분이 사라집니다.'}
+      ]
+    },
+    {
+      title:'낯선 사람이 손을 뻗는다',
+      tag:'낯가림',
+      scene:'공원에서 낯선 사람이 "예뻐라" 하며 머리를 쓰다듬으려 손을 뻗는다.',
+      opts:[
+        {lv:'best', pts:17, trust:8,
+         t:'"죄송해요, 낯가림 훈련 중이라 만지면 안 돼요" 하고 몸으로 가린다',
+         fb:'머리 위로 오는 손은 개에게 가장 위협적인 각도입니다. 정중히 거절하는 것은 무례가 아니라 보호자의 의무이고, 우리 아이에게는 "내가 지켜 준다"는 신호가 됩니다.',
+         tip:'거절할 때는 개를 상대 반대쪽으로 돌리고, 한 발 물러나며 말하세요.'},
+        {lv:'ok', pts:8, trust:1,
+         t:'"앉아"를 시키고 상대가 간식을 줄 때만 만지게 한다',
+         fb:'통제된 인사는 좋은 사회화 훈련입니다. 다만 상대가 개의 규칙을 모르면 갑자기 머리를 쓰다듬으려 할 수 있습니다.',
+         tip:'만지기 전에 "손은 아래에서, 턱 밑만"이라고 먼저 알려 주세요.'},
+        {lv:'bad', pts:-6, trust:-12,
+         t:'"괜찮아요" 하며 손등을 내밀게 한다',
+         fb:'경계심이 강한 대형견에게 첫 만남의 손 뻗기는 가장 위험한 순간입니다. 물지 않더라도 몸이 굳고 짖는 경험은 사회화를 거꾸로 돌립니다.',
+         tip:'낯선 사람과의 접촉은 아이가 먼저 다가갈 때만, 3초 이내로.'}
+      ]
+    },
+    {
+      title:'잔디밭, 소변을 봤다',
+      tag:'배설 매너',
+      scene:'새벽 산책, 잔디밭에서 소변을 봤다. 주변에는 아무도 없다.',
+      opts:[
+        {lv:'best', pts:17, trust:7,
+         t:'물을 부어 희석하고, 배변은 봉투로 수거해 쓰레기통에 버린다',
+         fb:'소변은 물로 희석하면 잔디가 타는 것과 냄새를 크게 줄일 수 있고, 배변은 반드시 수거해야 합니다. 아무도 없는 새벽에 지키는 것이 진짜 매너입니다.',
+         tip:'산책 가방에는 물 500ml와 봉투를 항상 함께 넣어 두세요.'},
+        {lv:'ok', pts:7, trust:0,
+         t:'배변봉투는 챙기지만 소변은 물을 붓지 않고 이동한다',
+         fb:'수거는 절반만 한 셈입니다. 소변을 그대로 두면 잔디가 타고 냄새가 남아 "반려견 출입금지" 안내가 늘어납니다.',
+         tip:'물 한 병이 매너의 차이를 만듭니다. 소변 자리에는 200~300ml면 충분합니다.'},
+        {lv:'bad', pts:-5, trust:-6,
+         t:'"비료가 되겠지" 하고 그대로 둔다',
+         fb:'개 소변은 질소 농도가 높아 잔디를 태웁니다. 눈에 띄지 않는다고 넘어가면 그 자리가 곧 출입금지 구역이 됩니다.',
+         tip:'남의 잔디, 남의 마당일수록 물 한 병이 관계를 지켜 줍니다.'}
+      ]
+    },
+    {
+      title:'한겨울 새벽, 몸을 떨기 시작했다',
+      tag:'방한',
+      scene:'12월 새벽 5시, 영하 6도. 20분쯤 걷자 아이가 다리를 떨며 걸음을 멈춘다.',
+      opts:[
+        {lv:'best', pts:16, trust:8,
+         t:'바로 방한 조끼를 입히고, 시간을 10~15분씩 짧게 나눠 여러 번 산책한다',
+         fb:'단모종에 체지방이 적은 도베르만은 영하의 새벽에 사람보다 빨리 체온을 잃습니다. 떨림은 추위 신호이니 운동량을 늘리는 게 아니라 시간을 나눠야 합니다.',
+         tip:'새벽 산책은 20분 이내 2~3회, 귀가 후 발바닥을 미지근한 물로 닦아 주세요.'},
+        {lv:'bad', pts:-6, trust:-10,
+         t:'추위를 이기라고 더 빠르게 오래 걷는다',
+         fb:'떨면서 걷는 것은 운동 부족이 아니라 체온 저하 신호입니다. 속도를 올리면 관절과 심장에 부담만 커집니다.',
+         tip:'떨림·걸음 멈춤·한 발 들기는 모두 "그만" 신호입니다.'},
+        {lv:'bad', pts:-6, trust:-10,
+         t:'곧 적응하겠지 하고 그대로 계속 걷는다',
+         fb:'적응이 아니라 저체온으로 가는 길입니다. 특히 새벽에는 사람도 함께 위험해집니다.',
+         tip:'겨울 새벽 산책은 "짧게, 자주, 조끼 입고"가 정답입니다.'}
+      ]
+    },
+    {
+      title:'바닥에 음식물이 떨어져 있다',
+      tag:'먹이 통제',
+      scene:'가로수 밑에 누가 버린 치킨 뼈와 초콜릿 껍질이 보인다. 아이가 코를 박고 달려든다.',
+      opts:[
+        {lv:'best', pts:16, trust:8,
+         t:'"떨어져" 신호와 함께 리드줄로 막고, 씹을 장난감으로 방향을 돌린다',
+         fb:'길에 떨어진 음식에는 초콜릿·양파·포도처럼 개에게 독성인 것이 섞여 있고, 뼈는 쪼개져 장을 뚫을 수 있습니다. 손으로 입을 벌리는 것은 자원 보호 본능을 건드려 물림으로 이어집니다.',
+         tip:'"떨어져"는 3초 안에 보상이 나와야 배웁니다. 산책 주머니에 간식을 반드시 넣으세요.'},
+        {lv:'ok', pts:6, trust:-3,
+         t:'고개를 돌려 그냥 지나간다',
+         fb:'막지 못하면 이미 삼킨 뒤입니다. 최소한 줄을 당겨 속도를 끊었어야 합니다.',
+         tip:'산책로의 음식물은 3~5m 앞에서 미리 방향을 트는 것이 가장 확실한 예방입니다.'},
+        {lv:'bad', pts:-6, trust:-12,
+         t:'손을 넣어 입에서 빼낸다',
+         fb:'먹이를 지키려는 본능을 건드리면 큰 개도 물 수 있습니다. 특히 아이가 씹고 있는 것을 빼앗는 동작은 가장 위험합니다.',
+         tip:'빼앗지 말고, 더 좋은 보상과 교환하도록 가르치세요.'}
+      ]
+    }
+  ];
+
+  var GRADE = {
+    S:{copy:'완벽에 가까운 준비입니다. 이 정도면 첫날부터 산책이 즐거울 겁니다.', mood:'happy'},
+    A:{copy:'탄탄합니다. 몇 가지만 보완하면 충분히 안전하게 시작할 수 있습니다.', mood:'happy'},
+    B:{copy:'기본은 갖췄지만 장비와 매너에 구멍이 있습니다. 놓친 항목부터 채우세요.', mood:'neutral'},
+    C:{copy:'지금 그대로 입양하면 첫 주가 위험합니다. 놓친 항목을 먼저 다시 채우세요.', mood:'sad'}
+  };
+
+  /* ================= utils ================= */
+  function $(sel, root){ return (root || document).querySelector(sel); }
+  function $$(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function fmt(n){ try { return Number(n).toLocaleString('ko-KR'); } catch(e){ return String(n); } }
+  function safeGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+  function safeSet(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
+  function safeDel(k){ try { localStorage.removeItem(k); } catch(e){} }
+  function parseJSON(s, fb){ if(!s) return fb; try { return JSON.parse(s); } catch(e){ return fb; } }
+  function clamp(n, lo, hi){ return Math.max(lo, Math.min(hi, n)); }
+
+  /* ================= state ================= */
+  var state = {
+    stage:0,
+    partner:null,
+    quiz:{ answers:[], done:false },
+    cart:{ ids:[], done:false },
+    walk:{ choices:[], done:false, trust:50 },
+    cond:{ day:0, happy:60, energy:45, accidents:0, log:[] },
+    care:{ food:55, water:60, bond:50, mealAt:0, bondAt:[0,0,0] },
+    best:0,
+    bgmOn:true
+  };
+  var ui = { quizFeedback:null, missionFeedback:null, returnStage:null, pick:null, dayResult:null, missionOpen:null, tab:'walk' };
+
+  var ACCIDENTS = [
+    {t:'쿠션 솜 터뜨리기', d:'거실 쿠션이 뜯겨 솜이 바닥에 깔렸습니다. 남은 에너지로 혼자 할 일을 찾은 겁니다.'},
+    {t:'휴지통 뒤지기', d:'주방 휴지통이 엎어지고 내용물이 흩어졌습니다. 냄새를 따라가다 손이 닿는 것을 다 끌어냈습니다.'},
+    {t:'현관문 긁기', d:'현관문 아래가 긁혀 있습니다. 나가고 싶은 신호가 사고로 바뀐 경우입니다.'},
+    {t:'신발 물어뜯기', d:'현관 신발 한 짝이 망가졌습니다. 씹을 것이 없으면 집 안의 것이 대상이 됩니다.'}
+  ];
+
+  function P(){ return DOGS[state.partner] || DOGS.tori; }
+  function has(id){ return state.cart.ids.indexOf(id) >= 0; }
+  function itemById(id){ for(var i=0;i<ITEMS.length;i++){ if(ITEMS[i].id===id) return ITEMS[i]; } return null; }
+  function cartTotal(){
+    var t = 0;
+    state.cart.ids.forEach(function(id){ var it = itemById(id); if(it) t += it.price; });
+    return t;
+  }
+
+  /* ================= storage ================= */
+  function loadState(){
+    var p = safeGet(KEYS.partner);
+    if(p && DOGS[p]) state.partner = p;
+
+    var q = parseJSON(safeGet(KEYS.quiz), null);
+    if(q && Array.isArray(q.answers)){
+      var ans = q.answers.filter(function(v){ return typeof v === 'number' && v >= 0; }).slice(0, QUIZ.length);
+      state.quiz = { answers:ans, done: !!q.done && ans.length >= QUIZ.length };
+    }
+    var c = parseJSON(safeGet(KEYS.cart), null);
+    if(c && Array.isArray(c.ids)){
+      var ids = c.ids.filter(function(id){ return !!itemById(id); });
+      state.cart = { ids:ids, done: !!c.done };
+    }
+    var w = parseJSON(safeGet(KEYS.walk), null);
+    if(w && Array.isArray(w.choices)){
+      var ch = w.choices.slice(0, MISSIONS.length);
+      state.walk = { choices:ch, done: !!w.done, trust: clamp(Number(w.trust) || 50, 0, 100) };
+    }
+    var cd = parseJSON(safeGet(KEYS.condition), null);
+    if(cd && typeof cd === 'object'){
+      state.cond = {
+        day: clamp(parseInt(cd.day, 10) || 0, 0, DAYS),
+        happy: isNaN(parseInt(cd.happy, 10)) ? 60 : clamp(parseInt(cd.happy, 10), 0, 100),
+        energy: isNaN(parseInt(cd.energy, 10)) ? 45 : clamp(parseInt(cd.energy, 10), 0, 100),
+        accidents: Math.max(0, parseInt(cd.accidents, 10) || 0),
+        log: Array.isArray(cd.log) ? cd.log.slice(-DAYS) : []
+      };
+    }
+    var b = parseInt(safeGet(KEYS.best) || '0', 10);
+    state.best = isNaN(b) ? 0 : b;
+    state.bgmOn = safeGet(KEYS.bgm) !== '0';
+
+    var fv = parseFloat(safeGet(KEYS.food)), wv = parseFloat(safeGet(KEYS.water)), bv = parseFloat(safeGet(KEYS.bond));
+    if(!isNaN(fv)) state.care.food = clamp(fv, 0, 100);
+    if(!isNaN(wv)) state.care.water = clamp(wv, 0, 100);
+    if(!isNaN(bv)) state.care.bond = clamp(bv, 0, 100);
+    var cr = parseJSON(safeGet(KEYS.care), null);
+    if(cr && typeof cr === 'object'){
+      state.care = {
+        food: clamp(Number(cr.food), 0, 100) || 0,
+        water: clamp(Number(cr.water), 0, 100) || 0,
+        bond: clamp(Number(cr.bond), 0, 100) || 0,
+        mealAt: parseInt(cr.mealAt, 10) || 0,
+        bondAt: Array.isArray(cr.bondAt) ? cr.bondAt : [0, 0, 0]
+      };
+      if(!state.care.food && !state.care.water){ state.care.food = 55; state.care.water = 60; }
+    }
+    var mp = parseJSON(safeGet(KEYS.map), null);
+    if(mp && isFinite(mp.x) && isFinite(mp.y)){ dog.x = Number(mp.x); dog.y = Number(mp.y); }
+  }
+  function saveQuiz(){ safeSet(KEYS.quiz, JSON.stringify({ answers:state.quiz.answers, done:state.quiz.done })); }
+  function saveCart(){ safeSet(KEYS.cart, JSON.stringify({ ids:state.cart.ids, done:state.cart.done })); }
+  function saveWalk(){ safeSet(KEYS.walk, JSON.stringify({ choices:state.walk.choices, done:state.walk.done, trust:state.walk.trust })); }
+  function saveCond(){
+    safeSet(KEYS.condition, JSON.stringify({
+      day:state.cond.day, happy:state.cond.happy, energy:state.cond.energy,
+      accidents:state.cond.accidents, log:state.cond.log
+    }));
+  }
+
+  function resumeStage(){
+    if(!state.partner) return 0;
+    if(!state.quiz.done) return 1;
+    if(!state.cart.done) return 2;
+    if(!state.walk.done) return 3;
+    return 4;
+  }
+
+  /* ================= dog svg ================= */
+  function dogSVG(){
+    return '' +
+    '<svg viewBox="0 0 240 250" aria-hidden="true">' +
+      '<ellipse class="sh" cx="120" cy="236" rx="62" ry="8"/>' +
+      '<circle cx="120" cy="120" r="94" fill="#C87D3B" opacity=".10"/>' +
+      '<circle cx="120" cy="120" r="74" fill="#C87D3B" opacity=".09"/>' +
+      '<g class="tail"><path class="c2" d="M164 198 C 186 196 197 180 195 158" stroke="var(--c2)" stroke-width="11" fill="none" stroke-linecap="round"/></g>' +
+      '<path class="c1 rim" d="M120 128 C 99 128 85 146 79 175 C 74 198 91 214 120 214 C 149 214 166 198 161 175 C 155 146 141 128 120 128 Z"/>' +
+      '<path class="c2" d="M85 168 h27 v33 a13.5 13.5 0 0 1 -27 0 z"/>' +
+      '<path class="c2" d="M128 168 h27 v33 a13.5 13.5 0 0 1 -27 0 z"/>' +
+      '<path class="mk" d="M85 195 h27 v6 a13.5 13.5 0 0 1 -13.5 9 a13.5 13.5 0 0 1 -13.5 -9 z"/>' +
+      '<path class="mk" d="M128 195 h27 v6 a13.5 13.5 0 0 1 -13.5 9 a13.5 13.5 0 0 1 -13.5 -9 z"/>' +
+      '<path class="mk" d="M120 133 L106 153 C 103 169 110 185 120 190 C 130 185 137 169 134 153 Z"/>' +
+      '<g class="gear gear-vest">' +
+        '<path d="M120 132 C 102 132 90 148 85 176 C 81 196 95 210 120 210 C 145 210 159 196 155 176 C 150 148 138 132 120 132 Z" fill="#201C19"/>' +
+        '<path d="M95 136 C 90 152 87 168 86 184 L 101 187 C 101 170 105 152 109 138 Z" fill="var(--acc)"/>' +
+        '<path d="M145 136 C 150 152 153 168 154 184 L 139 187 C 139 170 135 152 131 138 Z" fill="var(--acc)"/>' +
+        '<path d="M104 134 C 112 144 128 144 136 134" fill="none" stroke="#201C19" stroke-width="11" stroke-linecap="round"/>' +
+        '<path d="M103 133.5 C 111 143 129 143 137 133.5" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linecap="round"/>' +
+        '<path d="M84 176 C 100 187 140 187 156 176" fill="none" stroke="#E8C79A" stroke-width="2.5" opacity=".4"/>' +
+      '</g>' +
+      '<g class="gear gear-harness">' +
+        '<path d="M97 132 L120 160 L143 132" fill="none" stroke="var(--acc)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<path d="M81 173 C 99 185 141 185 159 173" fill="none" stroke="var(--acc)" stroke-width="7" stroke-linecap="round"/>' +
+        '<circle cx="120" cy="160" r="6" fill="#F2D7B4"/>' +
+      '</g>' +
+      '<g class="head">' +
+        '<path class="c1 rim ear ear-l" d="M95 58 C 90 42 84 24 80 11 C 97 24 111 39 116 55 Z"/>' +
+        '<path class="c1 rim ear ear-r" d="M145 58 C 150 42 156 24 160 11 C 143 24 129 39 124 55 Z"/>' +
+        '<path class="c1 rim" d="M120 42 C 97 42 84 57 84 82 C 84 105 99 120 120 120 C 141 120 156 105 156 82 C 156 57 143 42 120 42 Z"/>' +
+        '<ellipse class="mk" cx="103" cy="70" rx="8.6" ry="4.8" transform="rotate(-9 103 70)"/>' +
+        '<ellipse class="mk" cx="137" cy="70" rx="8.6" ry="4.8" transform="rotate(9 137 70)"/>' +
+        '<path class="mk" d="M120 90 C 109 90 103 97 103 104 C 103 114 111 121 120 121 C 129 121 137 114 137 104 C 137 97 131 90 120 90 Z"/>' +
+        '<ellipse class="dk" cx="120" cy="102" rx="7" ry="5"/>' +
+        '<ellipse cx="117.8" cy="100.4" rx="2" ry="1.1" fill="#fff" opacity=".28"/>' +
+        '<g class="ey ey-open">' +
+          '<ellipse cx="105" cy="86" rx="5.6" ry="6.4" fill="#F6EAD8"/><ellipse cx="135" cy="86" rx="5.6" ry="6.4" fill="#F6EAD8"/>' +
+          '<circle class="dk" cx="105.6" cy="86" r="3.4"/><circle class="dk" cx="135.6" cy="86" r="3.4"/>' +
+          '<circle cx="107" cy="84.2" r="1.2" fill="#fff" opacity=".9"/><circle cx="137" cy="84.2" r="1.2" fill="#fff" opacity=".9"/>' +
+        '</g>' +
+        '<g class="ey ey-happy">' +
+          '<path d="M99 88 Q105 80.5 111 88" stroke="#F6EAD8" stroke-width="3.4" fill="none" stroke-linecap="round"/>' +
+          '<path d="M129 88 Q135 80.5 141 88" stroke="#F6EAD8" stroke-width="3.4" fill="none" stroke-linecap="round"/>' +
+        '</g>' +
+        '<g class="ey ey-alert">' +
+          '<circle cx="105" cy="85" r="6.8" fill="#F6EAD8"/><circle cx="135" cy="85" r="6.8" fill="#F6EAD8"/>' +
+          '<circle class="dk" cx="105" cy="85.5" r="2.5"/><circle class="dk" cx="135" cy="85.5" r="2.5"/>' +
+        '</g>' +
+        '<g class="ey ey-sad">' +
+          '<path d="M99 84 Q105 90.5 111 84" stroke="#F6EAD8" stroke-width="3.2" fill="none" stroke-linecap="round"/>' +
+          '<path d="M129 84 Q135 90.5 141 84" stroke="#F6EAD8" stroke-width="3.2" fill="none" stroke-linecap="round"/>' +
+        '</g>' +
+        '<g class="mo mo-idle"><path d="M120 105 v3.5 M120 108.5 C 115.5 113.5 111.5 112.5 109.5 110 M120 108.5 C 124.5 113.5 128.5 112.5 130.5 110" stroke="#4A2A12" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>' +
+        '<g class="mo mo-happy"><path d="M110.5 108 Q120 119 129.5 108 Q120 123 110.5 108 Z" fill="#4A2A12"/><path d="M114 113.5 Q120 111.5 126 113.5" stroke="#E88A9A" stroke-width="2.6" fill="none" stroke-linecap="round"/></g>' +
+        '<g class="mo mo-flat"><path d="M112 111 h16" stroke="#4A2A12" stroke-width="2.6" stroke-linecap="round"/></g>' +
+        '<g class="mo mo-sad"><path d="M112 112.5 Q120 106 128 112.5" stroke="#4A2A12" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>' +
+      '</g>' +
+      '<g class="collar">' +
+        '<path d="M88 126 C 98 138 142 138 152 126" fill="none" stroke="var(--acc)" stroke-width="8" stroke-linecap="round"/>' +
+        '<circle cx="120" cy="140" r="5.4" fill="#E8C79A"/><circle cx="120" cy="140" r="1.9" fill="#8B6A40"/>' +
+      '</g>' +
+      '<g class="gear gear-lead">' +
+        '<path d="M151 131 C 183 127 203 103 211 65" fill="none" stroke="#F2D7B4" stroke-width="5" stroke-linecap="round"/>' +
+        '<circle cx="151" cy="131" r="4.6" fill="#C87D3B"/>' +
+      '</g>' +
+      '<g class="excl"><path d="M196 40 v10" stroke="#E8A15A" stroke-width="4" stroke-linecap="round"/><circle cx="196" cy="57" r="2.2" fill="#E8A15A"/></g>' +
+    '</svg>';
+  }
+
+  function mountDogs(){
+    $$('[data-dogs]').forEach(function(box){
+      box.innerHTML = dogSVG();
+      if(state.partner) box.setAttribute('data-dog', state.partner);
+      box.setAttribute('data-mood', 'neutral');
+    });
+  }
+  function eachDog(fn){
+    $$('.doge').forEach(function(d){
+      if(state.partner) d.setAttribute('data-dog', state.partner);
+      fn(d, d.getAttribute('data-dogs'));
+    });
+  }
+  function setMood(mood){
+    eachDog(function(d){ d.setAttribute('data-mood', mood); });
+  }
+  function setGearAll(){
+    eachDog(function(d){
+      d.classList.toggle('g-harness', has('harness'));
+      d.classList.toggle('g-lead', has('lead'));
+      d.classList.toggle('g-vest', has('winter'));
+    });
+  }
+
+  /* ================= bgm ================= */
+  var audio = null;
+  function bgmEl(){ if(!audio) audio = document.getElementById('bgm'); return audio; }
+  function paintBgm(){
+    var btn = $('#bgmBtn');
+    var lbl = $('#bgmLabel');
+    if(!btn) return;
+    btn.classList.toggle('off', !state.bgmOn);
+    btn.setAttribute('aria-pressed', state.bgmOn ? 'true' : 'false');
+    if(lbl) lbl.textContent = state.bgmOn ? 'BGM' : 'OFF';
+  }
+  function startBgm(){
+    var a = bgmEl();
+    if(!a || !state.bgmOn) return;
+    try {
+      var pr = a.play();
+      if(pr && pr.catch) pr.catch(function(){});
+    } catch(e){}
+  }
+  function toggleBgm(){
+    state.bgmOn = !state.bgmOn;
+    safeSet(KEYS.bgm, state.bgmOn ? '1' : '0');
+    paintBgm();
+    var a = bgmEl();
+    if(!a) return;
+    if(state.bgmOn){ startBgm(); }
+    else { try { a.pause(); } catch(e){} }
+  }
+
+  /* ================= render: shared ================= */
+  function renderRail(){
+    var done = { 1: state.quiz.done, 2: state.cart.done, 3: state.walk.done, 4: state.walk.done };
+    $$('#rail li').forEach(function(li){
+      var n = Number(li.getAttribute('data-step'));
+      li.classList.toggle('done', !!done[n]);
+      li.classList.toggle('on', n === state.stage);
+    });
+  }
+  function renderPartnerLine(){
+    var line = $('#partnerLine');
+    if(!state.partner){ line.hidden = true; return; }
+    line.hidden = false;
+    var d = P();
+    $('#pavImg').src = d.portrait;
+    $('#pavName').textContent = d.name;
+    $('#pavMeta').textContent = d.meta;
+  }
+
+  function go(stage){
+    if(stage >= 1 && !state.partner){ stage = 0; }
+    state.stage = stage;
+    safeSet(KEYS.stage, String(stage));
+    ui.quizFeedback = null;
+    ui.missionFeedback = null;
+    ui.dayResult = null;
+    renderAll();
+    try { window.scrollTo({ top:0, behavior:'smooth' }); } catch(e){ window.scrollTo(0,0); }
+  }
+
+  function renderAll(){
+    if(state.stage >= 1 && !state.partner) state.stage = 0;
+    $$('[data-screen]').forEach(function(s){
+      s.classList.toggle('active', Number(s.getAttribute('data-screen')) === state.stage);
+    });
+    renderRail();
+    renderPartnerLine();
+    renderCondBar();
+    paintBgm();
+    if(state.stage !== 3) stopLoop();
+    if(state.stage === 0) renderPick();
+    if(state.stage === 1) renderStage1();
+    if(state.stage === 2) renderStage2();
+    if(state.stage === 25) renderDone();
+    if(state.stage === 3) renderStage3();
+    if(state.stage === 4) renderStage4();
+  }
+
+  function renderDone(){
+    var d = P();
+    var lede = document.getElementById('doneLede');
+    if(lede) lede.textContent = '이제 ' + d.name + '와 실전 생활을 체험해 보세요. 산책로를 직접 걸어 다니고, 밥과 물을 챙기고, 교감하면 ' + d.name + '의 표정이 달라집니다.';
+    var box = document.getElementById('doneChecks');
+    if(box){
+      box.innerHTML = '<span class="chip chip-good">✓ 견종 이해 ' + compScore() + '점</span>' +
+        '<span class="chip chip-good">✓ 장비 안전 ' + safetyScore() + '점</span>' +
+        '<span class="chip chip-tan">필수 ' + mustCount() + '/' + mustTotal() + '종 · ' + fmt(cartTotal()) + '원</span>';
+    }
+  }
+
+  /* ================= stage 0 : pick ================= */
+  function renderPick(){
+    $$('.pickcard').forEach(function(c){
+      c.classList.toggle('sel', c.getAttribute('data-dog') === ui.pick);
+    });
+    var btn = $('#pickGo');
+    btn.disabled = !ui.pick;
+    btn.textContent = state.partner ? '이 아이로 계속하기 →' : '이 아이와 시작하기 →';
+  }
+
+  /* ================= stage 1 ================= */
+  function renderTraits(){
+    var ul = $('#traits');
+    ul.innerHTML = TRAITS.map(function(t){
+      return '<li><span class="ic">' + (ICONS[t.ic] || '') + '</span>' +
+             '<span><b>' + t.t + '</b><span>' + t.d + '</span></span></li>';
+    }).join('');
+  }
+
+  function quizCorrectCount(){
+    var n = 0;
+    state.quiz.answers.forEach(function(c, i){ if(c === QUIZ[i].a) n++; });
+    return n;
+  }
+  function compScore(){ return Math.round(quizCorrectCount() / QUIZ.length * 100); }
+
+  function renderStage1(){
+    var d = P();
+    $('#tag1').textContent = d.tag;
+    $('#bubble1').textContent = state.quiz.done
+      ? ('4문항 중 ' + quizCorrectCount() + '개 정답 · 이해도 ' + compScore() + '점.')
+      : (state.quiz.answers.length === 0 ? d.lines.s1 : $('#bubble1').textContent);
+
+    var correct = quizCorrectCount();
+    if(state.quiz.done){ setMood(correct >= 3 ? 'happy' : (correct <= 1 ? 'sad' : 'neutral')); }
+    else if(ui.quizFeedback !== null){ setMood(correct > 0 ? 'happy' : 'neutral'); }
+    else { setMood('neutral'); }
+
+    renderQuiz();
+
+    var btn = $('#btn1next');
+    btn.disabled = !state.quiz.done;
+    $('#hint1').textContent = state.quiz.done
+      ? ('이해도 ' + compScore() + '점으로 통과했습니다.')
+      : (QUIZ.length - state.quiz.answers.length) + '문항 남았습니다.';
+  }
+
+  function optHTML(i, oi, item, pick, disabled){
+    var cls = 'opt';
+    if(disabled){
+      if(oi === item.a) cls += ' right';
+      else if(oi === pick) cls += ' wrong';
+    }
+    return '<button type="button" class="' + cls + '" data-act="quiz-answer" data-i="' + i + '" data-o="' + oi + '"' +
+           (disabled ? ' disabled' : '') + '>' +
+           '<span class="k">' + (item.opts.length === 2 ? (oi === 0 ? 'O' : 'X') : String.fromCharCode(65 + oi)) + '</span>' +
+           '<span>' + item.opts[oi] + '</span></button>';
+  }
+
+  function renderQuiz(){
+    var card = $('#quizCard');
+    var q = state.quiz;
+
+    if(ui.quizFeedback !== null && q.answers[ui.quizFeedback] !== undefined){
+      var fi = ui.quizFeedback, fitem = QUIZ[fi], fpick = q.answers[fi], ok = fpick === fitem.a;
+      card.innerHTML =
+        '<div class="qmeta"><span>문항 ' + (fi + 1) + ' / ' + QUIZ.length + '</span>' +
+          '<span class="chip ' + (ok ? 'chip-good' : 'chip-bad') + '">' + (ok ? '정답' : '오답') + '</span></div>' +
+        '<p class="qtext">' + fitem.q + '</p>' +
+        '<div class="opts">' + fitem.opts.map(function(o, oi){ return optHTML(fi, oi, fitem, fpick, true); }).join('') + '</div>' +
+        '<div class="explain ' + (ok ? 'good' : 'bad') + '">' +
+          '<h4>' + (ok ? '왜 맞을까요' : '무엇이 틀렸을까요') + '</h4><p>' + fitem.why + '</p></div>' +
+        '<button type="button" class="btn btn-primary wide" style="margin-top:13px" data-act="quiz-next">' +
+          (fi + 1 < QUIZ.length ? '다음 문항 →' : '1단계 정리 보기') + '</button>';
+      return;
+    }
+
+    if(q.done){
+      var rows = QUIZ.map(function(item, i){
+        var ok = q.answers[i] === item.a;
+        return '<li><span class="n">' + (i + 1) + '</span><span class="t">' + item.label + '</span>' +
+               '<span class="chip ' + (ok ? 'chip-good' : 'chip-bad') + '">' + (ok ? '정답' : '오답') + '</span></li>';
+      }).join('');
+      card.innerHTML =
+        '<div class="qmeta"><span>1단계 완료</span><span class="chip chip-tan">이해도 ' + compScore() + ' / 100</span></div>' +
+        '<p class="qtext" style="margin-bottom:6px">' + P().name + '를 이해했습니다</p>' +
+        '<ul class="qlist">' + rows + '</ul>' +
+        '<p class="hint" style="margin-top:11px">틀린 문항은 리포트에 다시 정리됩니다.</p>';
+      return;
+    }
+
+    var i = q.answers.length;
+    var item = QUIZ[i];
+    card.innerHTML =
+      '<div class="qmeta"><span>문항 ' + (i + 1) + ' / ' + QUIZ.length + '</span>' +
+        '<span class="chip chip-tan">' + item.tag + '</span></div>' +
+      '<p class="qtext">' + item.q + '</p>' +
+      '<div class="opts">' + item.opts.map(function(o, oi){ return optHTML(i, oi, item, -1, false); }).join('') + '</div>';
+  }
+
+  /* ================= stage 2 ================= */
+  function mustCount(){ var n = 0; ITEMS.forEach(function(it){ if(it.kind === 'must' && has(it.id)) n++; }); return n; }
+  function mustTotal(){ var n = 0; ITEMS.forEach(function(it){ if(it.kind === 'must') n++; }); return n; }
+
+  function safetyScore(){
+    var s = 100;
+    ITEMS.forEach(function(it){
+      if(it.kind === 'must' && !has(it.id)) s -= 9;
+      if(it.kind === 'trap' && has(it.id)) s -= 12;
+      if(it.kind === 'rec' && !has(it.id)) s -= 3;
+    });
+    return clamp(s, 0, 100);
+  }
+
+  function itemHTML(it){
+    var picked = has(it.id);
+    var cls = 'item';
+    var flag = '';
+    var why = '';
+    if(state.cart.done){
+      cls += ' locked';
+      if(it.kind === 'must' && !picked){ cls += ' miss'; flag = '<span class="flag">필수 누락</span>'; why = '<span class="why">' + it.fix + '</span>'; }
+      if(it.kind === 'trap' && picked){ cls += ' bad'; flag = '<span class="flag">부적합</span>'; why = '<span class="why">' + it.fix + '</span>'; }
+      if(it.kind === 'must' && picked){ cls += ' sel'; flag = '<span class="flag ok">필수</span>'; }
+      if(it.kind === 'rec' && picked){ cls += ' sel'; flag = '<span class="flag ok">추천</span>'; }
+      if(it.kind === 'rec' && !picked){ why = '<span class="why" style="color:var(--ink2);border-color:var(--line)">' + it.fix + '</span>'; }
+    } else if(picked){
+      cls += ' sel';
+    }
+    return '<button type="button" class="' + cls + '" data-act="item" data-id="' + it.id + '">' +
+      flag +
+      '<span class="tick">✓</span>' +
+      '<span class="nm">' + it.name + '</span>' +
+      '<span class="ds">' + it.desc + '</span>' +
+      '<span class="pr">' + fmt(it.price) + '원</span>' +
+      why +
+      '</button>';
+  }
+
+  function renderStage2(){
+    var total = cartTotal();
+    var left = BUDGET - total;
+    $('#budTotal').textContent = fmt(total) + ' / ' + fmt(BUDGET) + '원';
+    $('#budBar').style.width = Math.min(100, total / BUDGET * 100) + '%';
+    $('#budLeft').textContent = fmt(left) + '원';
+    $('#budMust').textContent = '필수 ' + mustTotal() + '종 중 ' + mustCount() + '종 담음';
+
+    $('#shopGrid').innerHTML = ITEMS.map(itemHTML).join('');
+
+    if(!state.cart.done){
+      setMood(mustCount() >= mustTotal() ? 'happy' : 'neutral');
+    } else {
+      setMood(safetyScore() >= 75 ? 'happy' : (safetyScore() >= 50 ? 'neutral' : 'sad'));
+    }
+    setGearAll();
+
+    var cbox = $('#cartVerdict');
+    if(state.cart.done){
+      var issues = [];
+      ITEMS.forEach(function(it){
+        if(it.kind === 'must' && !has(it.id)) issues.push({bad:true, t:it.name + ' 누락 — ' + it.fix});
+        if(it.kind === 'trap' && has(it.id)) issues.push({bad:true, t:it.name + '은(는) 부적합 — ' + it.fix});
+      });
+      if(!issues.length) issues.push({bad:false, t:'필수 ' + mustTotal() + '종과 추천 케어 아이템을 모두 갖췄습니다.'});
+      cbox.innerHTML =
+        '<div class="verdict">' +
+          '<div class="vhead">' +
+            '<span class="vscore">' + safetyScore() + '<small>/100</small></span>' +
+            '<span class="chip chip-tan">장비 안전 점수</span>' +
+            '<span class="chip">필수 ' + mustCount() + '/' + mustTotal() + ' · ' + fmt(total) + '원</span>' +
+          '</div>' +
+          '<ul class="vlist">' + issues.map(function(x){
+            return '<li class="' + (x.bad ? '' : 'ok') + '">' + x.t + '</li>';
+          }).join('') + '</ul>' +
+        '</div>';
+    } else {
+      cbox.innerHTML = '';
+    }
+
+    var act = $('#actions2');
+    if(state.cart.done){
+      act.innerHTML = '<button type="button" class="btn btn-primary" data-act="go" data-stage="25">입양 가이드 완료 · 실전 체험으로 →</button>' +
+        '<span class="hint">점수는 리포트에 반영됩니다.</span>';
+    } else {
+      act.innerHTML = '<button type="button" class="btn btn-primary" data-act="cart-finish"' +
+        (state.cart.ids.length ? '' : ' disabled') + '>준비 완료 · 안전 점검</button>' +
+        '<span class="hint">담은 뒤 점검을 눌러야 판정이 나옵니다.</span>';
+    }
+  }
+
+  function flashCart(msg){
+    var box = $('#budget');
+    var el = $('#cartMsg');
+    el.textContent = msg;
+    box.classList.remove('shake');
+    void box.offsetWidth;
+    box.classList.add('shake');
+    if(window.__cartTimer) clearTimeout(window.__cartTimer);
+    window.__cartTimer = setTimeout(function(){ el.textContent = ''; box.classList.remove('shake'); }, 2800);
+  }
+
+  /* ================= PART 2 · sprite dog ================= */
+  /* Walk cycle baked as one seamless sprite strip per dog: 8 walk frames
+     + 2 standing frames.  Nothing is rotated at runtime, so no joint can
+     come apart.  The strip covers SPR.W x SPR.H world units of the scene,
+     paws on y = 0, world x = 0 between the front legs. */
+  var SPR = {
+    W: 192, H: 160, X0: -104, Y0: 152,
+    fw: 461, fh: 384, walk: 8, idle: 2,
+    collar: { x: 26, y: 96 },
+    stride: 74
+  };
+  var SPRITE = { ready: false, tori: null, melody: null, loaded: 0 };
+  function loadSprites(){
+    ['tori', 'melody'].forEach(function(coat){
+      var im = new Image();
+      im.onload = im.onerror = function(){ SPRITE.loaded++; if(SPRITE.loaded >= 2) SPRITE.ready = true; };
+      im.src = 'dog-' + coat + '-walk.png';
+      SPRITE[coat] = im;
+    });
+  }
+
+  /* ================= PART 2 · map ================= */
+  var WORLD = { w: 1500, h: 1050 };
+  var MAP_POINTS = [
+    { i:0, x:300, y:230, ic:'🐕', label:'골목 코너' },
+    { i:1, x:1180, y:250, ic:'🛗', label:'엘리베이터' },
+    { i:2, x:1010, y:600, ic:'🤚', label:'벤치 앞' },
+    { i:3, x:430, y:830, ic:'🌱', label:'잔디밭' },
+    { i:4, x:1400, y:445, ic:'❄️', label:'겨울 산책로 끝' },
+    { i:5, x:900, y:440, ic:'🍗', label:'보도블록' }
+  ];
+  var MAP = { built: false, world: null, cam:{x:0,y:0}, viewW:620, viewH:448, PX:1, dpr:1 };
+  var dog = { x:760, y:470, dir:1, sp:0, phase:0, dist:0, lastPrint:0, prints:[], hearts:[], rest:0 };
+  var input = { joy:{active:false, x:0, y:0}, target:null };
+
+  function rnd(seed){ var s = seed; return function(){ s = (s * 9301 + 49297) % 233280; return s / 233280; }; }
+
+  function buildWorld(){
+    var c = document.createElement('canvas');
+    c.width = WORLD.w; c.height = WORLD.h;
+    var g = c.getContext('2d');
+    var R = rnd(7);
+    g.fillStyle = '#7EA266'; g.fillRect(0, 0, WORLD.w, WORLD.h);
+    for(var i = 0; i < 900; i++){
+      var x = R() * WORLD.w, y = R() * WORLD.h, r = 6 + R() * 24;
+      g.fillStyle = R() > 0.5 ? 'rgba(105,140,84,.20)' : 'rgba(150,178,110,.20)';
+      g.beginPath(); g.ellipse(x, y, r, r * 0.55, 0, 0, 6.3); g.fill();
+    }
+    // lawn
+    g.fillStyle = '#8FB86F';
+    g.beginPath(); g.moveTo(250, 700); g.quadraticCurveTo(600, 660, 660, 900);
+    g.quadraticCurveTo(500, 1030, 250, 1000); g.quadraticCurveTo(190, 820, 250, 700); g.fill();
+    g.strokeStyle = 'rgba(80,102,64,.55)'; g.lineWidth = 5; g.stroke();
+    // alley (top-left)
+    g.fillStyle = '#8C8880';
+    g.beginPath(); g.moveTo(60, 90); g.lineTo(430, 90); g.lineTo(430, 350); g.lineTo(60, 350); g.closePath(); g.fill();
+    for(var a = 0; a < 60; a++){
+      g.strokeStyle = 'rgba(70,66,60,.18)'; g.lineWidth = 1;
+      g.beginPath(); g.moveTo(60 + a * 7, 90); g.lineTo(60 + a * 7 + 26, 350); g.stroke();
+    }
+    // main boulevard
+    function pav(x0, y0, x1, y1){
+      g.fillStyle = '#CFC5B2'; g.fillRect(x0, y0, x1 - x0, y1 - y0);
+      g.save(); g.beginPath(); g.rect(x0, y0, x1 - x0, y1 - y0); g.clip();
+      for(var yy = y0; yy < y1; yy += 34){
+        var off = ((yy / 34) % 2) ? 32 : 0;
+        for(var xx = x0 - 64; xx < x1; xx += 64){
+          var t = R();
+          g.fillStyle = t > .66 ? '#D6CCB8' : (t > .33 ? '#C8BEA9' : '#DCD3C0');
+          g.fillRect(xx + off + 2, yy + 2, 60, 30);
+        }
+      }
+      g.restore();
+    }
+    pav(0, 355, WORLD.w, 505);
+    pav(645, 0, 775, WORLD.h);
+    pav(980, 170, 1440, 360);
+    // apartment block (top right)
+    g.fillStyle = '#E7E0D2'; g.fillRect(990, 40, 470, 140);
+    g.fillStyle = '#D8D0C0'; g.fillRect(990, 168, 470, 14);
+    for(var w2 = 0; w2 < 5; w2++){
+      g.fillStyle = '#9FB2BE'; g.fillRect(1020 + w2 * 88, 62, 56, 58);
+      g.strokeStyle = '#B7AFA0'; g.lineWidth = 3; g.strokeRect(1020 + w2 * 88, 62, 56, 58);
+    }
+    // elevator entrance
+    g.fillStyle = '#3B3833'; g.fillRect(1150, 176, 86, 96);
+    g.fillStyle = '#8E9AA2'; g.fillRect(1158, 182, 70, 90);
+    g.fillStyle = '#C9D3D8'; g.fillRect(1108, 196, 10, 14);
+    g.fillStyle = '#F0E7D2'; g.font = 'bold 13px sans-serif'; g.textAlign = 'center';
+    g.fillText('EV', 1193, 192);
+    // benches
+    function bench(bx, by){
+      g.fillStyle = '#8A5A33'; g.fillRect(bx, by, 96, 12);
+      g.fillStyle = '#6F4526'; g.fillRect(bx + 4, by + 16, 88, 9);
+      g.fillStyle = '#4E4A44'; g.fillRect(bx + 8, by + 26, 7, 16); g.fillRect(bx + 81, by + 26, 7, 16);
+    }
+    bench(1000, 660); bench(690, 610);
+    // water bowl
+    g.fillStyle = '#B9B3A8'; g.beginPath(); g.ellipse(1080, 690, 22, 10, 0, 0, 6.3); g.fill();
+    g.fillStyle = '#7FB3C4'; g.beginPath(); g.ellipse(1080, 689, 15, 6, 0, 0, 6.3); g.fill();
+    // trees (metasequoia)
+    function tree(tx, ty, hh){
+      g.fillStyle = 'rgba(40,50,32,.18)';
+      g.beginPath(); g.ellipse(tx + 10, ty + 6, 26, 9, 0, 0, 6.3); g.fill();
+      g.fillStyle = '#6B4A2E'; g.fillRect(tx - 5, ty - 18, 10, 26);
+      g.fillStyle = '#3E6B3A';
+      g.beginPath(); g.moveTo(tx, ty - hh); g.lineTo(tx + 26, ty - 10); g.lineTo(tx - 26, ty - 10); g.closePath(); g.fill();
+      g.fillStyle = '#4E7F45';
+      g.beginPath(); g.moveTo(tx, ty - hh * .74); g.lineTo(tx + 20, ty - 12); g.lineTo(tx - 20, ty - 12); g.closePath(); g.fill();
+    }
+    for(var t2 = 60; t2 < WORLD.w; t2 += 168){ tree(t2, 344, 96); }
+    for(var t3 = 130; t3 < WORLD.w; t3 += 196){ tree(t3, 520, 84); }
+    for(var t4 = 300; t4 < 660; t4 += 150){ tree(t4, 990, 76); }
+    tree(1380, 1000, 90);
+    // lamps
+    g.fillStyle = '#57534C';
+    [200, 560, 920, 1280].forEach(function(lx){
+      g.fillRect(lx, 470, 6, 44);
+      g.fillStyle = '#E8D79A'; g.beginPath(); g.arc(lx + 3, 466, 8, 0, 6.3); g.fill();
+      g.fillStyle = '#57534C';
+    });
+    MAP.world = c; MAP.built = true;
+  }
+
+  function resizeCanvas(){
+    var cv = document.getElementById('walkCanvas');
+    if(!cv) return;
+    var box = document.getElementById('mapWrap');
+    var cssW = Math.max(260, Math.floor(box.clientWidth));
+    var cssH = Math.round(cssW * 520 / 720);
+    var dpr = Math.min(2.5, window.devicePixelRatio || 1);
+    cv.width = Math.round(cssW * dpr); cv.height = Math.round(cssH * dpr);
+    cv.style.width = cssW + 'px'; cv.style.height = cssH + 'px';
+    MAP.dpr = dpr; MAP.viewW = 620; MAP.PX = cssW / MAP.viewW;
+    MAP.viewH = cssH / MAP.PX;
+    MAP.cssW = cssW; MAP.cssH = cssH;
+    drawMap(true);
+  }
+
+  function drawDogFallback(g){
+    g.save(); g.translate(55, 0);
+    var dark = state.partner === 'melody' ? '#4A2917' : '#1C1714';
+    var tan = state.partner === 'melody' ? '#BF7B40' : '#B06B33';
+    var ph = dog.phase, amp = dog.sp > 0.02 ? 10 : 0;
+    g.fillStyle = dark;
+    g.beginPath(); g.ellipse(-46, -62, 62, 26, 0, 0, 6.3); g.fill();
+    g.beginPath(); g.ellipse(-96, -60, 20, 24, 0, 0, 6.3); g.fill();
+    g.beginPath(); g.ellipse(4, -84, 17, 15, 0, 0, 6.3); g.fill();
+    g.beginPath(); g.moveTo(8, -96); g.lineTo(4, -128); g.lineTo(16, -98); g.closePath(); g.fill();
+    g.beginPath(); g.moveTo(-4, -92); g.lineTo(-14, -124); g.lineTo(8, -96); g.closePath(); g.fill();
+    g.beginPath(); g.ellipse(24, -88, 20, 9, -0.15, 0, 6.3); g.fill();
+    g.strokeStyle = tan; g.lineWidth = 7; g.lineCap = 'round';
+    for(var i = 0; i < 4; i++){
+      var bx = i < 2 ? -4 : -84, sgn = (i % 2) ? 1 : -1;
+      var sw = Math.sin((ph + (i < 2 ? (i ? 0.5 : 0) : (i === 2 ? 0.5 : 0))) * Math.PI * 2) * amp;
+      g.beginPath(); g.moveTo(bx, -56); g.lineTo(bx + sw, 0); g.stroke();
+    }
+    g.restore();
+  }
+  function drawDog(g){
+    var coat = state.partner || 'tori';
+    var sheet = SPRITE[coat];
+    if(!SPRITE.ready || !sheet || !sheet.complete){ drawDogFallback(g); return; }
+    var f;
+    if(dog.sp > 0.02){
+      var ph = dog.phase - Math.floor(dog.phase);
+      f = Math.floor(ph * SPR.walk) % SPR.walk;
+    } else {
+      f = SPR.walk + (Math.floor(Date.now() / 950) % SPR.idle);
+    }
+    g.drawImage(sheet, f * SPR.fw, 0, SPR.fw, SPR.fh, SPR.X0, -SPR.Y0, SPR.W, SPR.H);
+  }
+
+  function drawMap(force){
+    var cv = document.getElementById('walkCanvas');
+    if(!cv || !MAP.built || !MAP.cssW) return;
+    var g = cv.getContext('2d');
+    var W = cv.width, H = cv.height;
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.clearRect(0, 0, W, H);
+    var k = MAP.dpr;
+    g.save();
+    g.scale(k, k);
+    var cw = MAP.cssW, ch = MAP.cssH, PX = MAP.PX;
+    var cx = clamp(MAP.cam.x, 0, Math.max(0, WORLD.w - MAP.viewW));
+    var cy = clamp(MAP.cam.y, 0, Math.max(0, WORLD.h - MAP.viewH));
+    MAP.cam.x = cx; MAP.cam.y = cy;
+    g.imageSmoothingQuality = 'high';
+    g.drawImage(MAP.world, cx, cy, MAP.viewW, MAP.viewH, 0, 0, cw, ch);
+    // ground prints
+    for(var i = 0; i < dog.prints.length; i++){
+      var p = dog.prints[i];
+      g.globalAlpha = p.life * 0.5;
+      g.fillStyle = '#5E7A4B';
+      g.beginPath();
+      g.ellipse((p.x - cx) * PX, (p.y - cy) * PX, 1.7, 2.5, 0, 0, 6.3);
+      g.fill();
+    }
+    g.globalAlpha = 1;
+    // mission points
+    for(var m = 0; m < MAP_POINTS.length; m++){
+      var pt = MAP_POINTS[m];
+      var sx = (pt.x - cx) * PX, sy = (pt.y - cy) * PX;
+      if(sx < -40 || sy < -40 || sx > cw + 40 || sy > ch + 40) continue;
+      var done = state.walk.choices[m] !== undefined && state.walk.choices[m] !== null;
+      var near = Math.hypot(dog.x - pt.x, dog.y - pt.y) < 90;
+      var pulse = 1 + Math.sin(Date.now() / 380 + m) * 0.08;
+      g.globalAlpha = done ? 0.5 : 0.95;
+      g.beginPath(); g.arc(sx, sy, 15 * pulse, 0, 6.3);
+      g.fillStyle = done ? '#3C7050' : (near ? '#FFD79A' : 'rgba(255,255,255,.86)');
+      g.fill();
+      g.lineWidth = 2; g.strokeStyle = done ? '#2A5540' : '#8A5A33'; g.stroke();
+      g.globalAlpha = 1;
+      g.font = '14px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText(done ? '✓' : pt.ic, sx, sy + 1);
+    }
+    // hearts
+    for(var hh = 0; hh < dog.hearts.length; hh++){
+      var hd = dog.hearts[hh];
+      g.globalAlpha = Math.max(0, hd.life);
+      g.font = Math.round(16 * Math.max(0.7, PX * 1.4)) + 'px sans-serif';
+      g.textAlign = 'center';
+      g.fillText(hd.ch, (hd.x - cx) * PX, (hd.y - cy) * PX);
+    }
+    g.globalAlpha = 1;
+    // dog
+    var dx = (dog.x - cx) * PX, dy = (dog.y - cy) * PX;
+    g.save();
+    g.beginPath(); g.ellipse(dx - dog.dir * 42 * PX, dy, 84 * PX, 13 * PX, 0, 0, 6.3);
+    g.fillStyle = 'rgba(30,40,24,.26)'; g.fill();
+    g.restore();
+    g.save();
+    g.translate(dx, dy);
+    g.scale(dog.dir * PX, PX);
+    drawDog(g);
+    g.restore();
+    // leash
+    var handX = dog.x + dog.dir * 96, handY = dog.y - 148 + Math.sin(Date.now() / 600) * 2;
+    var clX = dog.x + dog.dir * SPR.collar.x, clY = dog.y - SPR.collar.y;
+    g.save();
+    g.lineCap = 'round';
+    g.strokeStyle = state.partner === 'melody' ? '#4A3A2C' : '#B22B21';
+    g.lineWidth = Math.max(1.6, 2.4 * PX);
+    g.beginPath();
+    g.moveTo((clX - cx) * PX, (clY - cy) * PX);
+    g.quadraticCurveTo(((clX + handX) / 2 - cx) * PX, ((clY + handY) / 2 + 12 - cy) * PX,
+                       (handX - cx) * PX, (handY - cy) * PX);
+    g.stroke();
+    g.restore();
+    g.restore();
+  }
+
+  /* ================= stage 3 render ================= */
+  function missionRaw(){
+    var raw = 0;
+    MISSIONS.forEach(function(m, i){
+      var c = state.walk.choices[i];
+      if(c === undefined || c === null) return;
+      var o = m.opts[c];
+      if(o) raw += o.pts;
+    });
+    return raw;
+  }
+  function mannerScore(){ return clamp(Math.round(missionRaw() / 100 * 100), 0, 100); }
+  function missionsDone(){
+    var n = 0;
+    MISSIONS.forEach(function(m, i){
+      if(state.walk.choices[i] !== undefined && state.walk.choices[i] !== null) n++;
+    });
+    return n;
+  }
+  function setBar(el, v){ if(el) el.style.width = clamp(v, 0, 100) + '%'; }
+  function condBadge(){
+    var c = state.cond;
+    if(c.energy >= 70) return { t:'사고 직전 ⚡', mood:'alert', cls:'cb-alert' };
+    if(c.happy >= 75) return { t:'신남 😄', mood:'happy', cls:'cb-happy' };
+    if(c.happy >= 50) return { t:'보통 😐', mood:'neutral', cls:'cb-ok' };
+    return { t:'시무룩 😔', mood:'sad', cls:'cb-sad' };
+  }
+  function gaugeCell(cls, label, val, suffix){
+    return '<div class="gcell"><div class="gl"><span>' + label + '</span><b>' + Math.round(val) +
+      (suffix || '') + '</b></div><div class="gb ' + cls + '"><i style="width:' + clamp(val, 0, 100) + '%"></i></div></div>';
+  }
+  function renderGauges(){
+    var box = document.getElementById('gaugeRow');
+    if(!box) return;
+    box.innerHTML = gaugeCell('h', '행복도', state.cond.happy) +
+      gaugeCell('e', '쌓인 에너지', state.cond.energy) +
+      gaugeCell('f', '포만감', state.care.food) +
+      gaugeCell('w', '수분', state.care.water) +
+      gaugeCell('b', '유대감', state.care.bond);
+    var tv = document.getElementById('tabWalkSub');
+    if(tv) tv.textContent = missionsDone() + '/6 상황';
+    var tl = document.getElementById('tabLifeSub');
+    if(tl) tl.textContent = 'DAY ' + Math.min(state.cond.day + 1, DAYS) + '/' + DAYS;
+    var tc = document.getElementById('tabCareSub');
+    if(tc) tc.textContent = state.care.food < 40 ? '밥 필요' : (state.care.water < 40 ? '물 필요' : '돌봄');
+  }
+
+  function renderBond(){
+    var row = document.getElementById('bondRow');
+    if(!row) return;
+    row.innerHTML = BOND.map(function(b, i){
+      return '<button type="button" class="bondbtn" data-act="bond" data-b="' + i + '"' +
+        (bondReady(i) ? '' : ' disabled') + '>' +
+        '<span class="ic">' + b.ic + '</span><span><b>' + b.name + '</b><span>' + b.sub + '</span></span></button>';
+    }).join('');
+    var bv = document.getElementById('bondV');
+    if(bv) bv.textContent = Math.round(state.care.bond);
+    var bm = document.getElementById('bondMood');
+    if(bm) bm.textContent = moodWord();
+    var foodV = document.getElementById('foodV'), waterV = document.getElementById('waterV');
+    if(foodV) foodV.textContent = Math.round(state.care.food);
+    if(waterV) waterV.textContent = Math.round(state.care.water);
+    var ff = document.getElementById('foodFill'), wf = document.getElementById('waterFill');
+    if(ff) ff.style.height = clamp(state.care.food, 0, 100) * 0.28 + '%';
+    if(wf) wf.style.height = clamp(state.care.water, 0, 100) * 0.28 + '%';
+    var fw = document.getElementById('foodWho'), ww = document.getElementById('waterWho');
+    if(fw) fw.textContent = state.care.food >= 70 ? '그릇이 가득합니다' : (state.care.food >= 30 ? '조금 남았습니다' : '그릇이 비어 있습니다');
+    if(ww) ww.textContent = state.care.water >= 70 ? '물이 시원합니다' : (state.care.water >= 30 ? '물이 줄었습니다' : '물이 부족합니다');
+    var ms = document.getElementById('mealState');
+    if(ms){
+      var left = mealLeft();
+      if(left > 0){ ms.textContent = '식후 ' + Math.ceil(left / 60) + '분 · 격한 운동 금지'; ms.className = 'mealbadge'; }
+      else { ms.textContent = '운동 가능'; ms.className = 'mealbadge ok'; }
+    }
+  }
+  function moodWord(){
+    var c = state.care;
+    if(c.bond >= 80) return '완전히 붙었어요 💛';
+    if(c.bond >= 60) return '곁을 지켜요 🐾';
+    if(c.bond >= 40) return '조심스레 살펴요';
+    return '아직 거리두기 😐';
+  }
+  function mealLeft(){
+    if(!state.care.mealAt) return 0;
+    var el = (Date.now() - state.care.mealAt) / 1000;
+    return Math.max(0, 60 - el);
+  }
+  function bondReady(i){
+    var t = state.care.bondAt && state.care.bondAt[i] ? state.care.bondAt[i] : 0;
+    return (Date.now() - t) > 9000;
+  }
+
+  function renderPointList(){
+    var box = document.getElementById('pointList');
+    if(!box) return;
+    box.innerHTML = MAP_POINTS.map(function(p, i){
+      var done = state.walk.choices[i] !== undefined && state.walk.choices[i] !== null;
+      return '<span class="pt' + (done ? ' done' : '') + '">' + (done ? '✓' : p.ic) + ' ' + p.label + '</span>';
+    }).join('') + (missionsDone() === MISSIONS.length
+      ? '<button type="button" class="pt done" style="border:0;font-weight:700;cursor:pointer" data-act="to-report">6/6 완료 · 종합 리포트 보기 →</button>'
+      : '');
+  }
+
+  function renderStage3(){
+    try { renderStage3inner(); } catch(err){ if(window.console) console.warn(err); }
+  }
+  function renderStage3inner(){
+    renderGauges();
+    renderBond();
+    renderPointList();
+    var el = document.getElementById('expLede');
+    if(el){
+      el.textContent = P().name + '와 사흘을 보냅니다. 산책로를 직접 걸어 다니고, 밥·물·교감을 챙기세요.';
+    }
+    var md = document.getElementById('mapDone');
+    if(md) md.textContent = missionsDone() + '/6';
+    var dst = document.getElementById('mapDist');
+    if(dst) dst.textContent = Math.round(dog.dist) + 'm';
+    var mm = document.getElementById('mapMood');
+    if(mm) mm.textContent = moodWord();
+    if(!MAP.built) buildWorld();
+    resizeCanvas();
+    renderRoutine();
+    renderActionsLife();
+    startLoop();
+  }
+
+  function renderActionsLife(){
+    var act = document.getElementById('actionsLife');
+    if(!act) return;
+    var c = state.cond;
+    act.innerHTML = '<button type="button" class="btn btn-primary" data-act="to-report">종합 리포트 보기 →</button>' +
+      '<span class="spacer"></span><span class="hint">행복 ' + Math.round(c.happy) + ' · 에너지 ' + Math.round(c.energy) +
+      ' · 유대감 ' + Math.round(state.care.bond) + ' · 사고 ' + c.accidents + '회</span>';
+  }
+
+  /* ================= walking loop ================= */
+  var LOOP = { raf:0, last:0, on:false };
+  function startLoop(){
+    if(LOOP.on) return;
+    LOOP.on = true; LOOP.last = 0;
+    LOOP.raf = requestAnimationFrame(stepLoop);
+  }
+  function stopLoop(){
+    LOOP.on = false;
+    if(LOOP.raf) cancelAnimationFrame(LOOP.raf);
+    LOOP.raf = 0;
+  }
+  function stepLoop(ts){
+    if(!LOOP.on) return;
+    var dt = LOOP.last ? Math.min(0.05, (ts - LOOP.last) / 1000) : 0.0001;
+    LOOP.last = ts;
+    try { updateWalk(dt); drawMap(); } catch(err){ if(window.console) console.warn(err); }
+    LOOP.raf = requestAnimationFrame(stepLoop);
+  }
+  function updateWalk(dt){
+    var vx = 0, vy = 0;
+    if(ui.missionOpen !== null && ui.missionOpen !== undefined){ input.joy.active = false; }
+    if(input.joy.active && (input.joy.x || input.joy.y)){
+      vx = input.joy.x; vy = input.joy.y;
+    } else if(input.target){
+      var tx = input.target.x - dog.x, ty = input.target.y - dog.y;
+      var d = Math.hypot(tx, ty);
+      if(d < 8){ input.target = null; }
+      else { vx = tx / d; vy = ty / d; }
+    }
+    var mag = Math.min(1, Math.hypot(vx, vy));
+    var maxSp = mag > 0.72 ? 168 : 104;
+    var sp = mag * maxSp;
+    if(mag > 0.02){
+      var nx = vx / Math.hypot(vx, vy), ny = vy / Math.hypot(vx, vy);
+      var nx2 = dog.x + nx * sp * dt, ny2 = dog.y + ny * sp * dt;
+      nx2 = clamp(nx2, 40, WORLD.w - 40); ny2 = clamp(ny2, 70, WORLD.h - 30);
+      dog.x = nx2; dog.y = ny2;
+      dog.dist += sp * dt * 0.11;
+      if(Math.abs(nx) > 0.12) dog.dir = nx > 0 ? 1 : -1;
+      dog.phase += (sp * dt) / SPR.stride;
+      if(dog.phase > 1) dog.phase -= Math.floor(dog.phase);
+      state.cond.energy = clamp(state.cond.energy - sp * dt * 0.028, 0, 100);
+      state.cond.happy = clamp(state.cond.happy + sp * dt * 0.010, 0, 100);
+      state.care.bond = clamp(state.care.bond + sp * dt * 0.007, 0, 100);
+      state.care.water = clamp(state.care.water - sp * dt * 0.010, 0, 100);
+      if(!dog.lastPrint || dog.dist - dog.lastPrint > 2.4){
+        dog.lastPrint = dog.dist;
+        dog.prints.push({ x: dog.x - dog.dir * 10, y: dog.y, life: 1 });
+        if(dog.prints.length > 42) dog.prints.shift();
+      }
+      if(mealLeft() <= 0) ui.mealWarned = false;
+      if(mealLeft() > 0 && mag > 0.7 && !ui.mealWarned){
+        ui.mealWarned = true;
+        toast('식후 60분은 격한 운동 금지 — 위염전 위험! 천천히 걷거나 잠깐 쉬세요.');
+        state.cond.happy = clamp(state.cond.happy - 2, 0, 100);
+      }
+      checkPoints();
+    } else {
+      if(state.cond.energy < 100) state.cond.energy = clamp(state.cond.energy + dt * 0.4, 0, 100);
+    }
+    dog.sp = mag;
+    for(var i = dog.prints.length - 1; i >= 0; i--){
+      dog.prints[i].life -= dt * 0.18;
+      if(dog.prints[i].life <= 0) dog.prints.splice(i, 1);
+    }
+    for(var h2 = dog.hearts.length - 1; h2 >= 0; h2--){
+      dog.hearts[h2].life -= dt * 0.8;
+      dog.hearts[h2].y -= dt * 34;
+      if(dog.hearts[h2].life <= 0) dog.hearts.splice(h2, 1);
+    }
+    var camX = dog.x - MAP.viewW / 2, camY = dog.y - MAP.viewH / 2;
+    MAP.cam.x += (camX - MAP.cam.x) * Math.min(1, dt * 6);
+    MAP.cam.y += (camY - MAP.cam.y) * Math.min(1, dt * 6);
+    tickCare(dt);
+  }
+
+  function checkPoints(){
+    if(ui.missionOpen !== null && ui.missionOpen !== undefined) return;
+    for(var i = 0; i < MAP_POINTS.length; i++){
+      var p = MAP_POINTS[i];
+      if(state.walk.choices[i] !== undefined && state.walk.choices[i] !== null) continue;
+      if(Math.hypot(dog.x - p.x, dog.y - p.y) < 34){ openMission(i); return; }
+    }
+  }
+  function nearestTodoPoint(){
+    var best = -1, bd = 1e9;
+    MAP_POINTS.forEach(function(p, i){
+      if(state.walk.choices[i] !== undefined && state.walk.choices[i] !== null) return;
+      var d = Math.hypot(dog.x - p.x, dog.y - p.y);
+      if(d < bd){ bd = d; best = i; }
+    });
+    return best;
+  }
+
+  /* ================= mission sheet ================= */
+  function openMission(i){
+    if(i === null || i === undefined || !MISSIONS[i]) return;
+    input.target = null; input.joy.active = false; input.joy.x = 0; input.joy.y = 0;
+    ui.missionOpen = i;
+    ui.missionFeedback = null;
+    paintSheet();
+  }
+  function paintSheet(){
+    var i = ui.missionOpen;
+    var sheet = document.getElementById('sheet'), box = document.getElementById('sheetIn');
+    if(i === null || i === undefined || !MISSIONS[i]){ sheet.classList.remove('on'); return; }
+    var m = MISSIONS[i], d = P();
+    var answered = state.walk.choices[i] !== undefined && state.walk.choices[i] !== null;
+    var bestIdx = 0;
+    m.opts.forEach(function(o, oi){ if(o.pts > m.opts[bestIdx].pts) bestIdx = oi; });
+    var html = '<div class="sheethead"><span class="chip chip-tan">상황 ' + (i + 1) + ' / ' + MISSIONS.length + ' · ' + m.tag + '</span>' +
+      '<button class="sheetx" type="button" data-act="sheet-close">✕</button></div>' +
+      '<h3 class="mtitle">' + m.title + '</h3><p class="mscene">' + m.scene + '</p>';
+    if(!answered){
+      html += '<div class="mopts">' + m.opts.map(function(o, oi){
+        return '<button type="button" class="opt" data-act="mission" data-i="' + i + '" data-o="' + oi + '">' +
+          '<span class="k">' + String.fromCharCode(65 + oi) + '</span><span>' + o.t + '</span></button>';
+      }).join('') + '</div>';
+    } else {
+      var pick = m.opts[state.walk.choices[i]];
+      html += '<div class="mfb ' + pick.lv + '">' +
+        '<div class="mh">' + (pick.lv === 'best' ? '좋은 판단입니다' : (pick.lv === 'ok' ? '나쁘지 않지만 아쉽습니다' : '위험한 선택입니다')) + '</div>' +
+        '<p>' + pick.fb + '</p>' +
+        '<p class="tip"><b>' + d.name + ' 메모 · </b>' + d.notes[i] + '</p>' +
+        '<p class="tip"><b>실전 팁 · </b>' + pick.tip + '</p></div>' +
+        '<button type="button" class="btn btn-primary wide" style="margin-top:14px" data-act="sheet-close">계속 산책하기 →</button>';
+    }
+    box.innerHTML = html;
+    sheet.classList.add('on');
+  }
+  function closeSheet(){ document.getElementById('sheet').classList.remove('on'); ui.missionOpen = null; }
+
+  /* ================= care ================= */
+  function tickCare(dt){
+    state.care.food = clamp(state.care.food - dt * 0.12, 0, 100);
+    state.care.water = clamp(state.care.water - dt * 0.16, 0, 100);
+    if(state.care.food < 25 || state.care.water < 25){
+      state.cond.happy = clamp(state.cond.happy - dt * 0.06, 0, 100);
+    }
+    if(state.care.bond > 15) state.care.bond = clamp(state.care.bond - dt * 0.01, 0, 100);
+  }
+  function saveCare(){
+    safeSet(KEYS.care, JSON.stringify(state.care));
+    safeSet(KEYS.food, String(Math.round(state.care.food)));
+    safeSet(KEYS.water, String(Math.round(state.care.water)));
+    safeSet(KEYS.bond, String(Math.round(state.care.bond)));
+  }
+  function pushHearts(id, ch, n){
+    var box = document.getElementById(id);
+    if(!box) return;
+    for(var i = 0; i < (n || 5); i++){
+      (function(i){
+        setTimeout(function(){
+          var el = document.createElement('span');
+          el.className = 'heart';
+          el.textContent = ch;
+          el.style.left = (20 + Math.random() * 60) + '%';
+          el.style.bottom = (30 + Math.random() * 20) + '%';
+          box.appendChild(el);
+          setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); }, 1200);
+        }, i * 90);
+      })(i);
+    }
+  }
+  function toast(msg){
+    var walkPane = document.querySelector('.tabpane[data-pane="walk"]');
+    var t = (walkPane && walkPane.classList.contains('on')) ? document.getElementById('mapToast') : null;
+    if(!t){
+      t = document.getElementById('gtoast');
+      if(!t){
+        t = document.createElement('div');
+        t.id = 'gtoast';
+        t.style.cssText = 'position:fixed;left:12px;right:12px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:90;background:rgba(20,18,15,.92);color:#FFF3E2;border-radius:14px;padding:11px 14px;font-size:12.5px;line-height:1.5;text-align:center;box-shadow:0 10px 26px -12px rgba(0,0,0,.7);opacity:0;transition:opacity .25s';
+        document.body.appendChild(t);
+      }
+    }
+    t.textContent = msg;
+    if(t.id === 'gtoast'){ t.style.opacity = '1'; } else { t.classList.add('on'); }
+    if(window.__toastT) clearTimeout(window.__toastT);
+    window.__toastT = setTimeout(function(){
+      if(t.id === 'gtoast'){ t.style.opacity = '0'; } else { t.classList.remove('on'); }
+    }, 2600);
+  }
+  function eatAnim(elId, whoId, lines, ms){
+    var el = document.getElementById(elId), who = document.getElementById(whoId);
+    if(!el) return;
+    var t0 = Date.now(), from = 100;
+    var iv = setInterval(function(){
+      var k = Math.min(1, (Date.now() - t0) / ms);
+      el.style.height = (from * (1 - k * 0.78)) * 0.28 + '%';
+      if(k >= 1){
+        clearInterval(iv);
+        if(who) who.textContent = lines[lines.length - 1];
+      }
+    }, 90);
+    if(who) who.textContent = lines[0];
+  }
+  function feed(){
+    if(state.care.food > 55){ toast(P().name + '는 아직 배가 부릅니다. 그릇에 사료가 남아 있어요.'); return; }
+    state.care.food = 100;
+    state.cond.energy = clamp(state.cond.energy + 8, 0, 100);
+    state.cond.happy = clamp(state.cond.happy + 6, 0, 100);
+    state.care.bond = clamp(state.care.bond + 4, 0, 100);
+    state.care.mealAt = Date.now();
+    ui.mealWarned = false;
+    saveCare(); saveCond();
+    pushHearts('foodHearts', '🍖', 4);
+    renderBond(); renderGauges();
+    eatAnim('foodFill', 'foodWho',
+      [P().name + '가 냠냠 먹기 시작합니다…', P().name + '가 사료를 다 먹고 그릇을 핥고 있어요.'], 5200);
+    toast('사료를 채웠습니다. 식후 60분은 격한 운동을 피하세요 — 위염전 예방!');
+  }
+  function water(){
+    state.care.water = 100;
+    state.cond.happy = clamp(state.cond.happy + 4, 0, 100);
+    state.care.bond = clamp(state.care.bond + 3, 0, 100);
+    saveCare(); saveCond();
+    pushHearts('waterHearts', '💧', 4);
+    renderBond(); renderGauges();
+    eatAnim('waterFill', 'waterWho',
+      ['물을 새로 갈아 주자 혀를 내밀고 마십니다…', '시원했는지 그릇 옆에서 눈을 끔뻑입니다.'], 4200);
+    toast('물을 새로 갈았습니다. 산책 뒤에는 한 번 더 확인해 주세요.');
+  }
+  function doBond(i){
+    var b = BOND[i];
+    if(!bondReady(i)) return;
+    state.care.bond = clamp(state.care.bond + b.bond, 0, 100);
+    state.cond.happy = clamp(state.cond.happy + b.happy, 0, 100);
+    state.cond.energy = clamp(state.cond.energy - b.energy, 0, 100);
+    state.walk.trust = clamp(state.walk.trust + 2, 0, 100);
+    if(!state.care.bondAt) state.care.bondAt = [];
+    state.care.bondAt[i] = Date.now();
+    saveCare(); saveCond(); saveWalk();
+    pushHearts('bondHearts', i === 2 ? '🎾' : '💛', 6);
+    var say = document.getElementById('bondSay');
+    if(say){
+      var line = b.lines[Math.floor(Math.random() * b.lines.length)];
+      say.innerHTML = '<b>' + b.name + '</b> · ' + line;
+      say.classList.add('on');
+    }
+    renderBond(); renderGauges();
+  }
+
+  function showDelta(id, val){
+    var el = $(id);
+    if(!el) return;
+    el.textContent = (val > 0 ? '+' : '') + val;
+    el.className = 'delta show ' + (val >= 0 ? 'plus' : 'minus');
+    setTimeout(function(){ el.className = 'delta ' + (val >= 0 ? 'plus' : 'minus'); }, 1700);
+  }
+
+  function renderCondBar(){
+    var bar = $('#condBar');
+    if(!bar) return;
+    if(!state.partner){ bar.hidden = true; return; }
+    bar.hidden = false;
+    var c = state.cond, b = condBadge();
+    var bd = $('#condBadge');
+    bd.className = 'cbadge ' + b.cls;
+    bd.textContent = b.t;
+    $('#condHappy').textContent = c.happy;
+    $('#condEnergy').textContent = c.energy;
+    $('#condHappyBar').style.width = clamp(c.happy, 0, 100) + '%';
+    $('#condEnergyBar').style.width = clamp(c.energy, 0, 100) + '%';
+  }
+
+  function takeDay(k){
+    var c = state.cond, d = P();
+    if(c.day >= DAYS) return;
+    var dayNo = c.day + 1;
+    var res = { day:dayNo, k:k, acc:null, dh:0, de:0, text:'', short:'' };
+
+    if(k === 'home'){
+      res.de = 28; res.dh = -12;
+      c.energy = clamp(c.energy + res.de, 0, 100);
+      res.text = '집에서 하루를 보냈습니다. ';
+      res.short = '집에서 휴식 · 에너지 +28';
+      if(c.energy >= 70){
+        var a = ACCIDENTS[Math.floor(Math.random() * ACCIDENTS.length)];
+        res.acc = a; res.dh -= 8; c.accidents++;
+        res.text = '쌓인 에너지가 ' + c.energy + '까지 올라 ' + a.t + '. ' + a.d;
+        res.short = '실내 사고 · ' + a.t;
+      } else {
+        res.text += '아직은 얌전했지만 에너지가 ' + c.energy + '까지 쌓였습니다.';
+      }
+    } else if(k === 'walk'){
+      res.de = -22; res.dh = 10;
+      c.energy = clamp(c.energy + res.de, 0, 100);
+      res.text = d.name + '와 40분 산책을 다녀왔습니다. 쌓인 에너지가 풀리고 표정이 밝아졌습니다.';
+      res.short = '산책 40분 · 에너지 −22';
+    } else {
+      res.de = -32; res.dh = 14;
+      c.energy = clamp(c.energy + res.de, 0, 100);
+      res.text = '운동장에서 30분 뛰뛰. 가장 크게 풀렸고, 집에 돌아와서도 얌전합니다.';
+      res.short = '운동장 30분 · 에너지 −32';
+    }
+
+    c.happy = clamp(c.happy + res.dh, 0, 100);
+    c.day = dayNo;
+    c.log.push({ day:dayNo, k:k, acc: res.acc ? res.acc.t : null, t: res.short });
+    if(c.log.length > DAYS) c.log = c.log.slice(-DAYS);
+    ui.dayResult = res;
+    saveCond();
+    renderAll();
+  }
+
+  function condBig(cls, label, val){
+    return '<div class="condbig ' + cls + '"><div class="cl"><span>' + label + '</span><b>' + val + '</b></div>' +
+           '<div class="cb"><i style="width:' + clamp(val, 0, 100) + '%"></i></div></div>';
+  }
+
+  function dayOpt(k, title, sub, ic){
+    return '<button type="button" class="dayopt" data-act="day" data-k="' + k + '">' +
+      '<span class="di">' + (ICONS[ic] || '') + '</span>' +
+      '<span><b>' + title + '</b><span class="s">' + sub + '</span></span></button>';
+  }
+
+  function renderRoutine(){
+    var c = state.cond, d = P(), res = ui.dayResult;
+    var html = '<div class="card routine">';
+    html += '<div class="mmeta"><span>DAY ' + (res ? res.day : Math.min(c.day + 1, DAYS)) + ' / ' + DAYS + '</span>' +
+            '<span class="chip chip-tan">생활 리듬</span></div>';
+    html += '<h3 class="mtitle">' + (res ? 'DAY ' + res.day + '의 결과' : '오늘은 어떻게 보낼까요?') + '</h3>';
+    html += '<p class="mscene">' + (res
+      ? '하루가 지나갔습니다. 아이의 표정과 게이지를 보세요.'
+      : d.name + '의 하루입니다. 집에만 있으면 에너지가 쌓이고, 쌓인 에너지는 사고로 터집니다.') + '</p>';
+    html += '<div class="condrow">' + condBig('h', '행복도', c.happy) + condBig('e', '쌓인 에너지', c.energy) + '</div>';
+
+    if(!res){
+      html += '<div class="dayopts">' +
+        dayOpt('home', '집에서 쉬기', '에너지 +28 · 행복 −12', 'house') +
+        dayOpt('walk', '산책 다녀오기', '에너지 −22 · 행복 +10', 'leash') +
+        dayOpt('yard', '운동장에서 뛰뛰', '에너지 −32 · 행복 +14', 'run') +
+      '</div>';
+    } else {
+      html += '<div class="mfb ' + (res.acc ? 'bad' : 'best') + '">' +
+        '<div class="mh">' + (res.acc
+          ? '실내 사고 · ' + res.acc.t
+          : (res.k === 'home' ? '조용한 하루' : '에너지 발산 완료')) + '</div>' +
+        '<p>' + res.text + '</p>' +
+        '<p class="tip"><b>' + d.name + ' 메모 · </b>' + (res.acc
+          ? '고에너지 대형견은 매일 1~2시간의 산책·운동장 활동이 필요합니다. 에너지가 70을 넘으면 집 안의 물건이 대상이 됩니다.'
+          : d.notes[0]) + '</p>' +
+      '</div>';
+    }
+
+    if(c.log.length){
+      html += '<ul class="daylog">' + c.log.map(function(l){
+        return '<li class="' + (l.acc ? 'acc' : '') + '"><b>DAY ' + l.day + '</b>' + l.t + '</li>';
+      }).join('') + '</ul>';
+    }
+    html += '</div>';
+    $('#routineWrap').innerHTML = html;
+  }
+
+  /* ================= stage 4 ================= */
+  function lifeScore(){
+    var c = state.cond, k = state.care;
+    var s = c.happy * 0.42 + k.bond * 0.26 + k.food * 0.16 + k.water * 0.16 +
+      9 - 7 * c.accidents - (c.energy >= 60 ? 6 : 0);
+    if(c.day < DAYS) s -= 8;
+    return clamp(Math.round(s), 0, 100);
+  }
+  function careScore(){
+    var k = state.care;
+    return clamp(Math.round(k.bond * 0.4 + k.food * 0.3 + k.water * 0.3), 0, 100);
+  }
+
+  function computeScores(){
+    var comp = compScore();
+    var safe = safetyScore();
+    var man = mannerScore();
+    var life = lifeScore();
+    var care = careScore();
+    var total = Math.round(comp * 0.20 + safe * 0.20 + man * 0.26 + care * 0.16 + life * 0.18);
+    return { comp:comp, safe:safe, man:man, life:life, care:care, total:total, trust:state.walk.trust };
+  }
+  function gradeOf(total){
+    if(total >= 90) return 'S';
+    if(total >= 75) return 'A';
+    if(total >= 60) return 'B';
+    return 'C';
+  }
+  function missedList(){
+    var out = [];
+    QUIZ.forEach(function(q, i){
+      if(state.quiz.answers[i] !== q.a) out.push({cat:'견종', t:q.label + ' — ' + q.fix});
+    });
+    ITEMS.forEach(function(it){
+      if(it.kind === 'must' && !has(it.id)) out.push({cat:'장비', t:it.name + ' 누락 — ' + it.fix});
+      if(it.kind === 'trap' && has(it.id)) out.push({cat:'장비', t:it.name + ' 부적합 — ' + it.fix});
+    });
+    MISSIONS.forEach(function(m, i){
+      var c = state.walk.choices[i];
+      if(c === undefined || c === null){ out.push({cat:'산책', t:m.title + ' — 답하지 않았습니다'}); return; }
+      var bestIdx = 0;
+      m.opts.forEach(function(o, oi){ if(o.pts > m.opts[bestIdx].pts) bestIdx = oi; });
+      if(c !== bestIdx) out.push({cat:'산책', t:m.title + ' — ' + m.opts[bestIdx].tip});
+    });
+    if(state.cond.accidents > 0){
+      out.push({cat:'생활', t:'3일 중 실내 사고 ' + state.cond.accidents + '회 — 도베르만은 매일 1~2시간의 고강도 운동이 필요합니다'});
+    }
+    if(state.cond.day < DAYS){
+      out.push({cat:'생활', t:'3일 생활 루틴을 마치지 않았습니다'});
+    }
+    if(state.care.bond < 60){
+      out.push({cat:'교감', t:'유대감 ' + Math.round(state.care.bond) + '/100 — 쓰다듬기·눈 맞추기·노즈워크를 매일 5분씩'});
+    }
+    if(state.care.food < 50){
+      out.push({cat:'급여', t:'포만감이 낮습니다 — 높이 조절 식기로 하루 2회, 식후 1시간은 운동 금지'});
+    }
+    if(state.care.water < 50){
+      out.push({cat:'급수', t:'수분이 부족합니다 — 물그릇을 하루 2~3회 갈아 주세요'});
+    }
+    var md2 = missionsDone();
+    if(md2 < MISSIONS.length){
+      out.push({cat:'산책', t:'돌발 상황 ' + (MISSIONS.length - md2) + '곳을 아직 지나지 않았습니다'});
+    }
+    return out;
+  }
+
+  function renderStage4(){
+    var sc = computeScores();
+    var g = gradeOf(sc.total);
+    var gd = GRADE[g];
+    var d = P();
+
+    $('#reportTitle').textContent = d.name + '와의 입양 준비도';
+
+    var missed = missedList();
+    var missedHTML = missed.length
+      ? missed.map(function(x){ return '<li><span class="cat">' + x.cat + '</span><span>' + x.t + '</span></li>'; }).join('')
+      : '<li><span class="cat">완료</span><span>놓친 항목이 없습니다. 이대로 첫 산책을 나가도 좋습니다.</span></li>';
+
+    var compLabel = sc.comp >= 90 ? '견종 특성을 정확히 알고 있습니다.' : (sc.comp >= 60 ? '핵심은 알지만 몇 가지가 흔들립니다.' : '견종 이해를 처음부터 다시 읽어 보세요.');
+    var safeLabel = sc.safe >= 90 ? '필수 장비를 빠짐없이 갖췄습니다.' : (sc.safe >= 60 ? '대체로 갖췄지만 누락이 있습니다.' : '안전 장비가 크게 부족합니다.');
+    var manLabel = sc.man >= 90 ? '돌발 상황에서도 매너가 흔들리지 않았습니다.' : (sc.man >= 60 ? '기본 매너는 있으나 판단이 갈립니다.' : '실전 매너를 다시 연습해야 합니다.');
+    var lifeLabel = sc.life >= 90 ? '사흘 내내 에너지를 잘 풀어냈습니다.' : (sc.life >= 60 ? '대체로 안정적이지만 하루는 아쉬웠습니다.' : '실내 사고가 반복됐습니다. 매일 1~2시간 고강도 운동이 필요합니다.');
+    var careLabel = sc.care >= 90 ? '밥·물·교감을 빠짐없이 챙겼습니다. 유대감이 단단합니다.' : (sc.care >= 60 ? '돌봄은 대체로 해냈지만 아쉬운 순간이 있었습니다.' : '급여·급수·교감이 부족했습니다. 하루 세 번의 작은 루틴부터 만드세요.');
+
+    $('#reportBody').innerHTML =
+      '<div class="rhead">' +
+        '<div class="rport"><img src="' + d.portrait + '" alt="' + d.name + ' 초상"><span class="rlabel">' + d.name + ' · ' + d.meta + '</span></div>' +
+        '<div class="gradeline">' +
+          '<div class="stamp">' + g + '</div>' +
+          '<div class="gcopy"><h3>' + d.name + '와의 준비도 ' + g + '등급</h3><p>' + gd.copy + '</p>' +
+            '<div class="totalline"><span class="tv">' + sc.total + '</span><span class="tu">/ 100점</span></div>' +
+            '<p class="bestline">개인 최고 <b class="num">' + state.best + '</b>점 · 신뢰도 ' + sc.trust + '/100 · 실내 사고 ' + state.cond.accidents + '회</p>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="areas">' +
+        '<div class="area"><div class="ah"><span class="an">견종 이해</span><span class="ap">' + sc.comp + '</span></div>' +
+          '<div class="ab"><i data-fill="' + sc.comp + '" style="background:linear-gradient(90deg,#C87D3B,#E0A05E)"></i></div>' +
+          '<p class="as">' + compLabel + '</p></div>' +
+        '<div class="area"><div class="ah"><span class="an">장비 안전</span><span class="ap">' + sc.safe + '</span></div>' +
+          '<div class="ab"><i data-fill="' + sc.safe + '" style="background:linear-gradient(90deg,#9C5A22,#C87D3B)"></i></div>' +
+          '<p class="as">' + safeLabel + '</p></div>' +
+        '<div class="area"><div class="ah"><span class="an">산책 매너</span><span class="ap">' + sc.man + '</span></div>' +
+          '<div class="ab"><i data-fill="' + sc.man + '" style="background:linear-gradient(90deg,#7A4A28,#C87D3B)"></i></div>' +
+          '<p class="as">' + manLabel + '</p></div>' +
+        '<div class="area"><div class="ah"><span class="an">돌봄 · 유대감 <span style="font-weight:400;color:var(--ink2);font-size:11px">· 유대감 ' + Math.round(state.care.bond) + ' / 포만감 ' + Math.round(state.care.food) + ' / 수분 ' + Math.round(state.care.water) + '</span></span><span class="ap">' + sc.care + '</span></div>' +
+          '<div class="ab"><i data-fill="' + sc.care + '" style="background:linear-gradient(90deg,#B4485E,#E88CA0)"></i></div>' +
+          '<p class="as">' + careLabel + '</p></div>' +
+        '<div class="area"><div class="ah"><span class="an">생활 리듬 <span style="font-weight:400;color:var(--ink2);font-size:11px">· 행복도 ' + state.cond.happy + ' / 에너지 ' + state.cond.energy + '</span></span><span class="ap">' + sc.life + '</span></div>' +
+          '<div class="ab"><i data-fill="' + sc.life + '" style="background:linear-gradient(90deg,#6B4A30,#C87D3B)"></i></div>' +
+          '<p class="as">' + lifeLabel + '</p></div>' +
+      '</div>' +
+      '<div class="missed"><h3>놓친 핵심 포인트</h3>' +
+        '<p class="mlead">' + (missed.length
+          ? (d.name + '를 맞이하기 전에 확인할 항목이 ' + missed.length + '개 남았습니다.')
+          : (d.name + '와의 준비가 끝났습니다. 이대로 첫 산책을 나가세요.')) + '</p>' +
+        '<ul class="mlist">' + missedHTML + '</ul></div>' +
+      '<div class="nextbreeds"><span class="nb-label">다음 견종 확장 예정</span>' +
+        '<span class="nb">골든 리트리버</span><span class="nb">웰시코기</span><span class="nb">말티즈</span>' +
+        '<span class="nb-soon">준비 중</span></div>';
+
+    setMood(gd.mood);
+    setGearAll();
+
+    $$('#reportBody .ab i').forEach(function(el){
+      el.style.width = '0%';
+      var v = el.getAttribute('data-fill');
+      setTimeout(function(){ el.style.width = v + '%'; }, 60);
+    });
+
+    $('#actions4').innerHTML =
+      '<button type="button" class="btn btn-primary" data-act="reset">처음부터 다시 하기</button>' +
+      '<button type="button" class="btn btn-ghost" data-act="restart-other">' + (state.partner === 'tori' ? '멜로디로 다시 하기' : '토리로 다시 하기') + '</button>';
+  }
+
+  /* ================= reset ================= */
+  function resetAll(){
+    safeDel(KEYS.quiz); safeDel(KEYS.cart); safeDel(KEYS.walk); safeDel(KEYS.stage);
+    state.quiz = { answers:[], done:false };
+    state.cart = { ids:[], done:false };
+    state.walk = { choices:[], done:false, trust:50 };
+    state.cond = { day:0, happy:60, energy:45, accidents:0, log:[] };
+    state.care = { food:55, water:60, bond:50, mealAt:0, bondAt:[0,0,0] };
+    dog.x = 760; dog.y = 470; dog.dist = 0; dog.prints = [];
+    saveCare(); saveCond();
+    ui.quizFeedback = null;
+    ui.missionFeedback = null;
+    ui.dayResult = null;
+    go(1);
+  }
+
+  /* ================= events ================= */
+  document.addEventListener('click', function(e){
+    var t = e.target.closest ? e.target.closest('[data-act]') : null;
+    if(!t) return;
+    var act = t.getAttribute('data-act');
+
+    if(act === 'bgm'){ toggleBgm(); startBgm(); return; }
+
+    // any tap is a chance to start audio once
+    if(!t.hasAttribute('data-noaudio')) { startBgm(); }
+
+    if(act === 'pick'){
+      ui.pick = t.getAttribute('data-dog');
+      renderPick();
+      return;
+    }
+    if(act === 'pick-go'){
+      if(!ui.pick) return;
+      state.partner = ui.pick;
+      safeSet(KEYS.partner, state.partner);
+      mountDogs();
+      if(ui.returnStage !== null){
+        var back = ui.returnStage;
+        ui.returnStage = null;
+        state.stage = back;
+        renderAll();
+        return;
+      }
+      go(resumeStage() || 1);
+      return;
+    }
+    if(act === 'change-partner'){
+      ui.returnStage = state.stage || 1;
+      ui.pick = state.partner;
+      state.stage = 0;
+      renderAll();
+      try { window.scrollTo({ top:0, behavior:'smooth' }); } catch(err){}
+      return;
+    }
+    if(act === 'quiz-answer'){
+      var qi = Number(t.getAttribute('data-i'));
+      var qo = Number(t.getAttribute('data-o'));
+      if(state.quiz.answers.length !== qi) return;
+      state.quiz.answers[qi] = qo;
+      if(state.quiz.answers.length === QUIZ.length) state.quiz.done = true;
+      saveQuiz();
+      ui.quizFeedback = qi;
+      renderStage1();
+      return;
+    }
+    if(act === 'quiz-next'){
+      ui.quizFeedback = null;
+      renderStage1();
+      return;
+    }
+    if(act === 'go'){
+      var st = Number(t.getAttribute('data-stage'));
+      if(st === 4){
+        var sc = computeScores();
+        if(sc.total > state.best){ state.best = sc.total; safeSet(KEYS.best, String(state.best)); }
+      }
+      go(st);
+      return;
+    }
+    if(act === 'item'){
+      if(state.cart.done) return;
+      var id = t.getAttribute('data-id');
+      var it = itemById(id);
+      if(!it) return;
+      var idx = state.cart.ids.indexOf(id);
+      if(idx >= 0){
+        state.cart.ids.splice(idx, 1);
+      } else {
+        var would = cartTotal() + it.price;
+        if(would > BUDGET){
+          flashCart('예산 ' + fmt(BUDGET) + '원을 넘습니다 · 남은 금액 ' + fmt(BUDGET - cartTotal()) + '원');
+          return;
+        }
+        state.cart.ids.push(id);
+      }
+      saveCart();
+      renderStage2();
+      return;
+    }
+    if(act === 'cart-finish'){
+      if(!state.cart.ids.length) return;
+      state.cart.done = true;
+      saveCart();
+      renderStage2();
+      return;
+    }
+    if(act === 'mission'){
+      var mi = Number(t.getAttribute('data-i'));
+      var mo = Number(t.getAttribute('data-o'));
+      if(state.walk.choices[mi] !== undefined && state.walk.choices[mi] !== null) return;
+      var m = MISSIONS[mi];
+      var opt = m.opts[mo];
+      state.walk.choices[mi] = mo;
+      state.walk.trust = clamp(state.walk.trust + opt.trust, 0, 100);
+      var eff = opt.lv === 'best' ? { h:5, e:-7, b:3 } : (opt.lv === 'ok' ? { h:1, e:-4, b:0 } : { h:-6, e:-2, b:-2 });
+      state.cond.happy = clamp(state.cond.happy + eff.h, 0, 100);
+      state.cond.energy = clamp(state.cond.energy + eff.e, 0, 100);
+      state.care.bond = clamp(state.care.bond + eff.b, 0, 100);
+      if(missionsDone() === MISSIONS.length) state.walk.done = true;
+      saveWalk(); saveCond(); saveCare();
+      ui.missionFeedback = mi;
+      paintSheet();
+      renderGauges(); renderPointList();
+      var md = document.getElementById('mapDone');
+      if(md) md.textContent = missionsDone() + '/6';
+      return;
+    }
+    if(act === 'sheet-close'){ closeSheet(); return; }
+    if(act === 'tab'){
+      ui.tab = t.getAttribute('data-t');
+      $$('#expTabs button').forEach(function(b){ b.classList.toggle('on', b === t); });
+      $$('.tabpane').forEach(function(p){ p.classList.toggle('on', p.getAttribute('data-pane') === ui.tab); });
+      if(ui.tab === 'walk'){ resizeCanvas(); startLoop(); } else { stopLoop(); renderBond(); }
+      if(ui.tab === 'care') renderBond();
+      return;
+    }
+    if(act === 'feed'){ feed(); return; }
+    if(act === 'water'){ water(); return; }
+    if(act === 'bond'){ doBond(Number(t.getAttribute('data-b'))); return; }
+    if(act === 'walk-goal'){
+      var ni = nearestTodoPoint();
+      if(ni < 0){ go(4); return; }
+      var np = MAP_POINTS[ni];
+      input.target = { x: np.x, y: np.y };
+      toast(np.ic + ' ' + np.label + ' 쪽으로 걸어갑니다.');
+      return;
+    }
+    if(act === 'walk-rest'){
+      input.target = null; input.joy.active = false; input.joy.x = 0; input.joy.y = 0;
+      state.cond.energy = clamp(state.cond.energy + 5, 0, 100);
+      state.cond.happy = clamp(state.cond.happy + 1, 0, 100);
+      saveCond(); renderGauges();
+      toast(P().name + '와 잠깐 쉬었습니다. 쌓인 에너지가 조금 풀렸습니다.');
+      return;
+    }
+    if(act === 'to-report'){
+      var s3 = computeScores();
+      if(s3.total > state.best){ state.best = s3.total; safeSet(KEYS.best, String(s3.total)); }
+      go(4);
+      return;
+    }
+    if(act === 'day'){
+      takeDay(t.getAttribute('data-k'));
+      return;
+    }
+    if(act === 'day-next'){
+      ui.dayResult = null;
+      renderStage3();
+      return;
+    }
+    if(act === 'reset'){
+      resetAll();
+      return;
+    }
+    if(act === 'restart-other'){
+      var other = state.partner === 'tori' ? 'melody' : 'tori';
+      state.partner = other;
+      safeSet(KEYS.partner, other);
+      resetAll();
+      return;
+    }
+  });
+
+  document.addEventListener('click', function(e){
+    var li = e.target.closest ? e.target.closest('#rail li') : null;
+    if(!li) return;
+    var n = Number(li.getAttribute('data-step'));
+    if(!state.partner){ toast('먼저 파트너를 선택하세요.'); return; }
+    if(n >= 2 && !state.quiz.done){ go(1); return; }
+    if(n >= 3 && !state.cart.done){ go(2); return; }
+    go(n);
+  });
+
+  document.addEventListener('visibilitychange', function(){
+    if(document.hidden){ var a = bgmEl(); if(a){ try { a.pause(); } catch(e){} } }
+    else { startBgm(); }
+  });
+
+  /* ================= map input ================= */
+  var JOY = { id:null, r:40 };
+  function setupMapInput(){
+    var cv = document.getElementById('walkCanvas');
+    var joy = document.getElementById('joy');
+    var knob = document.getElementById('joyKnob');
+    if(!cv || !joy) return;
+
+    function joyMove(e){
+      if(JOY.id === null || e.pointerId !== JOY.id) return;
+      var r = joy.getBoundingClientRect();
+      var dx = e.clientX - (r.left + r.width / 2);
+      var dy = e.clientY - (r.top + r.height / 2);
+      var d = Math.hypot(dx, dy) || 1;
+      var lim = JOY.r;
+      var k = d > lim ? lim / d : 1;
+      var kx = dx * k, ky = dy * k;
+      knob.style.transform = 'translate(' + kx + 'px,' + ky + 'px)';
+      input.joy.active = true;
+      input.joy.x = kx / lim; input.joy.y = ky / lim;
+      input.target = null;
+    }
+    function joyEnd(e){
+      if(JOY.id !== null && e.pointerId !== JOY.id) return;
+      JOY.id = null;
+      input.joy.active = false; input.joy.x = 0; input.joy.y = 0;
+      knob.style.transform = '';
+    }
+    joy.addEventListener('pointerdown', function(e){
+      e.preventDefault();
+      JOY.id = e.pointerId;
+      try { joy.setPointerCapture(e.pointerId); } catch(err){}
+      joyMove(e);
+    });
+    joy.addEventListener('pointermove', joyMove);
+    joy.addEventListener('pointerup', joyEnd);
+    joy.addEventListener('pointercancel', joyEnd);
+
+    cv.addEventListener('pointerdown', function(e){
+      if(state.stage !== 3) return;
+      var r = cv.getBoundingClientRect();
+      var lx = (e.clientX - r.left) / MAP.PX;
+      var ly = (e.clientY - r.top) / MAP.PX;
+      var cx = clamp(MAP.cam.x, 0, Math.max(0, WORLD.w - MAP.viewW));
+      var cy = clamp(MAP.cam.y, 0, Math.max(0, WORLD.h - MAP.viewH));
+      var wx = cx + lx, wy = cy + ly;
+      if(Math.hypot(wx - dog.x, wy - (dog.y - 55)) < 78){
+        doBond(0);
+        for(var hi = 0; hi < 5; hi++) dog.hearts.push({ x: dog.x + (Math.random()-0.5)*40, y: dog.y - 70, life: 1, ch: '💛' });
+        return;
+      }
+      input.target = { x: clamp(wx, 40, WORLD.w - 40), y: clamp(wy, 70, WORLD.h - 30) };
+      input.joy.active = false; input.joy.x = 0; input.joy.y = 0;
+    });
+
+    window.addEventListener('resize', function(){
+      if(state.stage === 3) resizeCanvas();
+    });
+    window.addEventListener('orientationchange', function(){
+      setTimeout(function(){ if(state.stage === 3) resizeCanvas(); }, 240);
+    });
+  }
+  function saveMapPos(){ safeSet(KEYS.map, JSON.stringify({ x: Math.round(dog.x), y: Math.round(dog.y) })); }
+
+  /* ================= init ================= */
+  function init(){
+    loadState();
+    ui.pick = state.partner;
+    renderTraits();
+    mountDogs();
+    loadSprites();
+    setupMapInput();
+    state.stage = resumeStage();
+    renderAll();
+    paintBgm();
+    if(state.bgmOn){ startBgm(); }
+    setInterval(function(){
+      saveCare();
+      saveCond();
+      if(state.stage === 3){ saveMapPos(); renderGauges(); renderBond(); }
+    }, 20000);
+    window.addEventListener('pagehide', function(){ saveCare(); saveMapPos(); });
+    document.addEventListener('click', function(e){
+    var li = e.target.closest ? e.target.closest('#rail li') : null;
+    if(!li) return;
+    var n = Number(li.getAttribute('data-step'));
+    if(!state.partner){ toast('먼저 파트너를 선택하세요.'); return; }
+    if(n >= 2 && !state.quiz.done){ go(1); return; }
+    if(n >= 3 && !state.cart.done){ go(2); return; }
+    go(n);
+  });
+
+  document.addEventListener('visibilitychange', function(){
+      if(document.hidden){ saveCare(); saveMapPos(); }
+    });
+  }
+  init();
+})();
+</script>
+</body>
+</html>
